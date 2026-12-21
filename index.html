@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,9 +26,9 @@
       --red: #f87171;
       --red-strong: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.16);
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 10px 28px rgba(2, 6, 23, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,14 +41,13 @@
         radial-gradient(circle at top left, rgba(45, 212, 191, 0.08), transparent 30%),
         var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* App Layout with Sticky Left Sidebar */
     .app-layout {
       display: grid;
-      grid-template-columns: 268px minmax(0, 1fr);
+      grid-template-columns: 280px minmax(0, 1fr);
       min-height: 100vh;
     }
 
@@ -58,7 +57,7 @@
       height: 100vh;
       background: linear-gradient(180deg, #111827 0%, #0d1424 100%);
       border-right: 1px solid var(--border);
-      padding: 22px 16px;
+      padding: 20px 16px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -67,10 +66,10 @@
     }
 
     .sidebar-brand {
-      padding: 12px 14px;
+      padding: 14px 15px;
       border-radius: var(--radius);
-      background: rgba(21, 31, 51, 0.85);
-      border: 1px solid rgba(129, 140, 248, 0.25);
+      background: rgba(21, 31, 51, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.28);
     }
 
     .sidebar-kicker {
@@ -80,26 +79,19 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--teal);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .sidebar-title {
-      font-size: 1rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.3;
-    }
-
-    /* Lesson subtitle inside the English sidebar brand card */
-    .sidebar-subtitle {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
     }
 
     .sidebar-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -111,7 +103,7 @@
     .tabs-nav {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .tab-btn {
@@ -121,12 +113,12 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       text-align: left;
       display: flex;
       align-items: center;
@@ -148,20 +140,17 @@
 
     .sidebar-footer {
       margin-top: auto;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
-      background: rgba(11, 17, 32, 0.7);
+      background: rgba(11, 17, 32, 0.72);
       border: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .mobile-topbar { display: none; }
-    .sidebar-backdrop { display: none; }
-
-    .main-content { padding: 28px 24px 64px; }
+    .mobile-topbar, .sidebar-backdrop { display: none; }
+    .main-content { padding: 24px 22px 56px; }
     .container { max-width: 920px; margin: 0 auto; }
-
     .hidden { display: none !important; }
 
     .card {
@@ -169,231 +158,185 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       overflow: hidden;
     }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-
-    .grammar-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 600px;
-      text-align: left;
+    .grammar-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--indigo-strong);
+      color: #ffffff;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .grammar-table { width: 100%; border-collapse: collapse; min-width: 580px; text-align: left; }
     .grammar-table th {
       background: rgba(15, 23, 42, 0.72);
       color: #cbd5e1;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
     }
-
     .grammar-table td {
-      padding: 14px 18px;
+      padding: 11px 16px;
       border-bottom: 1px solid rgba(38, 52, 79, 0.65);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       vertical-align: middle;
     }
-
     .grammar-table tbody tr:last-child td { border-bottom: none; }
-    .grammar-table tbody tr:hover { background: rgba(99, 102, 241, 0.06); }
     .grammar-word { font-weight: 700; color: #f8fafc; white-space: nowrap; }
-
-    .form-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .form-noun {
-      background: var(--amber-soft);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    .form-clause {
-      background: var(--indigo-soft);
-      color: #c7d2fe;
-      border: 1px solid rgba(129, 140, 248, 0.42);
-    }
-
+    .form-pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .form-noun { background: var(--amber-soft); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .form-clause { background: var(--indigo-soft); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.42); }
     .grammar-example { color: #cbd5e1; }
     .grammar-example strong { color: #ffffff; }
 
-    .cheatsheet { padding: 20px 22px; }
-    .cheatsheet-title { font-size: 1.05rem; font-weight: 800; color: #ffffff; margin-bottom: 14px; }
-    .cheatsheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-
-    .cs-box {
-      background: rgba(11, 17, 32, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 13px 15px;
-    }
-
-    .cs-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+    .cheatsheet { padding: 16px 18px; }
+    .cheatsheet-title { font-size: 1rem; font-weight: 800; color: #ffffff; margin-bottom: 10px; }
+    .cheatsheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cs-box { background: rgba(11, 17, 32, 0.65); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 14px; }
+    .cs-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
     .cs-amber { color: var(--amber); }
     .cs-indigo { color: var(--indigo); }
     .cs-teal { color: var(--teal); }
     .cs-green { color: var(--green); }
-    .cs-text { font-size: 0.9rem; color: #e2e8f0; }
+    .cs-text { font-size: 0.88rem; color: #e2e8f0; }
 
-    /* Vocabulary Cards */
     .vocab-toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .vocab-search {
       flex: 1 1 240px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: rgba(11, 17, 32, 0.8);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
-    .vocab-search:focus {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22);
-    }
-
-    .vocab-list { display: flex; flex-direction: column; gap: 12px; }
-
-    .vocab-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      transition: border-color 0.2s ease;
-    }
-
+    .vocab-list { display: flex; flex-direction: column; gap: 9px; }
+    .vocab-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 16px; }
     .vocab-card.is-learned { border-color: rgba(52, 211, 153, 0.45); }
-
-    .vocab-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .vocab-phrase-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .vocab-phrase { font-size: 1.12rem; font-weight: 800; color: #ffffff; }
-    .vocab-def { font-size: 0.95rem; color: var(--text-muted); }
-
+    .vocab-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .vocab-phrase-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .vocab-phrase { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
+    .vocab-def { font-size: 0.9rem; color: var(--text-muted); }
     .vocab-ua {
       display: inline-block;
-      margin-bottom: 10px;
-      font-size: 0.86rem;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #99f6e4;
       background: var(--teal-soft);
       border: 1px solid rgba(45, 212, 191, 0.35);
       border-radius: 999px;
-      padding: 3px 11px;
+      padding: 2px 10px;
     }
-
     .vocab-example-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       background: rgba(11, 17, 32, 0.58);
       border: 1px solid rgba(38, 52, 79, 0.7);
       border-radius: var(--radius-sm);
-      padding: 11px 13px;
+      padding: 8px 12px;
     }
-
     .audio-btn {
       flex-shrink: 0;
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: 1px solid rgba(129, 140, 248, 0.45);
       background: rgba(99, 102, 241, 0.16);
       color: #e0e7ff;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.16s ease;
     }
-
-    .audio-btn:hover { background: rgba(99, 102, 241, 0.32); }
     .audio-btn.speaking { background: var(--teal); color: #0b1120; border-color: var(--teal); }
-
-    .vocab-example-text { font-style: italic; color: #e2e8f0; font-size: 0.95rem; }
-    .vocab-status { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; min-height: 18px; }
+    .vocab-example-text { font-style: italic; color: #e2e8f0; font-size: 0.92rem; }
+    .vocab-status { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; min-height: 14px; }
 
     .instruction-bar {
       background: rgba(99, 102, 241, 0.12);
       border: 1px solid rgba(129, 140, 248, 0.32);
       border-radius: var(--radius-sm);
-      padding: 13px 16px;
+      padding: 10px 14px;
       color: #e0e7ff;
       font-weight: 600;
-      font-size: 0.96rem;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
     }
 
     .controls-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
     }
 
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .score-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
+    .stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .score-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .stat-pill {
       background: rgba(11, 17, 32, 0.72);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.85rem;
+      padding: 4px 11px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #e2e8f0;
     }
-
     .stat-pill strong { color: #ffffff; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .btn {
       appearance: none;
@@ -401,242 +344,377 @@
       background: var(--bg-soft);
       color: #e2e8f0;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
     }
-
     .btn:hover { background: var(--surface-hover); border-color: #3b4f75; }
+    .btn-filter-active { background: var(--indigo-soft); border-color: rgba(129, 140, 248, 0.65); color: #e0e7ff; }
+    .btn-learned-active { background: var(--green-soft); border-color: var(--green-strong); color: #a7f3d0; }
+    .btn-swap { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.45); color: #99f6e4; }
+    .btn-swap:hover { background: rgba(45, 212, 191, 0.24); }
+    .btn-primary { background: linear-gradient(135deg, var(--indigo-strong), #4f46e5); border-color: rgba(165, 180, 252, 0.45); color: #ffffff; padding: 10px 18px; font-size: 0.9rem; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #0f766e); border-color: rgba(45, 212, 191, 0.45); color: #ffffff; padding: 10px 18px; font-size: 0.9rem; }
 
-    .btn-filter-active {
-      background: var(--indigo-soft);
-      border-color: rgba(129, 140, 248, 0.65);
-      color: #e0e7ff;
-    }
+    .progress-track { width: 100%; height: 7px; background: rgba(11, 17, 32, 0.85); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--teal)); border-radius: 999px; transition: width 0.22s ease; }
 
-    .btn-learned-active {
-      background: var(--green-soft);
-      border-color: var(--green-strong);
-      color: #a7f3d0;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--indigo-strong), #4f46e5);
-      border-color: rgba(165, 180, 252, 0.45);
-      color: #ffffff;
-      padding: 11px 20px;
-      font-size: 0.94rem;
-    }
-
-    .btn-primary:hover { filter: brightness(1.08); }
-
-    .btn-teal {
-      background: linear-gradient(135deg, #0d9488, #0f766e);
-      border-color: rgba(45, 212, 191, 0.45);
-      color: #ffffff;
-      padding: 11px 20px;
-      font-size: 0.94rem;
-    }
-
-    .btn-teal:hover { filter: brightness(1.08); }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(11, 17, 32, 0.85);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(38, 52, 79, 0.7);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--indigo), var(--teal));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .questions-list { display: flex; flex-direction: column; gap: 14px; }
-
-    .question-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      transition: border-color 0.2s ease;
-    }
-
+    .questions-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
     .question-card.is-correct { border-color: rgba(52, 211, 153, 0.55); }
     .question-card.is-wrong { border-color: rgba(248, 113, 113, 0.55); }
-
-    .q-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-
+    .q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .q-num {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       background: rgba(99, 102, 241, 0.18);
       border: 1px solid rgba(129, 140, 248, 0.35);
       color: #c7d2fe;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .q-text { font-size: 0.98rem; font-weight: 600; color: #f8fafc; line-height: 1.55; }
 
-    .q-text { font-size: 1.02rem; font-weight: 600; color: #f8fafc; line-height: 1.65; }
-    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      padding-left: 36px;
+    }
 
-    .option-btn {
+    .option-row {
       appearance: none;
       width: 100%;
-      text-align: left;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
       font-family: inherit;
       font-size: 0.94rem;
       font-weight: 600;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.65);
-      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
 
-    .option-btn:hover:not(:disabled) { border-color: rgba(129, 140, 248, 0.65); background: rgba(99, 102, 241, 0.14); }
-    .option-btn:disabled { cursor: default; }
-    .option-btn.correct { background: var(--green-soft); border-color: var(--green-strong); color: #a7f3d0; }
-    .option-btn.wrong { background: var(--red-soft); border-color: var(--red-strong); color: #fecaca; }
+    .option-row:hover:not(:disabled) { background: rgba(129, 140, 248, 0.12); color: #ffffff; }
+    .option-row:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .option-row.correct { background: var(--green-soft); color: #a7f3d0; }
+    .option-row.correct .option-letter { background: var(--green-strong); color: #052e16; }
+    .option-row.wrong { background: var(--red-soft); color: #fecaca; }
+    .option-row.wrong .option-letter { background: var(--red-strong); color: #ffffff; }
 
     .explanation {
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 9px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.87rem;
+      line-height: 1.45;
       border-left: 3px solid transparent;
     }
-
     .explanation.correct { background: rgba(16, 185, 129, 0.1); border-left-color: var(--green-strong); color: #d1fae5; }
     .explanation.wrong { background: rgba(239, 68, 68, 0.1); border-left-color: var(--red-strong); color: #fee2e2; }
 
+    /* Screenshot-inspired True/False horizontal slider cards */
+    .tf-media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .tf-media-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tf-media-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .tf-row-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      transition: border-color 0.18s ease;
+    }
+    .tf-row-card.is-correct { border-color: rgba(52, 211, 153, 0.65); }
+    .tf-row-card.is-wrong { border-color: rgba(248, 113, 113, 0.65); }
+    .tf-statement-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tf-statement {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .tf-switch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .tf-label-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+    .tf-label-btn.active-false { color: #fca5a5; border-bottom-color: #f87171; }
+    .tf-label-btn.active-true { color: #6ee7b7; border-bottom-color: #34d399; }
+    .tf-slider-track {
+      position: relative;
+      width: 66px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.35) 0%, rgba(30, 41, 59, 0.95) 50%, rgba(16, 185, 129, 0.35) 100%);
+      cursor: pointer;
+      padding: 3px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tf-slider-track[data-state="false"] {
+      border-color: rgba(248, 113, 113, 0.75);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+    }
+    .tf-slider-track[data-state="true"] {
+      border-color: rgba(52, 211, 153, 0.75);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+    }
+    .tf-slider-thumb {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 2px solid #cbd5e1;
+      transition: left 0.18s ease, transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .tf-slider-track[data-state="false"] .tf-slider-thumb {
+      left: 3px;
+      transform: translateX(0);
+      background: #ef4444;
+      border-color: #fecaca;
+    }
+    .tf-slider-track[data-state="true"] .tf-slider-thumb {
+      left: calc(100% - 25px);
+      transform: translateX(0);
+      background: #10b981;
+      border-color: #a7f3d0;
+    }
+
     .word-bank-card {
       position: sticky;
-      top: 12px;
+      top: 10px;
       z-index: 20;
       background: rgba(21, 31, 51, 0.96);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(129, 140, 248, 0.35);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
-
-    .bank-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 10px; }
-    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; }
-
+    .bank-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; }
     .word-chip {
       appearance: none;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 8px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(99, 102, 241, 0.18);
       border: 1px solid rgba(129, 140, 248, 0.45);
       color: #e0e7ff;
       cursor: grab;
-      transition: all 0.16s ease;
-      user-select: none;
     }
-
-    .word-chip:hover:not(.used) { background: rgba(99, 102, 241, 0.32); transform: translateY(-1px); }
-    .word-chip.selected { background: var(--indigo-strong); border-color: #c7d2fe; color: #ffffff; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35); }
-    .word-chip.used { opacity: 0.35; cursor: default; text-decoration: line-through; background: rgba(148, 163, 184, 0.12); border-color: var(--border); color: var(--text-muted); }
+    .word-chip.selected { background: var(--indigo-strong); border-color: #c7d2fe; color: #ffffff; }
+    .word-chip.used { opacity: 0.35; cursor: default; text-decoration: line-through; }
 
     .drop-slot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 132px;
-      min-height: 34px;
-      padding: 4px 12px;
+      min-width: 124px;
+      min-height: 30px;
+      padding: 2px 10px;
       margin: 0 4px;
-      border-radius: 8px;
+      border-radius: 7px;
       border: 2px dashed rgba(129, 140, 248, 0.55);
       background: rgba(11, 17, 32, 0.72);
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       vertical-align: middle;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
-
-    .drop-slot.drag-over { border-color: var(--teal); background: var(--teal-soft); color: #ffffff; }
     .drop-slot.correct { border: 2px solid var(--green-strong); background: var(--green-soft); color: #a7f3d0; cursor: default; }
     .drop-slot.wrong { border: 2px solid var(--red-strong); background: var(--red-soft); color: #fecaca; }
 
     .fill-input {
       display: inline-block;
-      width: 195px;
+      width: 185px;
       max-width: 100%;
-      padding: 5px 11px;
+      padding: 4px 10px;
       margin: 0 4px;
-      border-radius: 8px;
+      border-radius: 7px;
       border: 2px solid rgba(129, 140, 248, 0.45);
       background: rgba(11, 17, 32, 0.85);
       color: #f8fafc;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       vertical-align: middle;
       outline: none;
-      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     }
-
-    .fill-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22); }
     .fill-input.is-correct { border-color: var(--green-strong); background: var(--green-soft); color: #a7f3d0; }
     .fill-input.is-wrong { border-color: var(--red-strong); background: var(--red-soft); color: #fecaca; }
 
     .completion-banner {
-      margin-top: 20px;
+      margin-top: 16px;
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(99, 102, 241, 0.16));
       border: 1px solid rgba(52, 211, 153, 0.45);
       border-radius: var(--radius);
-      padding: 22px 24px;
+      padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
+    .completion-title { font-size: 1.08rem; font-weight: 800; color: #ffffff; }
+    .completion-sub { font-size: 0.9rem; color: #d1fae5; }
+    .empty-state { text-align: center; padding: 24px 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted); font-weight: 600; }
+    .cta-row { display: flex; justify-content: flex-end; margin-top: 14px; }
 
-    .completion-title { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
-    .completion-sub { font-size: 0.94rem; color: #d1fae5; }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 18px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+    .audio-meta {
+      font-size: 0.85rem;
       color: var(--text-muted);
       font-weight: 600;
     }
+    .audio-status-line {
+      font-size: 0.84rem;
+      color: var(--teal);
+      min-height: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .transcript-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
 
-    .cta-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+    .translate-popover {
+      position: fixed;
+      z-index: 120;
+      max-width: 340px;
+      min-width: 210px;
+      background: #0f172a;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.75);
+      color: #f8fafc;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .translate-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+    .translate-popover-close {
+      appearance: none;
+      border: none;
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .translate-popover-source {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .translate-popover-result {
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
 
     @media (max-width: 900px) {
       .app-layout { grid-template-columns: minmax(0, 1fr); }
-
       .mobile-topbar {
         display: flex;
         align-items: center;
@@ -647,37 +725,19 @@
         background: rgba(17, 24, 39, 0.96);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--border);
-        padding: 12px 16px;
+        padding: 11px 14px;
       }
-
-      .mobile-topbar-title { font-size: 0.95rem; font-weight: 800; color: #ffffff; }
-
-      .sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 272px;
-        transform: translateX(-100%);
-        transition: transform 0.22s ease;
-        z-index: 60;
-      }
-
+      .mobile-topbar-title { font-size: 0.94rem; font-weight: 800; color: #ffffff; }
+      .sidebar { position: fixed; left: 0; top: 0; width: 280px; transform: translateX(-100%); transition: transform 0.2s ease; z-index: 60; }
       .sidebar.open { transform: translateX(0); }
-
-      .sidebar-backdrop.open {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(2, 6, 23, 0.65);
-        z-index: 50;
-      }
-
-      .main-content { padding: 18px 14px 56px; }
+      .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); z-index: 50; }
+      .main-content { padding: 16px 12px 52px; }
     }
 
     @media (max-width: 680px) {
-      .options-grid, .cheatsheet-grid { grid-template-columns: 1fr; }
-      .header-card { padding: 20px 18px; }
+      .cheatsheet-grid { grid-template-columns: 1fr; }
+      .options-list { padding-left: 0; }
+      .tf-row-card { grid-template-columns: 1fr; align-items: flex-start; }
       .word-bank-card { position: static; }
       .fill-input { width: 100%; margin: 6px 0; }
     }
@@ -694,8 +754,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Lesson navigation">
       <div class="sidebar-brand">
         <span class="sidebar-kicker">Lesson 5</span>
-        <div class="sidebar-title">English Lessons</div>
-        <div class="sidebar-subtitle">Expressing Reasons, Causes, and Explanations</div>
+        <div class="sidebar-title">Expressing Reasons, Causes, and Explanations</div>
       </div>
 
       <div>
@@ -706,11 +765,12 @@
           <button id="tabBtnTest1" type="button" class="tab-btn">✅ 3. Test 1: Choice</button>
           <button id="tabBtnTest2" type="button" class="tab-btn">🧩 4. Test 2: Word Bank</button>
           <button id="tabBtnTest3" type="button" class="tab-btn">✍️ 5. Test 3: Fill-in</button>
+          <button id="tabBtnListening" type="button" class="tab-btn">🎚️ 6. True/False</button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        Left navigation panel for switching between rules, vocabulary, and tests.
+        Highlight any word, phrase, or sentence to translate to Ukrainian.
       </div>
     </aside>
 
@@ -718,143 +778,87 @@
       <div class="container">
         <!-- TAB 1: GRAMMAR -->
         <section id="panelGrammar">
+          <div class="grammar-toolbar">
+            <div class="instruction-bar" style="margin-bottom:0;flex:1 1 320px;">
+              <span id="grammarIntroText">Cause and effect connectors: noun phrases vs. clauses.</span>
+            </div>
+            <div class="lang-toggle" role="group" aria-label="Grammar language">
+              <button id="langEnBtn" type="button" class="lang-btn active">EN</button>
+              <button id="langUaBtn" type="button" class="lang-btn">UA</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="table-wrap">
               <table class="grammar-table">
                 <thead>
                   <tr>
-                    <th>Word / phrase</th>
-                    <th>Form</th>
-                    <th>Example</th>
+                    <th id="thWord">Word / phrase</th>
+                    <th id="thForm">Form</th>
+                    <th id="thExample">Example</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td class="grammar-word">because of</td>
-                    <td><span class="form-pill form-noun">+ noun</span></td>
-                    <td class="grammar-example">We took a break <strong>because of</strong> the constant arguments.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">due to</td>
-                    <td><span class="form-pill form-noun">+ noun</span></td>
-                    <td class="grammar-example"><strong>Due to</strong> stress, we needed time apart to cool off.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">as a result of</td>
-                    <td><span class="form-pill form-noun">+ noun</span></td>
-                    <td class="grammar-example"><strong>As a result of</strong> many misunderstandings, we agreed to cool off for a while.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">owing to</td>
-                    <td><span class="form-pill form-noun">+ noun</span></td>
-                    <td class="grammar-example"><strong>Owing to</strong> different goals, we realized we needed a break.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">since</td>
-                    <td><span class="form-pill form-clause">+ subject + verb</span></td>
-                    <td class="grammar-example"><strong>Since</strong> we couldn't work through our problems, we decided to take a break.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">therefore</td>
-                    <td><span class="form-pill form-clause">+ subject + verb</span></td>
-                    <td class="grammar-example">We weren't happy, <strong>therefore</strong> we decided to cool off for some time.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">as</td>
-                    <td><span class="form-pill form-clause">+ subject + verb</span></td>
-                    <td class="grammar-example"><strong>As</strong> we kept arguing, the relationship started to fall apart.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">for this reason</td>
-                    <td><span class="form-pill form-clause">+ subject + verb</span></td>
-                    <td class="grammar-example">We couldn't stop fighting, and <strong>for this reason</strong>, we took a break.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">that’s why</td>
-                    <td><span class="form-pill form-clause">+ subject + verb</span></td>
-                    <td class="grammar-example">We were stressed out. <strong>That’s why</strong> we needed time to figure things out.</td>
-                  </tr>
-                  <tr>
-                    <td class="grammar-word">because</td>
-                    <td><span class="form-pill form-clause">+ subject + verb</span></td>
-                    <td class="grammar-example">We decided to take a break <strong>because</strong> we were too tired.</td>
-                  </tr>
-                </tbody>
+                <tbody id="grammarTableBody"></tbody>
               </table>
             </div>
           </div>
 
           <div class="card cheatsheet">
-            <h2 class="cheatsheet-title">Швидка шпаргалка</h2>
-            <div class="cheatsheet-grid">
-              <div class="cs-box">
-                <span class="cs-label cs-amber">Причина (+ noun)</span>
-                <p class="cs-text">because of, due to, as a result of, owing to</p>
-              </div>
-              <div class="cs-box">
-                <span class="cs-label cs-indigo">Причина (+ subject + verb)</span>
-                <p class="cs-text">because, since, as</p>
-              </div>
-              <div class="cs-box">
-                <span class="cs-label cs-teal">Наслідок (+ subject + verb)</span>
-                <p class="cs-text">therefore, for this reason, that's why</p>
-              </div>
-              <div class="cs-box">
-                <span class="cs-label cs-green">Пунктуація</span>
-                <p class="cs-text">Перед therefore надійніше ставити крапку з комою (;) або крапку (.).</p>
-              </div>
-            </div>
+            <h2 id="cheatsheetTitle" class="cheatsheet-title">Quick reference</h2>
+            <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
           </div>
 
           <div class="cta-row">
-            <button id="goToVocabBtn" type="button" class="btn btn-primary">Перейти до Vocabulary →</button>
+            <button id="goToVocabBtn" type="button" class="btn btn-primary">Go to Vocabulary →</button>
           </div>
         </section>
 
         <!-- TAB 2: VOCABULARY -->
         <section id="panelVocab" class="hidden">
-          <div class="instruction-bar">Review the lesson words — фразові дієслова з уроку 5 з озвучкою та позначкою вивченого</div>
+          <div class="instruction-bar">Review the lesson phrasal verbs with audio playback and Ukrainian translations.</div>
 
           <div class="controls-panel">
             <div class="stats-row">
               <div class="score-group">
-                <span class="stat-pill">Вивчено: <strong id="vocabLearnedCount">0</strong> / 5</span>
-                <span class="stat-pill">Показано: <strong id="vocabShownCount">5</strong></span>
+                <span class="stat-pill">Learned: <strong id="vocabLearnedCount">0</strong> / 5</span>
+                <span class="stat-pill">Shown: <strong id="vocabShownCount">5</strong></span>
               </div>
               <div class="btn-group">
-                <button id="vocabFilterAll" type="button" class="btn btn-filter-active">Усі</button>
-                <button id="vocabFilterUnlearned" type="button" class="btn">Невивчені</button>
-                <button id="vocabResetBtn" type="button" class="btn">Скинути позначки</button>
+                <button id="vocabFilterAll" type="button" class="btn btn-filter-active">All</button>
+                <button id="vocabFilterUnlearned" type="button" class="btn">Unlearned</button>
+                <button id="vocabResetBtn" type="button" class="btn">Reset marks</button>
               </div>
             </div>
             <div class="progress-track"><div id="vocabProgressBar" class="progress-fill"></div></div>
           </div>
 
           <div class="vocab-toolbar">
-            <input id="vocabSearchInput" type="search" class="vocab-search" placeholder="Пошук за фразою, значенням або перекладом..." autocomplete="off" />
-            <button id="vocabStopAudioBtn" type="button" class="btn">Зупинити озвучку</button>
+            <input id="vocabSearchInput" type="search" class="vocab-search" placeholder="Search phrase, definition, or Ukrainian translation..." autocomplete="off" />
+            <button id="vocabStopAudioBtn" type="button" class="btn">Stop audio</button>
           </div>
 
           <div id="vocabList" class="vocab-list"></div>
 
           <div class="cta-row">
-            <button id="goToTest1FromVocabBtn" type="button" class="btn btn-teal">Перейти до Тесту 1 →</button>
+            <button id="goToTest1FromVocabBtn" type="button" class="btn btn-teal">Go to Test 1 →</button>
           </div>
         </section>
 
         <!-- TAB 3: TEST 1 -->
         <section id="panelTest1" class="hidden">
-          <div class="instruction-bar">Виберіть правильний варіант</div>
+          <div class="instruction-bar">Choose A, B, C, or D to complete each sentence.</div>
           <div class="controls-panel">
             <div class="stats-row">
               <div class="score-group">
-                <span class="stat-pill">Відповідей: <strong id="t1Answered">0</strong> / 10</span>
-                <span class="stat-pill">Правильно: <strong id="t1Score">0</strong> / 10</span>
+                <span class="stat-pill">Set: <strong id="t1SetLabel">1</strong> / 5</span>
+                <span class="stat-pill">Answered: <strong id="t1Answered">0</strong> / 10</span>
+                <span class="stat-pill">Correct: <strong id="t1Score">0</strong> / 10</span>
               </div>
               <div class="btn-group">
-                <button id="t1FilterAll" type="button" class="btn btn-filter-active">Усі</button>
-                <button id="t1FilterWrong" type="button" class="btn">Помилки</button>
-                <button id="t1ResetBtn" type="button" class="btn">Скинути тест</button>
+                <button id="t1FilterAll" type="button" class="btn btn-filter-active">All</button>
+                <button id="t1FilterWrong" type="button" class="btn">Mistakes</button>
+                <button id="t1ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t1ResetBtn" type="button" class="btn">Reset test</button>
               </div>
             </div>
             <div class="progress-track"><div id="t1ProgressBar" class="progress-fill"></div></div>
@@ -862,57 +866,61 @@
           <div id="t1QuestionsList" class="questions-list"></div>
           <div id="t1CompletionBanner" class="completion-banner hidden">
             <div>
-              <div class="completion-title">Тест 1 завершено!</div>
+              <div class="completion-title">Test 1 completed!</div>
               <div id="t1CompletionText" class="completion-sub"></div>
             </div>
-            <button id="goToTest2Btn" type="button" class="btn btn-teal">Перейти до Тесту 2 →</button>
+            <button id="goToTest2Btn" type="button" class="btn btn-teal">Go to Test 2 →</button>
           </div>
         </section>
 
         <!-- TAB 4: TEST 2 -->
         <section id="panelTest2" class="hidden">
-          <div class="instruction-bar">Перетягніть слово з банку в пропуск або клікніть слово, потім пропуск</div>
+          <div class="instruction-bar">Drag a phrase from the word bank into a blank, or click a phrase and then click a blank.</div>
           <div class="controls-panel">
             <div class="stats-row">
               <div class="score-group">
-                <span class="stat-pill">Правильно: <strong id="t2Score">0</strong> / 10</span>
+                <span class="stat-pill">Set: <strong id="t2SetLabel">1</strong> / 5</span>
+                <span class="stat-pill">Correct: <strong id="t2Score">0</strong> / 10</span>
               </div>
               <div class="btn-group">
-                <button id="t2ResetBtn" type="button" class="btn">Скинути тест</button>
+                <button id="t2ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t2ResetBtn" type="button" class="btn">Reset test</button>
               </div>
             </div>
             <div class="progress-track"><div id="t2ProgressBar" class="progress-fill"></div></div>
           </div>
           <div class="word-bank-card">
-            <div class="bank-title">Банк слів</div>
+            <div class="bank-title">Word bank</div>
             <div id="t2WordBank" class="word-bank"></div>
           </div>
           <div id="t2QuestionsList" class="questions-list"></div>
           <div id="t2CompletionBanner" class="completion-banner hidden">
             <div>
-              <div class="completion-title">Чудова робота! Усі 10 пропусків заповнено правильно.</div>
-              <div class="completion-sub">Можете перейти до ручного вводу слів у Тесті 3.</div>
+              <div class="completion-title">Great job! All 10 blanks are correct.</div>
+              <div class="completion-sub">Move on to manual typing in Test 3.</div>
             </div>
             <div class="btn-group">
-              <button id="goToTest3Btn" type="button" class="btn btn-teal">Перейти до Тесту 3 →</button>
-              <button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Пройти ще раз</button>
+              <button id="goToTest3Btn" type="button" class="btn btn-teal">Go to Test 3 →</button>
+              <button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Try again</button>
             </div>
           </div>
         </section>
 
         <!-- TAB 5: TEST 3 -->
         <section id="panelTest3" class="hidden">
-          <div class="instruction-bar">Впишіть слово або фразу вручну. Перевірка спрацює після натискання Enter або виходу з поля (кліку збоку).</div>
+          <div class="instruction-bar">Type the connector manually. Press Enter or click outside the field to check.</div>
           <div class="controls-panel">
             <div class="stats-row">
               <div class="score-group">
-                <span class="stat-pill">Перевірено: <strong id="t3Checked">0</strong> / 10</span>
-                <span class="stat-pill">Правильно: <strong id="t3Score">0</strong> / 10</span>
+                <span class="stat-pill">Set: <strong id="t3SetLabel">1</strong> / 5</span>
+                <span class="stat-pill">Checked: <strong id="t3Checked">0</strong> / 10</span>
+                <span class="stat-pill">Correct: <strong id="t3Score">0</strong> / 10</span>
               </div>
               <div class="btn-group">
-                <button id="t3FilterAll" type="button" class="btn btn-filter-active">Усі</button>
-                <button id="t3FilterWrong" type="button" class="btn">Помилки</button>
-                <button id="t3ResetBtn" type="button" class="btn">Скинути тест</button>
+                <button id="t3FilterAll" type="button" class="btn btn-filter-active">All</button>
+                <button id="t3FilterWrong" type="button" class="btn">Mistakes</button>
+                <button id="t3ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t3ResetBtn" type="button" class="btn">Reset test</button>
               </div>
             </div>
             <div class="progress-track"><div id="t3ProgressBar" class="progress-fill"></div></div>
@@ -920,109 +928,320 @@
           <div id="t3QuestionsList" class="questions-list"></div>
           <div id="t3CompletionBanner" class="completion-banner hidden">
             <div>
-              <div class="completion-title">Тест 3 завершено!</div>
+              <div class="completion-title">Test 3 completed!</div>
               <div id="t3CompletionText" class="completion-sub"></div>
             </div>
-            <button id="t3RestartBannerBtn" type="button" class="btn btn-primary">Пройти ще раз</button>
+            <button id="t3RestartBannerBtn" type="button" class="btn btn-primary">Try again</button>
           </div>
+        </section>
+
+        <!-- TAB 6: TRUE/FALSE (Reading & Audio Switcher) -->
+        <section id="panelListening" class="hidden">
+          <div class="instruction-bar">Read the passage and listen to the audio (switch between Recording A and Recording B). Toggle FALSE / TRUE sliders (6 questions each, 12 total), then click Check answers.</div>
+
+          <div class="controls-panel">
+            <div class="stats-row">
+              <div class="score-group">
+                <span class="stat-pill">Total Checked: <strong id="tfTotalChecked">0</strong> / 12</span>
+                <span class="stat-pill">Total Score: <strong id="tfTotalScore">0</strong> / 12</span>
+              </div>
+              <div class="btn-group">
+                <button id="tfCheckAllBtn" type="button" class="btn btn-primary">Check all</button>
+                <button id="tfResetAllBtn" type="button" class="btn">Reset all</button>
+              </div>
+            </div>
+            <div class="progress-track"><div id="tfTotalProgressBar" class="progress-fill"></div></div>
+          </div>
+
+          <div id="tfMediaBlocksContainer"></div>
         </section>
       </div>
     </main>
   </div>
 
+  <!-- Selection Translation Popover -->
+  <div id="translatePopover" class="translate-popover hidden" role="dialog" aria-label="Translation">
+    <div class="translate-popover-head">
+      <span id="translateBadge">EN → UK</span>
+      <button id="translateCloseBtn" type="button" class="translate-popover-close" aria-label="Close">✕</button>
+    </div>
+    <div id="translateSource" class="translate-popover-source"></div>
+    <div id="translateResult" class="translate-popover-result"></div>
+  </div>
+
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      const grammarRows = [
+        { word: "because of", formType: "noun", formEn: "+ noun", formUa: "+ іменник", example: "We took a break <strong>because of</strong> the constant arguments.", expEn: "Used before a noun phrase to state the cause.", expUa: "Вживається перед іменниковою групою для пояснення причини." },
+        { word: "due to", formType: "noun", formEn: "+ noun", formUa: "+ іменник", example: "<strong>Due to</strong> stress, we needed time apart to cool off.", expEn: "Formal/neutral noun-phrase cause marker.", expUa: "Позначає причину перед іменником або іменниковою групою." },
+        { word: "as a result of", formType: "noun", formEn: "+ noun", formUa: "+ іменник", example: "<strong>As a result of</strong> many misunderstandings, we agreed to cool off for a while.", expEn: "Highlights an outcome triggered by a noun phrase.", expUa: "Підкреслює наслідок, викликаний певною подією чи явищем." },
+        { word: "owing to", formType: "noun", formEn: "+ noun", formUa: "+ іменник", example: "<strong>Owing to</strong> different goals, we realized we needed a break.", expEn: "Slightly formal connector followed by a noun phrase.", expUa: "Дещо формальніший синонім because of перед іменником." },
+        { word: "since", formType: "clause", formEn: "+ subject + verb", formUa: "+ підмет + присудок", example: "<strong>Since</strong> we couldn't work through our problems, we decided to take a break.", expEn: "Introduces a known reason using a full clause.", expUa: "Вводить відому причину в повноцінному реченні." },
+        { word: "therefore", formType: "clause", formEn: "+ subject + verb", formUa: "+ підмет + присудок", example: "We weren't happy, <strong>therefore</strong> we decided to cool off for some time.", expEn: "Shows a logical conclusion; semicolon or period is safest before it.", expUa: "Показує логічний висновок; надійніше ставити ; або . перед ним." },
+        { word: "as", formType: "clause", formEn: "+ subject + verb", formUa: "+ підмет + присудок", example: "<strong>As</strong> we kept arguing, the relationship started to fall apart.", expEn: "Connects a background cause/action with a clause.", expUa: "Поєднує фонову причину або дію з реченням." },
+        { word: "for this reason", formType: "clause", formEn: "+ subject + verb", formUa: "+ підмет + присудок", example: "We couldn't stop fighting, and <strong>for this reason</strong>, we took a break.", expEn: "Result phrase often paired with a coordinating conjunction.", expUa: "Фраза-наслідок, часто після сполучника та коми." },
+        { word: "that’s why", formType: "clause", formEn: "+ subject + verb", formUa: "+ підмет + присудок", example: "We were stressed out. <strong>That’s why</strong> we needed time to figure things out.", expEn: "Conversational way to state the result of a previous sentence.", expUa: "Розмовний спосіб назвати наслідок попереднього речення." },
+        { word: "because", formType: "clause", formEn: "+ subject + verb", formUa: "+ підмет + присудок", example: "We decided to take a break <strong>because</strong> we were too tired.", expEn: "Direct reason conjunction followed by subject + verb.", expUa: "Прямий сполучник причини перед підметом і присудком." }
+      ];
+
       const vocabData = [
+        { id: "break-up", phrase: "to break up", definition: "to end a romantic relationship", ua: "розійтися, розірвати стосунки", example: "They decided to break up after realizing they couldn't solve their issues together." },
+        { id: "work-through", phrase: "to work through", definition: "to solve or deal with problems", ua: "пропрацювати, подолати проблеми", example: "Despite their efforts to work through their problems, they felt like their relationship had no future." },
+        { id: "move-on", phrase: "to move on", definition: "to stop focusing on the past and look forward", ua: "рухатися далі, відпустити минуле", example: "It's hard to move on after a relationship ends, but it's often necessary for personal growth." },
+        { id: "cool-off", phrase: "to cool off", definition: "to calm down after being upset", ua: "охолонути, заспокоїтися після сварки", example: "Sometimes, couples need time to cool off before they can discuss things calmly." },
+        { id: "figure-out", phrase: "to figure out", definition: "to understand or find a solution", ua: "розібратися, знайти рішення", example: "After a long conversation, they agreed to take a break to figure out what they truly wanted." }
+      ];
+
+      const connectors = ["because of", "due to", "as a result of", "owing to", "since", "therefore", "as", "for this reason", "that's why", "because"];
+
+      const test1Pool = [
+        [
+          { id: 1, question: "Vanya bought a new coat ___ the cold weather.", options: ["because of", "since", "therefore", "that's why"], answer: "because of", explanation: "Noun phrase (the cold weather) requires because of." },
+          { id: 2, question: "___ Oksana forgot her keys, she waited outside for twenty minutes.", options: ["Due to", "As", "As a result of", "Owing to"], answer: "As", explanation: "Followed by subject + verb (Oksana forgot her keys)." },
+          { id: 3, question: "The bus was full; ___, we took a taxi.", options: ["because", "owing to", "therefore", "since"], answer: "therefore", explanation: "After a semicolon for a result, use therefore." },
+          { id: 4, question: "They stayed at the café ___ it started snowing.", options: ["due to", "because", "as a result of", "owing to"], answer: "because", explanation: "Followed by a full clause (it started snowing)." },
+          { id: 5, question: "The concert was postponed ___ the singer's illness.", options: ["since", "as", "owing to", "that's why"], answer: "owing to", explanation: "Noun phrase (the singer's illness) takes owing to." },
+          { id: 6, question: "Max lost his wallet. ___ he couldn't pay for lunch.", options: ["That's why", "Because of", "As", "Due to"], answer: "That's why", explanation: "Introduces the result after a separate sentence." },
+          { id: 7, question: "___ the supermarket was closed, we ordered pizza.", options: ["Due to", "As a result of", "Since", "Owing to"], answer: "Since", explanation: "Followed by subject + verb (the supermarket was closed)." },
+          { id: 8, question: "The shoes were too small, and ___, she returned them.", options: ["for this reason", "because of", "as", "due to"], answer: "for this reason", explanation: "Result expression after 'and' and a comma." },
+          { id: 9, question: "He got a headache ___ too much screen time.", options: ["because", "since", "as a result of", "therefore"], answer: "as a result of", explanation: "Noun phrase (too much screen time) takes as a result of." },
+          { id: 10, question: "It was raining hard, so ___ we stayed home and watched a movie.", options: ["owing to", "because of", "that's why", "since"], answer: "that's why", explanation: "States the result of the preceding situation." }
+        ],
+        [
+          { id: 1, question: "The flight was canceled ___ dense fog.", options: ["because of", "since", "therefore", "as"], answer: "because of", explanation: "Dense fog is a noun phrase." },
+          { id: 2, question: "___ she had already seen the film, she skipped it.", options: ["Due to", "Since", "Owing to", "As a result of"], answer: "Since", explanation: "Followed by a clause (she had already seen the film)." },
+          { id: 3, question: "The server crashed; ___, deployments were paused.", options: ["because", "because of", "therefore", "as"], answer: "therefore", explanation: "Logical consequence after a semicolon." },
+          { id: 4, question: "I turned on the heater ___ the room was freezing.", options: ["due to", "because", "as a result of", "owing to"], answer: "because", explanation: "Followed by subject + verb." },
+          { id: 5, question: "___ budget cuts, the team delayed hiring.", options: ["Due to", "As", "Since", "That's why"], answer: "Due to", explanation: "Budget cuts is a noun phrase." },
+          { id: 6, question: "We missed the last train. ___ we walked back.", options: ["That's why", "Owing to", "As", "Because of"], answer: "That's why", explanation: "Introduces the result in a new sentence." },
+          { id: 7, question: "___ they kept arguing, they decided to cool off.", options: ["As", "Due to", "As a result of", "Owing to"], answer: "As", explanation: "Followed by subject + verb (they kept arguing)." },
+          { id: 8, question: "The file was corrupted, and ___, we restored a backup.", options: ["for this reason", "because", "since", "due to"], answer: "for this reason", explanation: "Natural result marker after 'and,'." },
+          { id: 9, question: "Sales dropped ___ higher shipping fees.", options: ["as", "since", "as a result of", "therefore"], answer: "as a result of", explanation: "Noun phrase after the connector." },
+          { id: 10, question: "He had no signal, ___ he couldn't send the photo.", options: ["that's why", "because of", "owing to", "due to"], answer: "that's why", explanation: "States the resulting outcome." }
+        ],
+        [
+          { id: 1, question: "They postponed the trip ___ rising fuel prices.", options: ["owing to", "since", "therefore", "as"], answer: "owing to", explanation: "Rising fuel prices is a noun phrase." },
+          { id: 2, question: "___ the battery was low, I saved the draft.", options: ["Due to", "As", "As a result of", "Owing to"], answer: "As", explanation: "Followed by a clause." },
+          { id: 3, question: "The road flooded; ___, buses took a detour.", options: ["because", "therefore", "since", "because of"], answer: "therefore", explanation: "Result after a semicolon." },
+          { id: 4, question: "We left early ___ we had an early shift.", options: ["due to", "because", "owing to", "as a result of"], answer: "because", explanation: "Followed by subject + verb." },
+          { id: 5, question: "___ a power outage, the lights went out.", options: ["Because of", "Since", "As", "Therefore"], answer: "Because of", explanation: "A power outage is a noun phrase." },
+          { id: 6, question: "She studied abroad. ___ her spoken English improved.", options: ["That's why", "Due to", "As", "Because of"], answer: "That's why", explanation: "Result of the previous sentence." },
+          { id: 7, question: "___ everyone agreed, we closed the meeting.", options: ["Since", "Due to", "As a result of", "Owing to"], answer: "Since", explanation: "Followed by a clause." },
+          { id: 8, question: "The bridge was closed, and ___, traffic backed up.", options: ["for this reason", "because", "as", "due to"], answer: "for this reason", explanation: "Result phrase after 'and,'." },
+          { id: 9, question: "He got promoted ___ his consistent work.", options: ["since", "as", "as a result of", "therefore"], answer: "as a result of", explanation: "Noun phrase follows." },
+          { id: 10, question: "The café was noisy, ___ we moved outside.", options: ["that's why", "because of", "owing to", "due to"], answer: "that's why", explanation: "Conversational result." }
+        ],
+        [
+          { id: 1, question: "The match was stopped ___ heavy hail.", options: ["due to", "since", "therefore", "as"], answer: "due to", explanation: "Heavy hail is a noun phrase." },
+          { id: 2, question: "___ we were running late, we skipped coffee.", options: ["As", "Due to", "Owing to", "As a result of"], answer: "As", explanation: "Followed by subject + verb." },
+          { id: 3, question: "The link expired; ___, nobody could open it.", options: ["because", "therefore", "because of", "since"], answer: "therefore", explanation: "Result after a semicolon." },
+          { id: 4, question: "I couldn't sleep ___ the neighbors were loud.", options: ["owing to", "because", "due to", "as a result of"], answer: "because", explanation: "Followed by a full clause." },
+          { id: 5, question: "___ technical issues, the webinar started late.", options: ["As a result of", "Since", "As", "Therefore"], answer: "As a result of", explanation: "Noun phrase follows." },
+          { id: 6, question: "He moved to Lviv. ___ he wanted a fresh start.", options: ["That's why", "Because of", "Due to", "Owing to"], answer: "That's why", explanation: "Links to the previous statement." },
+          { id: 7, question: "___ there were no seats left, we stood.", options: ["Since", "Due to", "Owing to", "As a result of"], answer: "Since", explanation: "Followed by a clause." },
+          { id: 8, question: "The app crashed, and ___, users left bad reviews.", options: ["for this reason", "because", "since", "due to"], answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, question: "They saved time ___ better planning.", options: ["as", "since", "owing to", "therefore"], answer: "owing to", explanation: "Noun phrase follows." },
+          { id: 10, question: "The store ran out of stock, ___ we ordered online.", options: ["that's why", "because of", "due to", "owing to"], answer: "that's why", explanation: "Result statement." }
+        ],
+        [
+          { id: 1, question: "We took a break ___ constant miscommunication.", options: ["because of", "since", "therefore", "as"], answer: "because of", explanation: "Noun phrase follows." },
+          { id: 2, question: "___ the train was full, we waited for the next one.", options: ["As", "Due to", "Owing to", "As a result of"], answer: "As", explanation: "Followed by subject + verb." },
+          { id: 3, question: "The test failed; ___, we revised the script.", options: ["because", "therefore", "because of", "since"], answer: "therefore", explanation: "Result after a semicolon." },
+          { id: 4, question: "They couldn't talk calmly ___ they were exhausted.", options: ["due to", "because", "owing to", "as a result of"], answer: "because", explanation: "Followed by a clause." },
+          { id: 5, question: "___ repeated delays, the client asked for a call.", options: ["Owing to", "Since", "As", "Therefore"], answer: "Owing to", explanation: "Noun phrase follows." },
+          { id: 6, question: "She finished early. ___ she had time to review.", options: ["That's why", "Because of", "Due to", "As a result of"], answer: "That's why", explanation: "Result after a full sentence." },
+          { id: 7, question: "___ you already know the rules, let's start.", options: ["Since", "Due to", "Owing to", "As a result of"], answer: "Since", explanation: "Followed by subject + verb." },
+          { id: 8, question: "The cable was loose, and ___, the monitor flickered.", options: ["for this reason", "because", "as", "due to"], answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, question: "The delay happened ___ a missing signature.", options: ["since", "as", "due to", "therefore"], answer: "due to", explanation: "Noun phrase follows." },
+          { id: 10, question: "We wanted quiet, ___ we booked a corner table.", options: ["that's why", "because of", "owing to", "as a result of"], answer: "that's why", explanation: "Result statement." }
+        ]
+      ];
+
+      const test2Pool = [
+        [
+          { id: 1, before: "Vanya stayed home ", after: " the heavy rain.", answer: "because of", explanation: "Noun phrase takes because of." },
+          { id: 2, before: "The train was delayed ", after: " snow on the tracks.", answer: "due to", explanation: "Noun phrase takes due to." },
+          { id: 3, before: "They canceled the picnic ", after: " the strong wind.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+          { id: 4, before: "The flight was canceled ", after: " bad weather.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+          { id: 5, before: "", after: " Maria was tired, she went to bed early.", answer: "since", explanation: "Clause takes since." },
+          { id: 6, before: "The shop was closed; ", after: ", we bought bread at the kiosk.", answer: "therefore", explanation: "Result after semicolon." },
+          { id: 7, before: "", after: " they had no money left, they walked home.", answer: "as", explanation: "Clause takes as." },
+          { id: 8, before: "The café was full, and ", after: ", we sat on a bench in the park.", answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, before: "Olena forgot her umbrella. ", after: " she got completely wet.", answer: "that's why", explanation: "Result in a new sentence." },
+          { id: 10, before: "He missed the bus ", after: " he woke up late.", answer: "because", explanation: "Clause takes because." }
+        ],
+        [
+          { id: 1, before: "We rescheduled ", after: " the storm warning.", answer: "because of", explanation: "Noun phrase takes because of." },
+          { id: 2, before: "The outage happened ", after: " a blown transformer.", answer: "due to", explanation: "Noun phrase takes due to." },
+          { id: 3, before: "They lost data ", after: " an unverified update.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+          { id: 4, before: "The park closed ", after: " falling branches.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+          { id: 5, before: "", after: " the meeting ended early, we grabbed lunch.", answer: "since", explanation: "Clause takes since." },
+          { id: 6, before: "No seats remained; ", after: ", we stood at the back.", answer: "therefore", explanation: "Result after semicolon." },
+          { id: 7, before: "", after: " the Wi-Fi dropped, we saved locally.", answer: "as", explanation: "Clause takes as." },
+          { id: 8, before: "The file was huge, and ", after: ", upload took ten minutes.", answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, before: "He lost his badge. ", after: " security checked his ID.", answer: "that's why", explanation: "Result in a new sentence." },
+          { id: 10, before: "She stayed in ", after: " she felt unwell.", answer: "because", explanation: "Clause takes because." }
+        ],
+        [
+          { id: 1, before: "The ferry stopped ", after: " thick mist.", answer: "because of", explanation: "Noun phrase takes because of." },
+          { id: 2, before: "Errors appeared ", after: " wrong coordinates.", answer: "due to", explanation: "Noun phrase takes due to." },
+          { id: 3, before: "Costs rose ", after: " supply shortages.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+          { id: 4, before: "Access was limited ", after: " maintenance work.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+          { id: 5, before: "", after: " the printer jammed, we sent PDFs.", answer: "since", explanation: "Clause takes since." },
+          { id: 6, before: "The queue was long; ", after: ", we came back later.", answer: "therefore", explanation: "Result after semicolon." },
+          { id: 7, before: "", after: " the sun set, it got chilly.", answer: "as", explanation: "Clause takes as." },
+          { id: 8, before: "The room was cold, and ", after: ", we kept our coats on.", answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, before: "They missed the deadline. ", after: " they asked for an extension.", answer: "that's why", explanation: "Result in a new sentence." },
+          { id: 10, before: "I brought an umbrella ", after: " clouds gathered.", answer: "because", explanation: "Clause takes because." }
+        ],
+        [
+          { id: 1, before: "We took a cab ", after: " the strike.", answer: "because of", explanation: "Noun phrase takes because of." },
+          { id: 2, before: "The noise continued ", after: " road repairs.", answer: "due to", explanation: "Noun phrase takes due to." },
+          { id: 3, before: "Delays grew ", after: " customs checks.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+          { id: 4, before: "The bridge vibrated ", after: " heavy trucks.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+          { id: 5, before: "", after: " the draft looked solid, we shared it.", answer: "since", explanation: "Clause takes since." },
+          { id: 6, before: "The mic failed; ", after: ", we switched rooms.", answer: "therefore", explanation: "Result after semicolon." },
+          { id: 7, before: "", after: " the rain eased, we jogged.", answer: "as", explanation: "Clause takes as." },
+          { id: 8, before: "The key broke, and ", after: ", we called a locksmith.", answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, before: "She muted her mic. ", after: " nobody heard her.", answer: "that's why", explanation: "Result in a new sentence." },
+          { id: 10, before: "He called ahead ", after: " traffic was heavy.", answer: "because", explanation: "Clause takes because." }
+        ],
+        [
+          { id: 1, before: "We paused review ", after: " missing specs.", answer: "because of", explanation: "Noun phrase takes because of." },
+          { id: 2, before: "The lag came ", after: " high latency.", answer: "due to", explanation: "Noun phrase takes due to." },
+          { id: 3, before: "Rework happened ", after: " old references.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+          { id: 4, before: "The detour started ", after: " fallen trees.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+          { id: 5, before: "", after: " the test passed, we merged it.", answer: "since", explanation: "Clause takes since." },
+          { id: 6, before: "The alarm rang; ", after: ", everyone evacuated.", answer: "therefore", explanation: "Result after semicolon." },
+          { id: 7, before: "", after: " night fell, lamps turned on.", answer: "as", explanation: "Clause takes as." },
+          { id: 8, before: "The battery died, and ", after: ", the phone turned off.", answer: "for this reason", explanation: "Result after 'and,'." },
+          { id: 9, before: "He saved two copies. ", after: " nothing was lost.", answer: "that's why", explanation: "Result in a new sentence." },
+          { id: 10, before: "We took notes ", after: " the details mattered.", answer: "because", explanation: "Clause takes because." }
+        ]
+      ];
+
+      const test3Pool = test2Pool.map(function (set, sIdx) {
+        return set.map(function (q, qIdx) {
+          return { id: q.id, before: q.before, after: q.after, answer: q.answer, explanation: "Set " + (sIdx + 1) + " #" + (qIdx + 1) + ": " + q.explanation };
+        });
+      });
+
+      const trueFalseBlocks = [
         {
-          id: "break-up",
-          phrase: "to break up",
-          definition: "to end a romantic relationship",
-          ua: "розійтися, розірвати стосунки",
-          example: "They decided to break up after realizing they couldn't solve their issues together."
+          id: "reading1",
+          kind: "reading",
+          badge: "1. Reading Comprehension · B1–B2",
+          title: "Choosing Space Over Hasty Decisions",
+          subtitle: "Read the passage (~140 words) and evaluate the 6 statements below.",
+          passage:
+            "When Elena and Tom started arguing every evening, neither of them wanted to break up immediately, yet both felt drained. " +
+            "Due to rising work pressure, small misunderstandings quickly turned into heated debates. " +
+            "As a result of those tense nights, they agreed to cool off for ten days instead of sending angry messages. " +
+            "Since they genuinely cared about their history, they hoped a quiet pause would help them figure out whether they could still work through their differences. " +
+            "During the break, Elena realized she had ignored her own boundaries, while Tom saw how rarely he listened. " +
+            "Therefore, when they met again, they spoke calmly about what had gone wrong. " +
+            "Because of that honesty, they decided either to rebuild trust step by step or to move on with mutual respect.",
+          questions: [
+            { id: 1, statement: "Elena and Tom wanted to break up immediately when the arguments started.", answer: false, correction: "Neither wanted to break up immediately, even though both felt drained." },
+            { id: 2, statement: "Rising work pressure contributed to small misunderstandings turning into debates.", answer: true, correction: "Due to rising work pressure, small misunderstandings quickly turned into heated debates." },
+            { id: 3, statement: "They chose to cool off for ten days instead of exchanging angry messages.", answer: true, correction: "As a result of those tense nights, they agreed to cool off for ten days." },
+            { id: 4, statement: "They stopped caring about their shared history before the pause.", answer: false, correction: "Since they genuinely cared about their history, they hoped a pause would help." },
+            { id: 5, statement: "Their second meeting was calmer because of their honesty during the break.", answer: true, correction: "Because of that honesty, they spoke calmly when they met again." },
+            { id: 6, statement: "The passage says they definitely stayed together forever.", answer: false, correction: "They decided either to rebuild trust or to move on with mutual respect." }
+          ]
         },
         {
-          id: "work-through",
-          phrase: "to work through",
-          definition: "to solve or deal with problems",
-          ua: "пропрацювати, подолати проблеми",
-          example: "Despite their efforts to work through their problems, they felt like their relationship had no future."
-        },
-        {
-          id: "move-on",
-          phrase: "to move on",
-          definition: "to stop focusing on the past and look forward",
-          ua: "рухатися далі, відпустити минуле",
-          example: "It's hard to move on after a relationship ends, but it's often necessary for personal growth."
-        },
-        {
-          id: "cool-off",
-          phrase: "to cool off",
-          definition: "to calm down after being upset",
-          ua: "охолонути, заспокоїтися після сварки",
-          example: "Sometimes, couples need time to cool off before they can discuss things calmly."
-        },
-        {
-          id: "figure-out",
-          phrase: "to figure out",
-          definition: "to understand or find a solution",
-          ua: "розібратися, знайти рішення",
-          example: "After a long conversation, they agreed to take a break to figure out what they truly wanted."
+          id: "audioSwitcher",
+          kind: "audio-switcher",
+          badge: "2. Listening Comprehension · B1–B2",
+          title: "Audio Passages (Switch Recordings)",
+          subtitle: "Use the switcher button to swap between Recording A and Recording B — only one plays at a time.",
+          defaultVariant: "recA",
+          variants: {
+            recA: {
+              id: "recA",
+              label: "Recording A: Relationship Cool-Off",
+              badge: "Recording A · Dialogue",
+              title: "Cooling Off After Arguments",
+              subtitle: "Two partners discuss taking a short break to cool off and figure things out.",
+              rateDefault: 0.9,
+              transcript:
+                "After months of recurring disagreements, Maya and Daniel decided to take a step back. " +
+                "It was not that they stopped caring about each other; rather, every conversation seemed to escalate before either of them could explain their point. " +
+                "As a result of constant tension, honest communication had become almost impossible. " +
+                "Maya suggested they cool off for two weeks so they could figure out what they truly wanted from the future. " +
+                "Since they had different priorities regarding relocation, rushing into a decision would only make things worse. " +
+                "During the break, both of them tried to work through their own expectations instead of blaming the other.",
+              questions: [
+                { id: 1, statement: "Maya and Daniel took a break because they completely stopped caring for each other.", answer: false, correction: "They still cared, but conversations escalated before they could explain." },
+                { id: 2, statement: "Constant tension made honest communication very difficult.", answer: true, correction: "As a result of constant tension, honest communication had become almost impossible." },
+                { id: 3, statement: "Maya proposed a two-week pause to cool off.", answer: true, correction: "Maya suggested they cool off for two weeks." },
+                { id: 4, statement: "They already shared the exact same plans about relocating.", answer: false, correction: "They had different priorities regarding relocation." },
+                { id: 5, statement: "During the break, both focused only on blaming each other.", answer: false, correction: "They tried to work through their own expectations instead of blaming." },
+                { id: 6, statement: "Rushing into a decision was seen as helpful in the passage.", answer: false, correction: "Rushing into a decision would only make things worse." }
+              ]
+            },
+            recB: {
+              id: "recB",
+              label: "Recording B: Moving On & Balance",
+              badge: "Recording B · Monologue",
+              title: "Moving On & Career/Life Balance",
+              subtitle: "A speaker reflects on moving on after a breakup and restoring balance at work.",
+              rateDefault: 0.95,
+              transcript:
+                "After Liam and Nora ended their relationship, Liam felt stuck for months. " +
+                "Because of long overtime hours, he had no space to process what happened. " +
+                "Once he cut back on extra shifts, he finally began to work through his feelings. " +
+                "Since their goals had drifted apart, accepting the breakup was difficult but necessary. " +
+                "Therefore, he joined a running club and started setting clearer evening limits. " +
+                "As a result of those habits, he feels ready to move on with a healthier routine.",
+              questions: [
+                { id: 1, statement: "Liam immediately felt completely over the breakup.", answer: false, correction: "He felt stuck for months after ending the relationship." },
+                { id: 2, statement: "Long overtime hours limited his time to process the breakup.", answer: true, correction: "Because of long overtime hours, he had no space to process what happened." },
+                { id: 3, statement: "Cutting back on extra shifts helped him work through his feelings.", answer: true, correction: "Once he cut back on extra shifts, he began to work through his feelings." },
+                { id: 4, statement: "Liam and Nora broke up because their goals stayed identical.", answer: false, correction: "Since their goals had drifted apart, accepting the breakup was necessary." },
+                { id: 5, statement: "He set clearer evening limits and joined a running club.", answer: true, correction: "Therefore, he joined a running club and set clearer evening limits." },
+                { id: 6, statement: "His new habits left him less balanced than before.", answer: false, correction: "As a result of those habits, he feels ready to move on with a healthier routine." }
+              ]
+            }
+          }
         }
       ];
 
-      const test1Data = [
-        { id: 1, question: "Vanya bought a new coat ___ the cold weather.", options: ["because of", "since", "therefore", "that's why"], answer: "because of", explanation: "Після іменникової групи (the cold weather) вживається because of." },
-        { id: 2, question: "___ Oksana forgot her keys, she waited outside for twenty minutes.", options: ["Due to", "As", "As a result of", "Owing to"], answer: "As", explanation: "Далі йде підмет + присудок (Oksana forgot her keys), тому підходить As." },
-        { id: 3, question: "The bus was full; ___, we took a taxi.", options: ["because", "owing to", "therefore", "since"], answer: "therefore", explanation: "Після крапки з комою для вираження наслідку використовується therefore." },
-        { id: 4, question: "They stayed at the café ___ it started snowing.", options: ["due to", "because", "as a result of", "owing to"], answer: "because", explanation: "Перед повноцінним реченням (it started snowing) ставиться because." },
-        { id: 5, question: "The concert was postponed ___ the singer's illness.", options: ["since", "as", "owing to", "that's why"], answer: "owing to", explanation: "Після іменникової групи (the singer's illness) підходить owing to." },
-        { id: 6, question: "Max lost his wallet. ___ he couldn't pay for lunch.", options: ["That's why", "Because of", "As", "Due to"], answer: "That's why", explanation: "Після окремого речення наслідок вводить That's why." },
-        { id: 7, question: "___ the supermarket was closed, we ordered pizza.", options: ["Due to", "As a result of", "Since", "Owing to"], answer: "Since", explanation: "Далі йде підмет + присудок (the supermarket was closed), тому підходить Since." },
-        { id: 8, question: "The shoes were too small, and ___, she returned them.", options: ["for this reason", "because of", "as", "due to"], answer: "for this reason", explanation: "Після and та коми для вираження наслідку використовується for this reason." },
-        { id: 9, question: "He got a headache ___ too much screen time.", options: ["because", "since", "as a result of", "therefore"], answer: "as a result of", explanation: "Після іменникової групи (too much screen time) вживається as a result of." },
-        { id: 10, question: "It was raining hard, so ___ we stayed home and watched a movie.", options: ["owing to", "because of", "that's why", "since"], answer: "that's why", explanation: "Тут виражається наслідок після попередньої події — that's why." }
-      ];
-
-      const wordBankPhrases = [
-        "because of", "due to", "as a result of", "owing to", "since",
-        "therefore", "as", "for this reason", "that's why", "because"
-      ];
-
-      const test2Data = [
-        { id: 1, before: "Vanya stayed home ", after: " the heavy rain.", answer: "because of", explanation: "Іменникова група (the heavy rain) вимагає because of." },
-        { id: 2, before: "The train was delayed ", after: " snow on the tracks.", answer: "due to", explanation: "Після іменникової групи (snow on the tracks) підходить due to." },
-        { id: 3, before: "They canceled the picnic ", after: " the strong wind.", answer: "as a result of", explanation: "Іменникова група (the strong wind) поєднується з as a result of." },
-        { id: 4, before: "The flight was canceled ", after: " bad weather.", answer: "owing to", explanation: "Після іменникової групи (bad weather) вживається owing to." },
-        { id: 5, before: "", after: " Maria was tired, she went to bed early.", answer: "since", explanation: "Перед підметом і присудком (Maria was tired) ставиться since." },
-        { id: 6, before: "The shop was closed; ", after: ", we bought bread at the kiosk.", answer: "therefore", explanation: "Після крапки з комою наслідок вводить therefore." },
-        { id: 7, before: "", after: " they had no money left, they walked home.", answer: "as", explanation: "Далі йде повноцінне речення (they had no money left), тому підходить as." },
-        { id: 8, before: "The café was full, and ", after: ", we sat on a bench in the park.", answer: "for this reason", explanation: "Після and та коми наслідок передається через for this reason." },
-        { id: 9, before: "Olena forgot her umbrella. ", after: " she got completely wet.", answer: "that's why", explanation: "На початку нового речення для вираження наслідку ставиться that's why." },
-        { id: 10, before: "He missed the bus ", after: " he woke up late.", answer: "because", explanation: "Перед підметом і присудком (he woke up late) вживається because." }
-      ];
-
-      const test3Data = [
-        { id: 1, before: "We took a break ", after: " the constant arguments.", answer: "because of", explanation: "Після іменникової групи (the constant arguments) вживається because of." },
-        { id: 2, before: "", after: " stress, we needed time apart to cool off.", answer: "due to", explanation: "На початку перед іменником stress підходить due to." },
-        { id: 3, before: "They missed the meeting ", after: " the traffic jam.", answer: "as a result of", explanation: "Після іменникової групи (the traffic jam) використовується as a result of." },
-        { id: 4, before: "The match was delayed ", after: " heavy fog.", answer: "owing to", explanation: "Після іменникової групи (heavy fog) підходить owing to." },
-        { id: 5, before: "", after: " we couldn't solve the issue, we called support.", answer: "since", explanation: "Перед підметом і присудком (we couldn't solve the issue) ставиться since." },
-        { id: 6, before: "The battery was dead; ", after: ", the laptop shut down.", answer: "therefore", explanation: "Після крапки з комою наслідок вводить therefore." },
-        { id: 7, before: "", after: " it was getting dark, we headed back.", answer: "as", explanation: "Перед реченням (it was getting dark) вживається as." },
-        { id: 8, before: "The road was blocked, and ", after: ", everyone took a detour.", answer: "for this reason", explanation: "Після and та коми наслідок передається через for this reason." },
-        { id: 9, before: "He forgot his password. ", after: " he couldn't log in.", answer: "that's why", explanation: "Після окремого речення наслідок вводить that's why." },
-        { id: 10, before: "We stayed indoors ", after: " it was freezing outside.", answer: "because", explanation: "Перед підметом і присудком (it was freezing outside) ставиться because." }
-      ];
+      const localDictionary = {
+        "because of": "через / через те, що (+ іменник)",
+        "due to": "через / внаслідок (+ іменник)",
+        "as a result of": "у результаті / внаслідок",
+        "owing to": "завдяки / через",
+        "since": "оскільки / відколи",
+        "therefore": "тому / отже",
+        "as": "оскільки / коли",
+        "for this reason": "з цієї причини",
+        "that's why": "ось чому",
+        "that’s why": "ось чому",
+        "because": "тому що",
+        "to break up": "розійтися, розірвати стосунки",
+        "break up": "розійтися, розірвати стосунки",
+        "to work through": "пропрацювати, подолати проблеми",
+        "work through": "пропрацювати, подолати проблеми",
+        "to move on": "рухатися далі, відпустити минуле",
+        "move on": "рухатися далі, відпустити минуле",
+        "to cool off": "охолонути, заспокоїтися",
+        "cool off": "охолонути, заспокоїтися",
+        "to figure out": "розібратися, знайти рішення",
+        "figure out": "розібратися, знайти рішення",
+        "constant arguments": "постійні сварки",
+        "misunderstandings": "непорозуміння",
+        "relocation": "переїзд",
+        "escalate": "загострюватися",
+        "detour": "об'їзд",
+        "exhausted": "виснажені"
+      };
 
       function normalizeAnswer(str) {
-        return String(str || "")
-          .toLowerCase()
-          .replace(/[\u2018\u2019\u02bc`]/g, "'")
-          .replace(/\s+/g, " ")
-          .trim();
+        return String(str || "").toLowerCase().replace(/[\u2018\u2019\u02bc`]/g, "'").replace(/\s+/g, " ").trim();
       }
 
-      // Sidebar & Tabs
       const sidebarEl = document.getElementById("sidebar");
       const backdropEl = document.getElementById("sidebarBackdrop");
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
@@ -1033,567 +1252,749 @@
         vocab: { title: "2. Vocabulary", btn: document.getElementById("tabBtnVocab"), panel: document.getElementById("panelVocab") },
         test1: { title: "3. Test 1: Choice", btn: document.getElementById("tabBtnTest1"), panel: document.getElementById("panelTest1") },
         test2: { title: "4. Test 2: Word Bank", btn: document.getElementById("tabBtnTest2"), panel: document.getElementById("panelTest2") },
-        test3: { title: "5. Test 3: Fill-in", btn: document.getElementById("tabBtnTest3"), panel: document.getElementById("panelTest3") }
+        test3: { title: "5. Test 3: Fill-in", btn: document.getElementById("tabBtnTest3"), panel: document.getElementById("panelTest3") },
+        listening: { title: "6. True/False", btn: document.getElementById("tabBtnListening"), panel: document.getElementById("panelListening") }
       };
 
-      function closeSidebar() {
-        sidebarEl.classList.remove("open");
-        backdropEl.classList.remove("open");
-      }
+      let activeAudioVariantId = null;
+      let activeAudioBlockId = null;
+      let currentAudioVariant = "recA";
 
-      mobileMenuBtn.addEventListener("click", function () {
-        sidebarEl.classList.toggle("open");
-        backdropEl.classList.toggle("open");
-      });
+      function closeSidebar() { sidebarEl.classList.remove("open"); backdropEl.classList.remove("open"); }
+      mobileMenuBtn.addEventListener("click", function () { sidebarEl.classList.toggle("open"); backdropEl.classList.toggle("open"); });
       backdropEl.addEventListener("click", closeSidebar);
 
-      function stopSpeech() {
-        try {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-          }
-        } catch (_) {}
-      }
-
+      function stopSpeech() { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {} }
       function switchTab(name) {
         stopSpeech();
-        Object.keys(tabs).forEach(function (key) {
-          const active = key === name;
-          tabs[key].panel.classList.toggle("hidden", !active);
-          tabs[key].btn.classList.toggle("active", active);
+        activeAudioBlockId = null;
+        activeAudioVariantId = null;
+        syncAudioBlockUi();
+        Object.keys(tabs).forEach(function (k) {
+          tabs[k].panel.classList.toggle("hidden", k !== name);
+          tabs[k].btn.classList.toggle("active", k === name);
         });
-        if (mobileActiveTitle && tabs[name]) {
-          mobileActiveTitle.textContent = tabs[name].title;
-        }
+        mobileActiveTitle.textContent = tabs[name].title;
         closeSidebar();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
-
-      Object.keys(tabs).forEach(function (key) {
-        tabs[key].btn.addEventListener("click", function () { switchTab(key); });
-      });
-
+      Object.keys(tabs).forEach(function (k) { tabs[k].btn.addEventListener("click", function () { switchTab(k); }); });
       document.getElementById("goToVocabBtn").addEventListener("click", function () { switchTab("vocab"); });
       document.getElementById("goToTest1FromVocabBtn").addEventListener("click", function () { switchTab("test1"); });
       document.getElementById("goToTest2Btn").addEventListener("click", function () { switchTab("test2"); });
       document.getElementById("goToTest3Btn").addEventListener("click", function () { switchTab("test3"); });
 
-      // VOCABULARY
-      let vocabLearned = {};
-      let vocabFilter = "all";
-      let vocabQuery = "";
+      // TAB 1: GRAMMAR
+      let grammarLang = "en";
+      const langEnBtn = document.getElementById("langEnBtn");
+      const langUaBtn = document.getElementById("langUaBtn");
+      const grammarTableBody = document.getElementById("grammarTableBody");
+      const cheatsheetGrid = document.getElementById("cheatsheetGrid");
 
+      function renderGrammar() {
+        const isUa = grammarLang === "ua";
+        langEnBtn.classList.toggle("active", !isUa);
+        langUaBtn.classList.toggle("active", isUa);
+        document.getElementById("grammarIntroText").textContent = isUa
+          ? "Сполучники причини та наслідку: іменникові групи та підрядні речення."
+          : "Cause and effect connectors: noun phrases vs. clauses.";
+        document.getElementById("thWord").textContent = isUa ? "Слово / фраза" : "Word / phrase";
+        document.getElementById("thForm").textContent = isUa ? "Форма" : "Form";
+        document.getElementById("thExample").textContent = isUa ? "Приклад" : "Example";
+        document.getElementById("cheatsheetTitle").textContent = isUa ? "Швидка шпаргалка" : "Quick reference";
+
+        grammarTableBody.innerHTML = grammarRows.map(function (r) {
+          const pillClass = r.formType === "noun" ? "form-noun" : "form-clause";
+          const formLabel = isUa ? r.formUa : r.formEn;
+          const note = isUa ? r.expUa : r.expEn;
+          return "<tr><td class='grammar-word'>" + r.word + "</td><td><span class='form-pill " + pillClass + "'>" + formLabel + "</span></td><td class='grammar-example'>" + r.example + "<div style='font-size:0.8rem;color:#94a3b8;margin-top:2px;'>" + note + "</div></td></tr>";
+        }).join("");
+
+        const boxes = isUa
+          ? [
+              ["cs-amber", "Причина (+ іменник)", "because of, due to, as a result of, owing to"],
+              ["cs-indigo", "Причина (+ підмет + присудок)", "because, since, as"],
+              ["cs-teal", "Наслідок", "therefore, for this reason, that's why"],
+              ["cs-green", "Пунктуація", "Перед therefore надійніше ставити ; або ."]
+            ]
+          : [
+              ["cs-amber", "Cause (+ noun)", "because of, due to, as a result of, owing to"],
+              ["cs-indigo", "Cause (+ subject + verb)", "because, since, as"],
+              ["cs-teal", "Result", "therefore, for this reason, that's why"],
+              ["cs-green", "Punctuation", "Use ; or . before therefore for clarity."]
+            ];
+        cheatsheetGrid.innerHTML = boxes.map(function (b) {
+          return "<div class='cs-box'><span class='cs-label " + b[0] + "'>" + b[1] + "</span><p class='cs-text'>" + b[2] + "</p></div>";
+        }).join("");
+      }
+      langEnBtn.addEventListener("click", function () { grammarLang = "en"; renderGrammar(); });
+      langUaBtn.addEventListener("click", function () { grammarLang = "ua"; renderGrammar(); });
+
+      // TAB 2: VOCABULARY
+      let vocabLearned = {}, vocabFilter = "all", vocabQuery = "";
       const vocabListEl = document.getElementById("vocabList");
-      const vocabLearnedCountEl = document.getElementById("vocabLearnedCount");
-      const vocabShownCountEl = document.getElementById("vocabShownCount");
-      const vocabProgressBar = document.getElementById("vocabProgressBar");
-      const vocabSearchInput = document.getElementById("vocabSearchInput");
-      const vocabFilterAll = document.getElementById("vocabFilterAll");
-      const vocabFilterUnlearned = document.getElementById("vocabFilterUnlearned");
-      const vocabResetBtn = document.getElementById("vocabResetBtn");
-      const vocabStopAudioBtn = document.getElementById("vocabStopAudioBtn");
-
       function speakExample(item, btn, statusEl) {
         stopSpeech();
-        if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-          statusEl.textContent = "Озвучка не підтримується цим браузером.";
-          return;
-        }
-        try {
-          const utter = new SpeechSynthesisUtterance(item.example);
-          utter.lang = "en-US";
-          utter.rate = 0.95;
-          btn.classList.add("speaking");
-          statusEl.textContent = "Відтворення (en-US)...";
-
-          utter.onend = function () {
-            btn.classList.remove("speaking");
-            statusEl.textContent = "";
-          };
-          utter.onerror = function () {
-            btn.classList.remove("speaking");
-            statusEl.textContent = "Не вдалося відтворити аудіо в цьому середовищі.";
-          };
-
-          window.speechSynthesis.speak(utter);
-        } catch (_) {
-          statusEl.textContent = "Озвучка тимчасово недоступна.";
-        }
+        if (!("speechSynthesis" in window)) { statusEl.textContent = "Audio not supported in this browser."; return; }
+        const utter = new SpeechSynthesisUtterance(item.example);
+        utter.lang = "en-US"; utter.rate = 0.95;
+        btn.classList.add("speaking"); statusEl.textContent = "Playing (en-US)...";
+        utter.onend = function () { btn.classList.remove("speaking"); statusEl.textContent = ""; };
+        utter.onerror = function () { btn.classList.remove("speaking"); statusEl.textContent = "Unable to play audio here."; };
+        window.speechSynthesis.speak(utter);
       }
-
       function renderVocab() {
         const learnedCount = vocabData.filter(function (v) { return Boolean(vocabLearned[v.id]); }).length;
-        vocabLearnedCountEl.textContent = String(learnedCount);
-        vocabProgressBar.style.width = String((learnedCount / vocabData.length) * 100) + "%";
-
-        vocabFilterAll.classList.toggle("btn-filter-active", vocabFilter === "all");
-        vocabFilterUnlearned.classList.toggle("btn-filter-active", vocabFilter === "unlearned");
-
+        document.getElementById("vocabLearnedCount").textContent = String(learnedCount);
+        document.getElementById("vocabProgressBar").style.width = String((learnedCount / vocabData.length) * 100) + "%";
+        document.getElementById("vocabFilterAll").classList.toggle("btn-filter-active", vocabFilter === "all");
+        document.getElementById("vocabFilterUnlearned").classList.toggle("btn-filter-active", vocabFilter === "unlearned");
         const q = normalizeAnswer(vocabQuery);
         const filtered = vocabData.filter(function (item) {
           if (vocabFilter === "unlearned" && vocabLearned[item.id]) return false;
           if (!q) return true;
-          const hay = normalizeAnswer(item.phrase + " " + item.definition + " " + item.ua + " " + item.example);
-          return hay.indexOf(q) !== -1;
+          return normalizeAnswer(item.phrase + " " + item.definition + " " + item.ua + " " + item.example).indexOf(q) !== -1;
         });
-
-        vocabShownCountEl.textContent = String(filtered.length);
+        document.getElementById("vocabShownCount").textContent = String(filtered.length);
         vocabListEl.innerHTML = "";
-
-        if (filtered.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = "Нічого не знайдено за вашим фільтром.";
-          vocabListEl.appendChild(empty);
-          return;
-        }
-
+        if (!filtered.length) { vocabListEl.innerHTML = "<div class='empty-state'>No matching words.</div>"; return; }
         filtered.forEach(function (item) {
           const isLearned = Boolean(vocabLearned[item.id]);
           const card = document.createElement("div");
           card.className = "vocab-card" + (isLearned ? " is-learned" : "");
-
-          const top = document.createElement("div");
-          top.className = "vocab-top";
-
-          const phraseWrap = document.createElement("div");
-          phraseWrap.className = "vocab-phrase-wrap";
-          const phrase = document.createElement("span");
-          phrase.className = "vocab-phrase";
-          phrase.textContent = item.phrase;
-          const def = document.createElement("span");
-          def.className = "vocab-def";
-          def.textContent = "— " + item.definition;
-          phraseWrap.appendChild(phrase);
-          phraseWrap.appendChild(def);
-
-          const toggleBtn = document.createElement("button");
-          toggleBtn.type = "button";
-          toggleBtn.className = "btn" + (isLearned ? " btn-learned-active" : "");
-          toggleBtn.textContent = isLearned ? "✓ Вивчено" : "Позначити вивченим";
-          toggleBtn.addEventListener("click", function () {
-            vocabLearned[item.id] = !vocabLearned[item.id];
-            renderVocab();
-          });
-
-          top.appendChild(phraseWrap);
-          top.appendChild(toggleBtn);
-          card.appendChild(top);
-
-          const ua = document.createElement("div");
-          ua.className = "vocab-ua";
-          ua.textContent = item.ua;
-          card.appendChild(ua);
-
-          const exRow = document.createElement("div");
-          exRow.className = "vocab-example-row";
-
-          const audioBtn = document.createElement("button");
-          audioBtn.type = "button";
-          audioBtn.className = "audio-btn";
-          audioBtn.title = "Прослухати приклад";
-          audioBtn.textContent = "🔊";
-
-          const exText = document.createElement("div");
-          exText.className = "vocab-example-text";
-          exText.textContent = item.example;
-
-          const statusEl = document.createElement("div");
-          statusEl.className = "vocab-status";
-
-          audioBtn.addEventListener("click", function () {
-            speakExample(item, audioBtn, statusEl);
-          });
-
-          exRow.appendChild(audioBtn);
-          exRow.appendChild(exText);
-          card.appendChild(exRow);
-          card.appendChild(statusEl);
+          const top = document.createElement("div"); top.className = "vocab-top";
+          const wrap = document.createElement("div"); wrap.className = "vocab-phrase-wrap";
+          wrap.innerHTML = "<span class='vocab-phrase'>" + item.phrase + "</span><span class='vocab-def'>— " + item.definition + "</span>";
+          const btn = document.createElement("button"); btn.type = "button";
+          btn.className = "btn" + (isLearned ? " btn-learned-active" : "");
+          btn.textContent = isLearned ? "✓ Learned" : "Mark learned";
+          btn.addEventListener("click", function () { vocabLearned[item.id] = !vocabLearned[item.id]; renderVocab(); });
+          top.appendChild(wrap); top.appendChild(btn); card.appendChild(top);
+          const ua = document.createElement("div"); ua.className = "vocab-ua"; ua.textContent = item.ua; card.appendChild(ua);
+          const exRow = document.createElement("div"); exRow.className = "vocab-example-row";
+          const audioBtn = document.createElement("button"); audioBtn.type = "button"; audioBtn.className = "audio-btn"; audioBtn.textContent = "🔊";
+          const exText = document.createElement("div"); exText.className = "vocab-example-text"; exText.textContent = item.example;
+          const statusEl = document.createElement("div"); statusEl.className = "vocab-status";
+          audioBtn.addEventListener("click", function () { speakExample(item, audioBtn, statusEl); });
+          exRow.appendChild(audioBtn); exRow.appendChild(exText); card.appendChild(exRow); card.appendChild(statusEl);
           vocabListEl.appendChild(card);
         });
       }
+      document.getElementById("vocabSearchInput").addEventListener("input", function (e) { vocabQuery = e.target.value; renderVocab(); });
+      document.getElementById("vocabFilterAll").addEventListener("click", function () { vocabFilter = "all"; renderVocab(); });
+      document.getElementById("vocabFilterUnlearned").addEventListener("click", function () { vocabFilter = "unlearned"; renderVocab(); });
+      document.getElementById("vocabResetBtn").addEventListener("click", function () { vocabLearned = {}; renderVocab(); });
+      document.getElementById("vocabStopAudioBtn").addEventListener("click", function () { stopSpeech(); });
 
-      vocabSearchInput.addEventListener("input", function () { vocabQuery = vocabSearchInput.value; renderVocab(); });
-      vocabFilterAll.addEventListener("click", function () { vocabFilter = "all"; renderVocab(); });
-      vocabFilterUnlearned.addEventListener("click", function () { vocabFilter = "unlearned"; renderVocab(); });
-      vocabResetBtn.addEventListener("click", function () { vocabLearned = {}; renderVocab(); });
-      vocabStopAudioBtn.addEventListener("click", function () {
-        stopSpeech();
-        document.querySelectorAll(".audio-btn.speaking").forEach(function (b) { b.classList.remove("speaking"); });
-        document.querySelectorAll(".vocab-status").forEach(function (s) { s.textContent = ""; });
-      });
-
-      // TEST 1
-      let t1Answers = {};
-      let t1Filter = "all";
-      const t1QuestionsList = document.getElementById("t1QuestionsList");
-      const t1AnsweredEl = document.getElementById("t1Answered");
-      const t1ScoreEl = document.getElementById("t1Score");
-      const t1ProgressBar = document.getElementById("t1ProgressBar");
-      const t1FilterAll = document.getElementById("t1FilterAll");
-      const t1FilterWrong = document.getElementById("t1FilterWrong");
-      const t1ResetBtn = document.getElementById("t1ResetBtn");
-      const t1CompletionBanner = document.getElementById("t1CompletionBanner");
-      const t1CompletionText = document.getElementById("t1CompletionText");
-
+      // TAB 3: TEST 1
+      let t1Set = 0, t1Answers = {}, t1Filter = "all";
+      const letters = ["A", "B", "C", "D"];
       function renderTest1() {
-        const answeredCount = Object.keys(t1Answers).length;
-        let correctCount = 0;
-        test1Data.forEach(function (q) { if (t1Answers[q.id] === q.answer) correctCount += 1; });
-
-        t1AnsweredEl.textContent = String(answeredCount);
-        t1ScoreEl.textContent = String(correctCount);
-        t1ProgressBar.style.width = String((answeredCount / test1Data.length) * 100) + "%";
-
-        t1FilterAll.classList.toggle("btn-filter-active", t1Filter === "all");
-        t1FilterWrong.classList.toggle("btn-filter-active", t1Filter === "wrong");
-
-        const itemsToRender = test1Data.filter(function (q) {
-          if (t1Filter === "wrong") return Boolean(t1Answers[q.id]) && t1Answers[q.id] !== q.answer;
-          return true;
-        });
-
-        t1QuestionsList.innerHTML = "";
-        if (itemsToRender.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = answeredCount === 0 ? "Поки що немає відповідей. Оберіть варіанти у вкладці «Усі»." : "Помилок немає — чудова робота!";
-          t1QuestionsList.appendChild(empty);
-        } else {
-          itemsToRender.forEach(function (q) {
-            const userChoice = t1Answers[q.id];
-            const isAnswered = Boolean(userChoice);
-            const isCorrect = userChoice === q.answer;
-
-            const card = document.createElement("div");
-            card.className = "question-card" + (isAnswered ? (isCorrect ? " is-correct" : " is-wrong") : "");
-
-            const header = document.createElement("div");
-            header.className = "q-header";
-            const num = document.createElement("div");
-            num.className = "q-num";
-            num.textContent = String(q.id);
-            const text = document.createElement("div");
-            text.className = "q-text";
-            text.textContent = q.question;
-            header.appendChild(num);
-            header.appendChild(text);
-            card.appendChild(header);
-
-            const grid = document.createElement("div");
-            grid.className = "options-grid";
-            q.options.forEach(function (opt) {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "option-btn";
-              btn.textContent = opt;
-              if (isAnswered) {
-                btn.disabled = true;
-                if (opt === q.answer) btn.classList.add("correct");
-                else if (opt === userChoice) btn.classList.add("wrong");
-              } else {
-                btn.addEventListener("click", function () { t1Answers[q.id] = opt; renderTest1(); });
-              }
-              grid.appendChild(btn);
-            });
-            card.appendChild(grid);
-
-            if (isAnswered) {
-              const exp = document.createElement("div");
-              exp.className = "explanation " + (isCorrect ? "correct" : "wrong");
-              exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
-              card.appendChild(exp);
-            }
-            t1QuestionsList.appendChild(card);
+        const data = test1Pool[t1Set];
+        document.getElementById("t1SetLabel").textContent = String(t1Set + 1);
+        const answered = Object.keys(t1Answers).length;
+        let correct = 0; data.forEach(function (q) { if (t1Answers[q.id] === q.answer) correct += 1; });
+        document.getElementById("t1Answered").textContent = String(answered);
+        document.getElementById("t1Score").textContent = String(correct);
+        document.getElementById("t1ProgressBar").style.width = String((answered / data.length) * 100) + "%";
+        document.getElementById("t1FilterAll").classList.toggle("btn-filter-active", t1Filter === "all");
+        document.getElementById("t1FilterWrong").classList.toggle("btn-filter-active", t1Filter === "wrong");
+        const list = document.getElementById("t1QuestionsList"); list.innerHTML = "";
+        const items = data.filter(function (q) { return t1Filter !== "wrong" || (Boolean(t1Answers[q.id]) && t1Answers[q.id] !== q.answer); });
+        if (!items.length) { list.innerHTML = "<div class='empty-state'>" + (answered === 0 ? "No answers yet." : "No mistakes here.") + "</div>"; }
+        items.forEach(function (q) {
+          const choice = t1Answers[q.id], isAns = Boolean(choice), isOk = choice === q.answer;
+          const card = document.createElement("div"); card.className = "question-card" + (isAns ? (isOk ? " is-correct" : " is-wrong") : "");
+          card.innerHTML = "<div class='q-header'><div class='q-num'>" + q.id + "</div><div class='q-text'>" + q.question + "</div></div>";
+          const opts = document.createElement("div"); opts.className = "options-list";
+          q.options.forEach(function (opt, idx) {
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "option-row";
+            btn.innerHTML = "<span class='option-letter'>" + letters[idx] + "</span><span>" + opt + "</span>";
+            if (isAns) { btn.disabled = true; if (opt === q.answer) btn.classList.add("correct"); else if (opt === choice) btn.classList.add("wrong"); }
+            else { btn.addEventListener("click", function () { t1Answers[q.id] = opt; renderTest1(); }); }
+            opts.appendChild(btn);
           });
-        }
-
-        if (answeredCount === test1Data.length) {
-          t1CompletionBanner.classList.remove("hidden");
-          t1CompletionText.textContent = "Ваш результат: " + correctCount + " із " + test1Data.length + " правильних відповідей.";
-        } else {
-          t1CompletionBanner.classList.add("hidden");
-        }
-      }
-
-      t1FilterAll.addEventListener("click", function () { t1Filter = "all"; renderTest1(); });
-      t1FilterWrong.addEventListener("click", function () { t1Filter = "wrong"; renderTest1(); });
-      t1ResetBtn.addEventListener("click", function () { t1Answers = {}; t1Filter = "all"; renderTest1(); });
-
-      // TEST 2
-      let t2Slots = {};
-      let selectedWord = null;
-      let draggedWord = null;
-      const t2WordBank = document.getElementById("t2WordBank");
-      const t2QuestionsList = document.getElementById("t2QuestionsList");
-      const t2ScoreEl = document.getElementById("t2Score");
-      const t2ProgressBar = document.getElementById("t2ProgressBar");
-      const t2ResetBtn = document.getElementById("t2ResetBtn");
-      const t2CompletionBanner = document.getElementById("t2CompletionBanner");
-      const t2RestartBannerBtn = document.getElementById("t2RestartBannerBtn");
-
-      function isWordLocked(word) {
-        return Object.keys(t2Slots).some(function (id) { return t2Slots[id].correct && t2Slots[id].word === word; });
-      }
-
-      function placeWordInSlot(slotId, word) {
-        if (!word) return;
-        const item = test2Data.find(function (q) { return q.id === slotId; });
-        if (!item || (t2Slots[slotId] && t2Slots[slotId].correct)) return;
-        t2Slots[slotId] = { word: word, correct: word === item.answer };
-        selectedWord = null;
-        draggedWord = null;
-        renderTest2();
-      }
-
-      function renderTest2() {
-        let correctCount = 0;
-        test2Data.forEach(function (q) { if (t2Slots[q.id] && t2Slots[q.id].correct) correctCount += 1; });
-
-        t2ScoreEl.textContent = String(correctCount);
-        t2ProgressBar.style.width = String((correctCount / test2Data.length) * 100) + "%";
-
-        t2WordBank.innerHTML = "";
-        wordBankPhrases.forEach(function (word) {
-          const locked = isWordLocked(word);
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "word-chip";
-          chip.textContent = word;
-          if (locked) {
-            chip.classList.add("used");
-            chip.disabled = true;
-            chip.draggable = false;
-          } else {
-            chip.draggable = true;
-            if (selectedWord === word) chip.classList.add("selected");
-            chip.addEventListener("click", function () { selectedWord = selectedWord === word ? null : word; renderTest2(); });
-            chip.addEventListener("dragstart", function (e) {
-              draggedWord = word;
-              selectedWord = word;
-              if (e.dataTransfer) { e.dataTransfer.setData("text/plain", word); e.dataTransfer.effectAllowed = "move"; }
-            });
-            chip.addEventListener("dragend", function () { draggedWord = null; });
-          }
-          t2WordBank.appendChild(chip);
-        });
-
-        t2QuestionsList.innerHTML = "";
-        test2Data.forEach(function (q) {
-          const slotState = t2Slots[q.id];
-          const card = document.createElement("div");
-          card.className = "question-card" + (slotState ? (slotState.correct ? " is-correct" : " is-wrong") : "");
-
-          const header = document.createElement("div");
-          header.className = "q-header";
-          header.style.marginBottom = slotState ? "10px" : "0";
-          const num = document.createElement("div");
-          num.className = "q-num";
-          num.textContent = String(q.id);
-          const textWrap = document.createElement("div");
-          textWrap.className = "q-text";
-          if (q.before) textWrap.appendChild(document.createTextNode(q.before));
-
-          const slot = document.createElement("span");
-          slot.className = "drop-slot";
-          slot.setAttribute("role", "button");
-          slot.setAttribute("tabindex", "0");
-          if (slotState) {
-            slot.textContent = slotState.word;
-            slot.classList.add(slotState.correct ? "correct" : "wrong");
-          } else {
-            slot.textContent = "___";
-          }
-
-          slot.addEventListener("click", function () {
-            if (slotState && slotState.correct) return;
-            if (selectedWord && !isWordLocked(selectedWord)) placeWordInSlot(q.id, selectedWord);
-            else if (slotState && !slotState.correct) { delete t2Slots[q.id]; renderTest2(); }
-          });
-          slot.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); slot.click(); } });
-          slot.addEventListener("dragover", function (e) { if (slotState && slotState.correct) return; e.preventDefault(); slot.classList.add("drag-over"); });
-          slot.addEventListener("dragleave", function () { slot.classList.remove("drag-over"); });
-          slot.addEventListener("drop", function (e) {
-            e.preventDefault();
-            slot.classList.remove("drag-over");
-            if (slotState && slotState.correct) return;
-            const word = draggedWord || (e.dataTransfer && e.dataTransfer.getData("text/plain"));
-            if (word && !isWordLocked(word)) placeWordInSlot(q.id, word);
-          });
-
-          textWrap.appendChild(slot);
-          if (q.after) textWrap.appendChild(document.createTextNode(q.after));
-          header.appendChild(num);
-          header.appendChild(textWrap);
-          card.appendChild(header);
-
-          if (slotState) {
-            const exp = document.createElement("div");
-            exp.className = "explanation " + (slotState.correct ? "correct" : "wrong");
-            exp.textContent = slotState.correct ? "Правильно! " + q.explanation : "Не підходить «" + slotState.word + "». " + q.explanation;
+          card.appendChild(opts);
+          if (isAns) {
+            const exp = document.createElement("div"); exp.className = "explanation " + (isOk ? "correct" : "wrong");
+            exp.textContent = (isOk ? "Correct! " : "Incorrect. Answer: " + q.answer + ". ") + q.explanation;
             card.appendChild(exp);
           }
-          t2QuestionsList.appendChild(card);
+          list.appendChild(card);
         });
-
-        t2CompletionBanner.classList.toggle("hidden", correctCount !== test2Data.length);
+        const banner = document.getElementById("t1CompletionBanner");
+        banner.classList.toggle("hidden", answered !== data.length);
+        document.getElementById("t1CompletionText").textContent = "Score: " + correct + " / " + data.length;
       }
+      document.getElementById("t1FilterAll").addEventListener("click", function () { t1Filter = "all"; renderTest1(); });
+      document.getElementById("t1FilterWrong").addEventListener("click", function () { t1Filter = "wrong"; renderTest1(); });
+      document.getElementById("t1ChangeBtn").addEventListener("click", function () { t1Set = (t1Set + 1) % test1Pool.length; t1Answers = {}; t1Filter = "all"; renderTest1(); });
+      document.getElementById("t1ResetBtn").addEventListener("click", function () { t1Answers = {}; t1Filter = "all"; renderTest1(); });
 
-      function resetTest2() { t2Slots = {}; selectedWord = null; draggedWord = null; renderTest2(); }
-      t2ResetBtn.addEventListener("click", resetTest2);
-      t2RestartBannerBtn.addEventListener("click", resetTest2);
-
-      // TEST 3
-      let t3Values = {};
-      let t3Checked = {};
-      let t3Filter = "all";
-
-      const t3QuestionsList = document.getElementById("t3QuestionsList");
-      const t3CheckedEl = document.getElementById("t3Checked");
-      const t3ScoreEl = document.getElementById("t3Score");
-      const t3ProgressBar = document.getElementById("t3ProgressBar");
-      const t3FilterAll = document.getElementById("t3FilterAll");
-      const t3FilterWrong = document.getElementById("t3FilterWrong");
-      const t3ResetBtn = document.getElementById("t3ResetBtn");
-      const t3CompletionBanner = document.getElementById("t3CompletionBanner");
-      const t3CompletionText = document.getElementById("t3CompletionText");
-      const t3RestartBannerBtn = document.getElementById("t3RestartBannerBtn");
-
-      function updateTest3StatsOnly() {
-        let checkedCount = 0;
-        let correctCount = 0;
-        test3Data.forEach(function (q) {
-          if (t3Checked[q.id]) {
-            checkedCount += 1;
-            if (normalizeAnswer(t3Values[q.id]) === normalizeAnswer(q.answer)) correctCount += 1;
+      // TAB 4: TEST 2
+      let t2Set = 0, t2Slots = {}, selectedWord = null, draggedWord = null;
+      function isWordLocked(w) { return Object.keys(t2Slots).some(function (id) { return t2Slots[id].correct && t2Slots[id].word === w; }); }
+      function renderTest2() {
+        const data = test2Pool[t2Set];
+        document.getElementById("t2SetLabel").textContent = String(t2Set + 1);
+        let correct = 0; data.forEach(function (q) { if (t2Slots[q.id] && t2Slots[q.id].correct) correct += 1; });
+        document.getElementById("t2Score").textContent = String(correct);
+        document.getElementById("t2ProgressBar").style.width = String((correct / data.length) * 100) + "%";
+        const bank = document.getElementById("t2WordBank"); bank.innerHTML = "";
+        connectors.forEach(function (word) {
+          const locked = isWordLocked(word), chip = document.createElement("button"); chip.type = "button"; chip.className = "word-chip"; chip.textContent = word;
+          if (locked) { chip.classList.add("used"); chip.disabled = true; }
+          else {
+            chip.draggable = true; if (selectedWord === word) chip.classList.add("selected");
+            chip.addEventListener("click", function () { selectedWord = selectedWord === word ? null : word; renderTest2(); });
+            chip.addEventListener("dragstart", function (e) { draggedWord = word; selectedWord = word; if (e.dataTransfer) e.dataTransfer.setData("text/plain", word); });
           }
+          bank.appendChild(chip);
         });
-        t3CheckedEl.textContent = String(checkedCount);
-        t3ScoreEl.textContent = String(correctCount);
-        t3ProgressBar.style.width = String((checkedCount / test3Data.length) * 100) + "%";
-        if (checkedCount === test3Data.length) {
-          t3CompletionBanner.classList.remove("hidden");
-          t3CompletionText.textContent = "Ваш результат: " + correctCount + " із " + test3Data.length + " правильних відповідей.";
-        } else {
-          t3CompletionBanner.classList.add("hidden");
+        const list = document.getElementById("t2QuestionsList"); list.innerHTML = "";
+        data.forEach(function (q) {
+          const st = t2Slots[q.id];
+          const card = document.createElement("div"); card.className = "question-card" + (st ? (st.correct ? " is-correct" : " is-wrong") : "");
+          const header = document.createElement("div"); header.className = "q-header"; header.style.marginBottom = st ? "8px" : "0";
+          const num = document.createElement("div"); num.className = "q-num"; num.textContent = String(q.id);
+          const wrap = document.createElement("div"); wrap.className = "q-text";
+          if (q.before) wrap.appendChild(document.createTextNode(q.before));
+          const slot = document.createElement("span"); slot.className = "drop-slot" + (st ? (st.correct ? " correct" : " wrong") : "");
+          slot.textContent = st ? st.word : "___";
+          function place(word) { if (!word || (st && st.correct) || isWordLocked(word)) return; t2Slots[q.id] = { word: word, correct: word === q.answer }; selectedWord = null; draggedWord = null; renderTest2(); }
+          slot.addEventListener("click", function () { if (selectedWord) place(selectedWord); else if (st && !st.correct) { delete t2Slots[q.id]; renderTest2(); } });
+          slot.addEventListener("dragover", function (e) { e.preventDefault(); });
+          slot.addEventListener("drop", function (e) { e.preventDefault(); place(draggedWord || (e.dataTransfer && e.dataTransfer.getData("text/plain"))); });
+          wrap.appendChild(slot); if (q.after) wrap.appendChild(document.createTextNode(q.after));
+          header.appendChild(num); header.appendChild(wrap); card.appendChild(header);
+          if (st) { const exp = document.createElement("div"); exp.className = "explanation " + (st.correct ? "correct" : "wrong"); exp.textContent = (st.correct ? "Correct! " : "Not quite: " + st.word + ". ") + q.explanation; card.appendChild(exp); }
+          list.appendChild(card);
+        });
+        document.getElementById("t2CompletionBanner").classList.toggle("hidden", correct !== data.length);
+      }
+      function resetTest2() { t2Slots = {}; selectedWord = null; draggedWord = null; renderTest2(); }
+      document.getElementById("t2ChangeBtn").addEventListener("click", function () { t2Set = (t2Set + 1) % test2Pool.length; resetTest2(); });
+      document.getElementById("t2ResetBtn").addEventListener("click", resetTest2);
+      document.getElementById("t2RestartBannerBtn").addEventListener("click", resetTest2);
+
+      // TAB 5: TEST 3
+      let t3Set = 0, t3Values = {}, t3Checked = {}, t3Filter = "all";
+      function renderTest3() {
+        const data = test3Pool[t3Set];
+        document.getElementById("t3SetLabel").textContent = String(t3Set + 1);
+        document.getElementById("t3FilterAll").classList.toggle("btn-filter-active", t3Filter === "all");
+        document.getElementById("t3FilterWrong").classList.toggle("btn-filter-active", t3Filter === "wrong");
+        let checked = 0, correct = 0;
+        data.forEach(function (q) { if (t3Checked[q.id]) { checked += 1; if (normalizeAnswer(t3Values[q.id]) === normalizeAnswer(q.answer)) correct += 1; } });
+        document.getElementById("t3Checked").textContent = String(checked);
+        document.getElementById("t3Score").textContent = String(correct);
+        document.getElementById("t3ProgressBar").style.width = String((checked / data.length) * 100) + "%";
+        const list = document.getElementById("t3QuestionsList"); list.innerHTML = "";
+        const items = data.filter(function (q) { return t3Filter !== "wrong" || (Boolean(t3Checked[q.id]) && normalizeAnswer(t3Values[q.id]) !== normalizeAnswer(q.answer)); });
+        if (!items.length) { list.innerHTML = "<div class='empty-state'>" + (checked === 0 ? "No checked answers yet." : "No mistakes here.") + "</div>"; }
+        items.forEach(function (q) {
+          const isCh = Boolean(t3Checked[q.id]), val = t3Values[q.id] || "", isOk = isCh && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const card = document.createElement("div"); card.className = "question-card" + (isCh ? (isOk ? " is-correct" : " is-wrong") : "");
+          const header = document.createElement("div"); header.className = "q-header"; header.style.marginBottom = isCh ? "8px" : "0";
+          const num = document.createElement("div"); num.className = "q-num"; num.textContent = String(q.id);
+          const wrap = document.createElement("div"); wrap.className = "q-text";
+          if (q.before) wrap.appendChild(document.createTextNode(q.before));
+          const input = document.createElement("input"); input.type = "text"; input.className = "fill-input" + (isCh ? (isOk ? " is-correct" : " is-wrong") : "");
+          input.value = val; input.placeholder = "type phrase"; input.autocomplete = "off"; input.spellcheck = false;
+          function checkNow() {
+            const norm = normalizeAnswer(input.value); t3Values[q.id] = input.value;
+            if (!norm) { delete t3Checked[q.id]; renderTest3(); return; }
+            t3Checked[q.id] = true; renderTest3();
+          }
+          input.addEventListener("blur", checkNow);
+          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); checkNow(); } });
+          wrap.appendChild(input); if (q.after) wrap.appendChild(document.createTextNode(q.after));
+          header.appendChild(num); header.appendChild(wrap); card.appendChild(header);
+          if (isCh) { const exp = document.createElement("div"); exp.className = "explanation " + (isOk ? "correct" : "wrong"); exp.textContent = (isOk ? "Correct! " : "Incorrect. Answer: " + q.answer + ". ") + q.explanation; card.appendChild(exp); }
+          list.appendChild(card);
+        });
+        document.getElementById("t3CompletionBanner").classList.toggle("hidden", checked !== data.length);
+        document.getElementById("t3CompletionText").textContent = "Score: " + correct + " / " + data.length;
+      }
+      function resetTest3() { t3Values = {}; t3Checked = {}; t3Filter = "all"; renderTest3(); }
+      document.getElementById("t3FilterAll").addEventListener("click", function () { t3Filter = "all"; renderTest3(); });
+      document.getElementById("t3FilterWrong").addEventListener("click", function () { t3Filter = "wrong"; renderTest3(); });
+      document.getElementById("t3ChangeBtn").addEventListener("click", function () { t3Set = (t3Set + 1) % test3Pool.length; resetTest3(); });
+      document.getElementById("t3ResetBtn").addEventListener("click", resetTest3);
+      document.getElementById("t3RestartBannerBtn").addEventListener("click", resetTest3);
+
+      // TAB 6: TRUE/FALSE (Reading, Audio Switcher Rec A/B, Video + 3-state sliders)
+      const tfSelections = {};
+      const tfChecked = {};
+      const tfTranscriptOpen = {};
+      const tfRates = { recA: 0.9, recB: 0.95 };
+
+      function getBlockQuestions(blk) {
+        if (blk.kind === "audio-switcher") {
+          const variant = blk.variants[currentAudioVariant] || blk.variants.recA;
+          return variant.questions;
         }
+        return blk.questions;
       }
 
-      function validateTest3Item(q, card, input, existingExp) {
-        const raw = input.value;
-        t3Values[q.id] = raw;
-        const norm = normalizeAnswer(raw);
+      function tfKey(blockId, qId) {
+        if (blockId === "audioSwitcher") return blockId + ":" + currentAudioVariant + ":" + qId;
+        return blockId + ":" + qId;
+      }
 
-        card.classList.remove("is-correct", "is-wrong");
-        input.classList.remove("is-correct", "is-wrong");
+      function syncAudioBlockUi() {
+        const blk = trueFalseBlocks.find(function (b) { return b.kind === "audio-switcher"; });
+        if (!blk) return;
+        const variant = blk.variants[currentAudioVariant] || blk.variants.recA;
+        const btn = document.getElementById("tfPlayBtn_" + blk.id);
+        const status = document.getElementById("tfAudioStatus_" + blk.id);
+        if (!btn || !status) return;
+        const isPlaying = activeAudioBlockId === blk.id && activeAudioVariantId === variant.id;
+        btn.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+        status.textContent = isPlaying
+          ? variant.badge + " playing (" + (tfRates[variant.id] || 1) + "x)..."
+          : variant.badge + " ready (" + (tfRates[variant.id] || 1) + "x).";
+      }
 
-        if (!norm) {
-          delete t3Checked[q.id];
-          if (existingExp) existingExp.remove();
-          updateTest3StatsOnly();
+      function toggleAudioBlock(blk) {
+        const variant = blk.variants[currentAudioVariant] || blk.variants.recA;
+        const status = document.getElementById("tfAudioStatus_" + blk.id);
+        if (!("speechSynthesis" in window)) {
+          if (status) status.textContent = "Speech synthesis unavailable; open transcript below.";
+          tfTranscriptOpen[blk.id] = true;
+          renderTrueFalse();
+          return;
+        }
+        if (
+          activeAudioBlockId === blk.id &&
+          activeAudioVariantId === variant.id &&
+          window.speechSynthesis.speaking &&
+          !window.speechSynthesis.paused
+        ) {
+          window.speechSynthesis.pause();
+          activeAudioBlockId = null;
+          activeAudioVariantId = null;
+          syncAudioBlockUi();
+          if (status) status.textContent = "Paused.";
+          return;
+        }
+        if (activeAudioBlockId === null && window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          activeAudioBlockId = blk.id;
+          activeAudioVariantId = variant.id;
+          syncAudioBlockUi();
+          return;
+        }
+        stopSpeech();
+        const utter = new SpeechSynthesisUtterance(variant.transcript);
+        utter.lang = "en-US";
+        utter.rate = tfRates[variant.id] || 1;
+        activeAudioBlockId = blk.id;
+        activeAudioVariantId = variant.id;
+        syncAudioBlockUi();
+        utter.onend = function () {
+          if (activeAudioBlockId === blk.id) {
+            activeAudioBlockId = null;
+            activeAudioVariantId = null;
+          }
+          syncAudioBlockUi();
+          if (status) status.textContent = "Finished. Toggle FALSE / TRUE sliders below.";
+        };
+        utter.onerror = function () {
+          if (activeAudioBlockId === blk.id) {
+            activeAudioBlockId = null;
+            activeAudioVariantId = null;
+          }
+          syncAudioBlockUi();
+          if (status) status.textContent = "Audio playback unavailable here; use transcript.";
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      function checkBlock(blockId) {
+        const blk = trueFalseBlocks.find(function (b) { return b.id === blockId; });
+        if (!blk) return;
+        getBlockQuestions(blk).forEach(function (q) {
+          const k = tfKey(blockId, q.id);
+          if (typeof tfSelections[k] === "boolean") tfChecked[k] = true;
+        });
+        renderTrueFalse();
+      }
+
+      function resetBlock(blockId) {
+        const blk = trueFalseBlocks.find(function (b) { return b.id === blockId; });
+        if (!blk) return;
+        getBlockQuestions(blk).forEach(function (q) {
+          const k = tfKey(blockId, q.id);
+          delete tfSelections[k];
+          delete tfChecked[k];
+        });
+        if (activeAudioBlockId === blockId) {
+          stopSpeech();
+          activeAudioBlockId = null;
+          activeAudioVariantId = null;
+        }
+        renderTrueFalse();
+      }
+
+      function renderTrueFalse() {
+        const container = document.getElementById("tfMediaBlocksContainer");
+        container.innerHTML = "";
+
+        let totalChecked = 0;
+        let totalCorrect = 0;
+        let totalQuestions = 0;
+
+        trueFalseBlocks.forEach(function (blk) {
+          const activeVariant = blk.kind === "audio-switcher" ? (blk.variants[currentAudioVariant] || blk.variants.recA) : null;
+          const questions = getBlockQuestions(blk);
+          totalQuestions += questions.length;
+          let blkChecked = 0;
+          let blkCorrect = 0;
+
+          const card = document.createElement("div");
+          card.className = "tf-media-card";
+
+          const header = document.createElement("div");
+          header.className = "tf-media-header";
+          const headingTitle = activeVariant ? activeVariant.title : blk.title;
+          const headingSubtitle = activeVariant ? activeVariant.subtitle : blk.subtitle;
+          const headingBadge = activeVariant ? (blk.badge + " · " + activeVariant.badge) : blk.badge;
+
+          header.innerHTML =
+            "<div><span class='sidebar-kicker' style='margin-bottom:2px;'>" + headingBadge + "</span>" +
+            "<div class='tf-media-title'>" + headingTitle + "</div>" +
+            "<div class='audio-meta'>" + headingSubtitle + "</div></div>";
+
+          const actions = document.createElement("div");
+          actions.className = "btn-group";
+
+          if (blk.kind === "audio-switcher") {
+            const switchBtn = document.createElement("button");
+            switchBtn.type = "button";
+            switchBtn.className = "btn btn-swap";
+            switchBtn.textContent = currentAudioVariant === "recA" ? "⇄ Switch to Recording B" : "⇄ Switch to Recording A";
+            switchBtn.addEventListener("click", function () {
+              stopSpeech();
+              activeAudioBlockId = null;
+              activeAudioVariantId = null;
+              currentAudioVariant = currentAudioVariant === "recA" ? "recB" : "recA";
+              renderTrueFalse();
+            });
+
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.id = "tfPlayBtn_" + blk.id;
+            playBtn.className = "btn btn-primary";
+            const isPlaying = activeAudioBlockId === blk.id && activeAudioVariantId === activeVariant.id;
+            playBtn.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+            playBtn.addEventListener("click", function () { toggleAudioBlock(blk); });
+
+            const stopBtn = document.createElement("button");
+            stopBtn.type = "button";
+            stopBtn.className = "btn";
+            stopBtn.textContent = "⏹ Stop";
+            stopBtn.addEventListener("click", function () {
+              stopSpeech();
+              if (activeAudioBlockId === blk.id) {
+                activeAudioBlockId = null;
+                activeAudioVariantId = null;
+              }
+              syncAudioBlockUi();
+            });
+
+            actions.appendChild(switchBtn);
+            actions.appendChild(playBtn);
+            actions.appendChild(stopBtn);
+
+            [0.85, 1, 1.15].forEach(function (rate) {
+              const rBtn = document.createElement("button");
+              rBtn.type = "button";
+              rBtn.className = "btn" + ((tfRates[activeVariant.id] || 1) === rate ? " btn-filter-active" : "");
+              rBtn.textContent = rate + "x";
+              rBtn.addEventListener("click", function () {
+                tfRates[activeVariant.id] = rate;
+                if (activeAudioBlockId === blk.id && activeAudioVariantId === activeVariant.id) {
+                  stopSpeech();
+                  activeAudioBlockId = null;
+                  activeAudioVariantId = null;
+                  toggleAudioBlock(blk);
+                } else {
+                  renderTrueFalse();
+                }
+              });
+              actions.appendChild(rBtn);
+            });
+          }
+
+          const trBtn = document.createElement("button");
+          trBtn.type = "button";
+          trBtn.className = "btn";
+          const trLabel = blk.kind === "reading" ? "Passage" : "Transcript";
+          trBtn.textContent = tfTranscriptOpen[blk.id] ? "🙈 Hide " + trLabel.toLowerCase() : "📄 " + trLabel;
+          trBtn.addEventListener("click", function () {
+            tfTranscriptOpen[blk.id] = !tfTranscriptOpen[blk.id];
+            renderTrueFalse();
+          });
+          actions.appendChild(trBtn);
+          header.appendChild(actions);
+          card.appendChild(header);
+
+          if (blk.kind === "reading") {
+            const passageBox = document.createElement("div");
+            passageBox.className = "transcript-box";
+            passageBox.style.marginBottom = "12px";
+            passageBox.textContent = blk.passage;
+            card.appendChild(passageBox);
+          } else {
+            const status = document.createElement("div");
+            status.id = "tfAudioStatus_" + blk.id;
+            status.className = "audio-status-line";
+            const isPlaying = activeAudioBlockId === blk.id && activeAudioVariantId === activeVariant.id;
+            status.textContent = isPlaying
+              ? activeVariant.badge + " playing (" + (tfRates[activeVariant.id] || 1) + "x)..."
+              : activeVariant.badge + " ready (" + (tfRates[activeVariant.id] || 1) + "x).";
+            card.appendChild(status);
+
+            if (tfTranscriptOpen[blk.id]) {
+              const trBox = document.createElement("div");
+              trBox.className = "transcript-box";
+              trBox.style.marginBottom = "12px";
+              trBox.textContent = activeVariant.transcript;
+              card.appendChild(trBox);
+            }
+          }
+
+          const qList = document.createElement("div");
+          qList.className = "questions-list";
+
+          questions.forEach(function (q) {
+            const k = tfKey(blk.id, q.id);
+            const sel = tfSelections[k];
+            const isChecked = Boolean(tfChecked[k]) && typeof sel === "boolean";
+            const isOk = isChecked && sel === q.answer;
+            if (isChecked) {
+              blkChecked += 1;
+              totalChecked += 1;
+              if (isOk) {
+                blkCorrect += 1;
+                totalCorrect += 1;
+              }
+            }
+
+            const row = document.createElement("div");
+            row.className = "tf-row-card" + (isChecked ? (isOk ? " is-correct" : " is-wrong") : "");
+
+            const left = document.createElement("div");
+            left.className = "tf-statement-wrap";
+            const stmt = document.createElement("div");
+            stmt.className = "tf-statement";
+            stmt.textContent = q.id + ". " + q.statement;
+            left.appendChild(stmt);
+
+            if (isChecked) {
+              const exp = document.createElement("div");
+              exp.className = "explanation " + (isOk ? "correct" : "wrong");
+              exp.style.marginTop = "2px";
+              exp.textContent = (isOk ? "Correct! " : "Incorrect (" + (q.answer ? "TRUE" : "FALSE") + "). ") + q.correction;
+              left.appendChild(exp);
+            }
+
+            const switchGroup = document.createElement("div");
+            switchGroup.className = "tf-switch-group";
+
+            const falseBtn = document.createElement("button");
+            falseBtn.type = "button";
+            falseBtn.className = "tf-label-btn" + (sel === false ? " active-false" : "");
+            falseBtn.textContent = "FALSE";
+
+            const track = document.createElement("div");
+            track.className = "tf-slider-track";
+            track.setAttribute("role", "slider");
+            track.setAttribute("tabindex", "0");
+            track.setAttribute("aria-label", "True or False slider for question " + q.id);
+            track.dataset.state = typeof sel === "boolean" ? String(sel) : "unset";
+            const thumb = document.createElement("div");
+            thumb.className = "tf-slider-thumb";
+            track.appendChild(thumb);
+
+            const trueBtn = document.createElement("button");
+            trueBtn.type = "button";
+            trueBtn.className = "tf-label-btn" + (sel === true ? " active-true" : "");
+            trueBtn.textContent = "TRUE";
+
+            function setValue(val) {
+              tfSelections[k] = val;
+              tfChecked[k] = true;
+              renderTrueFalse();
+            }
+
+            falseBtn.addEventListener("click", function () { setValue(false); });
+            trueBtn.addEventListener("click", function () { setValue(true); });
+            track.addEventListener("click", function (e) {
+              const rect = track.getBoundingClientRect();
+              const clickX = e.clientX - rect.left;
+              if (sel === undefined) {
+                setValue(clickX >= rect.width / 2);
+              } else {
+                setValue(!sel);
+              }
+            });
+            track.addEventListener("keydown", function (e) {
+              if (e.key === "ArrowLeft") { e.preventDefault(); setValue(false); }
+              else if (e.key === "ArrowRight") { e.preventDefault(); setValue(true); }
+              else if (e.key === " " || e.key === "Enter") { e.preventDefault(); setValue(sel === true ? false : true); }
+            });
+
+            switchGroup.appendChild(falseBtn);
+            switchGroup.appendChild(track);
+            switchGroup.appendChild(trueBtn);
+
+            row.appendChild(left);
+            row.appendChild(switchGroup);
+            qList.appendChild(row);
+          });
+
+          card.appendChild(qList);
+
+          const footer = document.createElement("div");
+          footer.className = "stats-row";
+          footer.style.marginTop = "12px";
+          footer.style.marginBottom = "0";
+          footer.innerHTML =
+            "<div class='score-group'><span class='stat-pill'>Checked: <strong>" + blkChecked + "</strong> / " + questions.length + "</span>" +
+            "<span class='stat-pill'>Score: <strong>" + blkCorrect + "</strong> / " + questions.length + "</span></div>";
+
+          const footBtns = document.createElement("div");
+          footBtns.className = "btn-group";
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "btn btn-teal";
+          checkBtn.textContent = "Check answers";
+          checkBtn.addEventListener("click", function () { checkBlock(blk.id); });
+
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "btn";
+          resetBtn.textContent = "Reset";
+          resetBtn.addEventListener("click", function () { resetBlock(blk.id); });
+
+          footBtns.appendChild(checkBtn);
+          footBtns.appendChild(resetBtn);
+          footer.appendChild(footBtns);
+          card.appendChild(footer);
+
+          container.appendChild(card);
+        });
+
+        document.getElementById("tfTotalChecked").textContent = String(totalChecked);
+        document.getElementById("tfTotalScore").textContent = String(totalCorrect);
+        document.getElementById("tfTotalProgressBar").style.width = String((totalChecked / totalQuestions) * 100) + "%";
+      }
+
+      document.getElementById("tfCheckAllBtn").addEventListener("click", function () {
+        trueFalseBlocks.forEach(function (blk) { checkBlock(blk.id); });
+      });
+      document.getElementById("tfResetAllBtn").addEventListener("click", function () {
+        trueFalseBlocks.forEach(function (blk) { resetBlock(blk.id); });
+      });
+
+      // Selection Translation Popover
+      const popoverEl = document.getElementById("translatePopover");
+      const badgeEl = document.getElementById("translateBadge");
+      const sourceEl = document.getElementById("translateSource");
+      const resultEl = document.getElementById("translateResult");
+      const translationCache = new Map();
+      let translateRequestId = 0;
+
+      function hidePopover() { popoverEl.classList.add("hidden"); }
+      document.getElementById("translateCloseBtn").addEventListener("click", hidePopover);
+
+      function positionPopover(rect) {
+        const popRect = popoverEl.getBoundingClientRect();
+        const pad = 10;
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+        let top = rect.top - popRect.height - 10;
+        if (top < pad) top = Math.min(window.innerHeight - popRect.height - pad, rect.bottom + 10);
+        popoverEl.style.left = left + "px";
+        popoverEl.style.top = top + "px";
+      }
+
+      async function handleTextSelection() {
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed) return;
+        const activeTag = document.activeElement && document.activeElement.tagName;
+        if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+
+        const rawText = sel.toString().replace(/\s+/g, " ").trim();
+        if (!rawText || rawText.length > 320) return;
+
+        const anchorNode = sel.anchorNode;
+        const hostEl = anchorNode && (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement);
+        if (!hostEl || !hostEl.closest(".main-content") || hostEl.closest("#translatePopover")) return;
+
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        if (!rect || (rect.width === 0 && rect.height === 0)) return;
+
+        const norm = normalizeAnswer(rawText);
+        sourceEl.textContent = rawText;
+        popoverEl.classList.remove("hidden");
+
+        if (localDictionary[norm]) {
+          badgeEl.textContent = "LOCAL · EN → UK";
+          resultEl.textContent = localDictionary[norm];
+          positionPopover(rect);
           return;
         }
 
-        t3Checked[q.id] = true;
-        const isCorrect = norm === normalizeAnswer(q.answer);
-        card.classList.add(isCorrect ? "is-correct" : "is-wrong");
-        input.classList.add(isCorrect ? "is-correct" : "is-wrong");
-
-        const exp = existingExp || document.createElement("div");
-        exp.className = "explanation " + (isCorrect ? "correct" : "wrong");
-        exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
-        if (!existingExp) card.appendChild(exp);
-
-        updateTest3StatsOnly();
-      }
-
-      function renderTest3() {
-        t3FilterAll.classList.toggle("btn-filter-active", t3Filter === "all");
-        t3FilterWrong.classList.toggle("btn-filter-active", t3Filter === "wrong");
-
-        const itemsToRender = test3Data.filter(function (q) {
-          if (t3Filter === "wrong") {
-            return Boolean(t3Checked[q.id]) && normalizeAnswer(t3Values[q.id]) !== normalizeAnswer(q.answer);
-          }
-          return true;
-        });
-
-        t3QuestionsList.innerHTML = "";
-        if (itemsToRender.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = Object.keys(t3Checked).length === 0 ? "Поки що немає перевірених відповідей." : "Помилок немає — чудова робота!";
-          t3QuestionsList.appendChild(empty);
-        } else {
-          itemsToRender.forEach(function (q) {
-            const isChecked = Boolean(t3Checked[q.id]);
-            const currentVal = t3Values[q.id] || "";
-            const isCorrect = isChecked && normalizeAnswer(currentVal) === normalizeAnswer(q.answer);
-
-            const card = document.createElement("div");
-            card.className = "question-card" + (isChecked ? (isCorrect ? " is-correct" : " is-wrong") : "");
-
-            const header = document.createElement("div");
-            header.className = "q-header";
-            header.style.marginBottom = isChecked ? "10px" : "0";
-            const num = document.createElement("div");
-            num.className = "q-num";
-            num.textContent = String(q.id);
-            const textWrap = document.createElement("div");
-            textWrap.className = "q-text";
-            if (q.before) textWrap.appendChild(document.createTextNode(q.before));
-
-            const input = document.createElement("input");
-            input.type = "text";
-            input.className = "fill-input" + (isChecked ? (isCorrect ? " is-correct" : " is-wrong") : "");
-            input.value = currentVal;
-            input.placeholder = "введіть фразу";
-            input.setAttribute("autocomplete", "off");
-            input.setAttribute("spellcheck", "false");
-
-            let exp = null;
-            if (isChecked) {
-              exp = document.createElement("div");
-              exp.className = "explanation " + (isCorrect ? "correct" : "wrong");
-              exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
-            }
-
-            input.addEventListener("input", function () { t3Values[q.id] = input.value; });
-            input.addEventListener("blur", function () {
-              const currentExp = card.querySelector(".explanation");
-              validateTest3Item(q, card, input, currentExp);
-            });
-            input.addEventListener("keydown", function (e) {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                const currentExp = card.querySelector(".explanation");
-                validateTest3Item(q, card, input, currentExp);
-              }
-            });
-
-            textWrap.appendChild(input);
-            if (q.after) textWrap.appendChild(document.createTextNode(q.after));
-            header.appendChild(num);
-            header.appendChild(textWrap);
-            card.appendChild(header);
-            if (exp) card.appendChild(exp);
-            t3QuestionsList.appendChild(card);
-          });
+        if (translationCache.has(norm)) {
+          badgeEl.textContent = "CACHED · EN → UK";
+          resultEl.textContent = translationCache.get(norm);
+          positionPopover(rect);
+          return;
         }
-        updateTest3StatsOnly();
+
+        const reqId = ++translateRequestId;
+        badgeEl.textContent = "TRANSLATING...";
+        resultEl.textContent = "Looking up Ukrainian translation...";
+        positionPopover(rect);
+
+        try {
+          const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(rawText) + "&langpair=en|uk";
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Network error");
+          const data = await res.json();
+          const translated = data && data.responseData && data.responseData.translatedText;
+          if (!translated) throw new Error("Empty translation");
+          if (reqId !== translateRequestId) return;
+          translationCache.set(norm, translated);
+          badgeEl.textContent = "MYMEMORY · EN → UK";
+          resultEl.textContent = translated;
+          positionPopover(rect);
+        } catch (_) {
+          if (reqId !== translateRequestId) return;
+          badgeEl.textContent = "OFFLINE / ERROR";
+          resultEl.textContent = "Translation unavailable right now.";
+          positionPopover(rect);
+        }
       }
 
-      function resetTest3() { t3Values = {}; t3Checked = {}; t3Filter = "all"; renderTest3(); }
-      t3FilterAll.addEventListener("click", function () { t3Filter = "all"; renderTest3(); });
-      t3FilterWrong.addEventListener("click", function () { t3Filter = "wrong"; renderTest3(); });
-      t3ResetBtn.addEventListener("click", resetTest3);
-      t3RestartBannerBtn.addEventListener("click", resetTest3);
+      document.addEventListener("mouseup", function () { setTimeout(handleTextSelection, 10); });
+      document.addEventListener("touchend", function () { setTimeout(handleTextSelection, 40); });
+      document.addEventListener("mousedown", function (e) {
+        if (!popoverEl.classList.contains("hidden") && !popoverEl.contains(e.target)) {
+          hidePopover();
+        }
+      });
 
-      // Initial render
+      renderGrammar();
       renderVocab();
       renderTest1();
       renderTest2();
       renderTest3();
+      renderTrueFalse();
     });
   </script>
 </body>
