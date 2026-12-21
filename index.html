@@ -675,12 +675,209 @@
       .word-bank-card { position: static; }
       .fill-input { width: 100%; margin: 6px 0; }
     }
+
+    /* 6. True/False styles */
+    .tf-reading-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .tf-reading-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .tf-reading-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .tf-audio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 18px 0 12px;
+      box-shadow: var(--shadow);
+    }
+    .tf-audio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tf-audio-switcher {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .tf-audio-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tf-audio-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .tf-script {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 16px;
+    }
+    .tf-row.is-correct { border-color: var(--green-strong); background: var(--green-soft); }
+    .tf-row.is-wrong { border-color: var(--red-strong); background: var(--red-soft); }
+    .tf-statement {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1 1 auto;
+    }
+    .tf-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-label {
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      user-select: none;
+    }
+    .tf-track {
+      position: relative;
+      width: 82px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, var(--red-soft), var(--bg-soft) 50%, var(--green-soft));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3px;
+      cursor: pointer;
+    }
+    .tf-seg {
+      appearance: none;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .tf-thumb {
+      position: absolute;
+      top: 3px;
+      left: 28px;
+      width: 24px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+      pointer-events: none;
+    }
+    .tf-track[data-val="false"] .tf-thumb { transform: translateX(-25px); background: var(--red-strong); }
+    .tf-track[data-val="true"] .tf-thumb { transform: translateX(25px); background: var(--green-strong); }
+    .tf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Selection-based Ukrainian translation popover */
+    .selection-popover {
+      position: fixed;
+      z-index: 90;
+      max-width: 320px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--indigo);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+    }
+    .selection-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+    .selection-popover-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .selection-popover-ua {
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 680px) {
+      .tf-row { flex-direction: column; align-items: flex-start; }
+      .tf-slider-wrap { align-self: flex-end; }
+    }
   </style>
 </head>
 <body>
   <div class="theme-float" role="group" aria-label="Theme switcher">
     <button id="themeLightBtn" type="button" class="theme-pill active" data-mode="light">☀️ Light</button>
     <button id="themeDarkBtn" type="button" class="theme-pill" data-mode="dark">🌙 Dark</button>
+  </div>
+
+  <div id="selectionPopover" class="selection-popover hidden" role="tooltip" aria-live="polite">
+    <div class="selection-popover-head">
+      <span id="selectionSourceText">UA Translation</span>
+      <button id="selectionPopoverClose" type="button" class="selection-popover-close" aria-label="Close translation">✕</button>
+    </div>
+    <div id="selectionTranslatedText" class="selection-popover-ua"></div>
   </div>
 
   <div class="mobile-topbar">
@@ -704,11 +901,12 @@
           <button id="tabBtnTest1" type="button" class="tab-btn">✅ 3. Test 1: Choice</button>
           <button id="tabBtnTest2" type="button" class="tab-btn">🧩 4. Test 2: Word Bank</button>
           <button id="tabBtnTest3" type="button" class="tab-btn">✍️ 5. Test 3: Fill-in</button>
+          <button id="tabBtnTrueFalse" type="button" class="tab-btn">🎚️ 6. True/False</button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        Switch sections from the left panel.
+        Highlight any English phrase for a quick UA hint.
       </div>
     </aside>
 
@@ -886,6 +1084,65 @@
               <div id="t3CompletionText" class="completion-sub"></div>
             </div>
             <button id="t3RestartBannerBtn" type="button" class="btn btn-primary">Try again</button>
+          </div>
+        </section>
+
+        <!-- TAB 6: TRUE/FALSE -->
+        <section id="panelTrueFalse" class="hidden">
+          <div class="section-banner">
+            <h1 class="section-banner-title">TRUE / FALSE</h1>
+            <span class="section-banner-sub">Reading &amp; Audio Switcher · 12 statements</span>
+          </div>
+
+          <div class="tf-reading-card">
+            <div class="tf-reading-title">Part 1 · Reading: Why Teams Pause Before Big Decisions</div>
+            <p class="tf-reading-text">
+              In fast-moving projects, communication breakdowns rarely start with a single dramatic mistake. Most of the time, they build up quietly because of overlapping deadlines, unclear ownership, and unspoken assumptions. When two teammates interpret the same requirement differently, small revisions multiply until nobody is sure which version represents the final plan.
+            </p>
+            <p class="tf-reading-text" style="margin-top:8px;">
+              Last quarter, an engineering group hit that exact wall during a major rollout. Due to supply delays and shifting priorities, review meetings turned repetitive and tense. Instead of rushing through another sign-off, the lead proposed a short cooling-off window so everyone could audit the specs, separate facts from guesses, and figure out the real bottleneck.
+            </p>
+            <p class="tf-reading-text" style="margin-top:8px;">
+              At first, several members worried that pausing would make it harder to move on from sunk effort. Yet once the team documented open risks and agreed on clear boundaries, the next handoff went smoothly—not because the workload vanished, but because the reasons behind every trade-off were finally visible.
+            </p>
+          </div>
+
+          <div id="tfReadingList" class="tf-list"></div>
+          <div class="tf-actions">
+            <div class="score-group">
+              <span class="stat-pill">Reading score: <strong id="tfReadingScore">0</strong> / 6</span>
+            </div>
+            <div class="btn-group">
+              <button id="tfReadingCheckBtn" type="button" class="btn btn-primary">Check reading</button>
+              <button id="tfReadingResetBtn" type="button" class="btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="tf-audio-card">
+            <div class="tf-audio-top">
+              <div class="tf-reading-title" style="margin-bottom:0;">Part 2 · Listening (Audio A / B Switcher)</div>
+              <div class="tf-audio-switcher" role="group" aria-label="Audio recording switcher">
+                <button id="tfAudioBtnA" type="button" class="tf-audio-btn active">Recording A</button>
+                <button id="tfAudioBtnB" type="button" class="tf-audio-btn">Recording B</button>
+              </div>
+            </div>
+            <div class="btn-group" style="margin-bottom:10px;">
+              <button id="tfPlayAudioBtn" type="button" class="btn btn-teal">▶ Play recording</button>
+              <button id="tfStopAudioBtn" type="button" class="btn">⏹ Stop</button>
+            </div>
+            <div id="tfAudioScript" class="tf-script"></div>
+          </div>
+
+          <div id="tfAudioList" class="tf-list"></div>
+          <div class="tf-actions">
+            <div class="score-group">
+              <span class="stat-pill">Audio score: <strong id="tfAudioScore">0</strong> / 6</span>
+              <span class="stat-pill">Total: <strong id="tfTotalScore">0</strong> / 12</span>
+            </div>
+            <div class="btn-group">
+              <button id="tfAudioCheckBtn" type="button" class="btn btn-primary">Check audio</button>
+              <button id="tfAudioResetBtn" type="button" class="btn">Reset</button>
+            </div>
           </div>
         </section>
       </div>
@@ -1077,7 +1334,8 @@
         vocab: { title: "2. Vocabulary", btn: document.getElementById("tabBtnVocab"), panel: document.getElementById("panelVocab") },
         test1: { title: "3. Test 1: Choice", btn: document.getElementById("tabBtnTest1"), panel: document.getElementById("panelTest1") },
         test2: { title: "4. Test 2: Word Bank", btn: document.getElementById("tabBtnTest2"), panel: document.getElementById("panelTest2") },
-        test3: { title: "5. Test 3: Fill-in", btn: document.getElementById("tabBtnTest3"), panel: document.getElementById("panelTest3") }
+        test3: { title: "5. Test 3: Fill-in", btn: document.getElementById("tabBtnTest3"), panel: document.getElementById("panelTest3") },
+        truefalse: { title: "6. True/False", btn: document.getElementById("tabBtnTrueFalse"), panel: document.getElementById("panelTrueFalse") }
       };
 
       function closeSidebar() { sidebarEl.classList.remove("open"); backdropEl.classList.remove("open"); }
@@ -1087,6 +1345,7 @@
       function stopSpeech() { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {} }
       function switchTab(name) {
         stopSpeech();
+        hideSelectionPopover();
         Object.keys(tabs).forEach(function (k) {
           tabs[k].panel.classList.toggle("hidden", k !== name);
           tabs[k].btn.classList.toggle("active", k === name);
@@ -1398,7 +1657,51 @@
       document.getElementById("t3ResetBtn").addEventListener("click", resetTest3);
       document.getElementById("t3RestartBannerBtn").addEventListener("click", resetTest3);
 
-      // Theme switcher (Light / Dark)
+      // Selection-based Ukrainian translation popover
+      const phraseDictionary = {
+        "because of": "через (іменник)",
+        "due to": "через, внаслідок",
+        "as a result of": "у результаті",
+        "owing to": "завдяки, через",
+        "since": "оскільки, з тих пір як",
+        "therefore": "отже, тому",
+        "as": "оскільки, коли",
+        "for this reason": "з цієї причини",
+        "that's why": "ось чому",
+        "that’s why": "ось чому",
+        "because": "тому що",
+        "to break up": "розійтися, розірвати стосунки",
+        "to work through": "пропрацювати, подолати проблеми",
+        "to move on": "рухатися далі, відпустити минуле",
+        "to cool off": "охолонути, заспокоїтися",
+        "to figure out": "розібратися, знайти рішення"
+      };
+      const popoverEl = document.getElementById("selectionPopover");
+      const popoverSourceEl = document.getElementById("selectionSourceText");
+      const popoverUaEl = document.getElementById("selectionTranslatedText");
+      function hideSelectionPopover() { popoverEl.classList.add("hidden"); }
+      document.getElementById("selectionPopoverClose").addEventListener("click", hideSelectionPopover);
+
+      document.addEventListener("mouseup", function (e) {
+        if (popoverEl.contains(e.target)) return;
+        const sel = window.getSelection ? String(window.getSelection().toString() || "").trim() : "";
+        if (!sel || sel.length > 90) { hideSelectionPopover(); return; }
+        const norm = normalizeAnswer(sel);
+        const directMatch = phraseDictionary[norm];
+        const hint = directMatch
+          ? directMatch
+          : Object.keys(phraseDictionary).filter(function (k) { return norm.indexOf(k) !== -1; }).map(function (k) { return k + " → " + phraseDictionary[k]; }).join("; ");
+        if (!hint) { hideSelectionPopover(); return; }
+        popoverSourceEl.textContent = sel;
+        popoverUaEl.textContent = hint;
+        const x = Math.min(window.innerWidth - 332, Math.max(12, e.clientX + 10));
+        const y = Math.min(window.innerHeight - 110, Math.max(12, e.clientY + 12));
+        popoverEl.style.left = x + "px";
+        popoverEl.style.top = y + "px";
+        popoverEl.classList.remove("hidden");
+      });
+
+      // Theme switcher (Light / Dark only)
       const lightBtn = document.getElementById("themeLightBtn");
       const darkBtn = document.getElementById("themeDarkBtn");
       function applyTheme(mode) {
@@ -1415,7 +1718,134 @@
         if (saved === "dark" || saved === "light") applyTheme(saved);
       } catch (_) {}
 
+      // TAB 6: TRUE/FALSE (Reading + Audio A/B Switcher + 3-state sliders)
+      const tfReadingItems = [
+        { id: "r1", text: "1. Breakdowns in fast-moving projects usually begin with a single dramatic error.", answer: "false" },
+        { id: "r2", text: "2. Unspoken assumptions and unclear ownership can multiply small revisions.", answer: "true" },
+        { id: "r3", text: "3. Supply delays and shifting priorities made the rollout meetings calmer.", answer: "false" },
+        { id: "r4", text: "4. The lead suggested a short pause to separate facts from guesses.", answer: "true" },
+        { id: "r5", text: "5. Everyone immediately welcomed the pause without any concern about sunk effort.", answer: "false" },
+        { id: "r6", text: "6. Making trade-off reasons visible helped the next handoff go smoothly.", answer: "true" }
+      ];
+
+      const tfAudioRecordings = {
+        A: {
+          label: "Recording A",
+          script: "“We kept talking past each other due to overtime. Cooling off for two days helped us figure out what to fix.”",
+          items: [
+            { id: "a1", text: "1. Overtime made it harder for them to understand each other.", answer: "true" },
+            { id: "a2", text: "2. They cooled off for two full months.", answer: "false" },
+            { id: "a3", text: "3. The pause helped them identify what needed fixing.", answer: "true" },
+            { id: "a4", text: "4. They blamed the neighbor's dog for the delay.", answer: "false" },
+            { id: "a5", text: "5. A short break changed the tone of their conversation.", answer: "true" },
+            { id: "a6", text: "6. Neither speaker mentioned work pressure.", answer: "false" }
+          ]
+        },
+        B: {
+          label: "Recording B",
+          script: "“Since we couldn't work through the budget issue on call, we postponed the review until Monday.”",
+          items: [
+            { id: "b1", text: "1. They resolved the budget issue immediately on the call.", answer: "false" },
+            { id: "b2", text: "2. The review was moved to Monday.", answer: "true" },
+            { id: "b3", text: "3. Difficulty working through the budget caused the delay.", answer: "true" },
+            { id: "b4", text: "4. They canceled the project completely.", answer: "false" },
+            { id: "b5", text: "5. The speaker used 'since' to introduce the reason.", answer: "true" },
+            { id: "b6", text: "6. The meeting was held in person on Sunday.", answer: "false" }
+          ]
+        }
+      };
+
+      let tfActiveAudio = "A";
+      let tfReadingState = {};
+      let tfReadingChecked = false;
+      let tfAudioState = { A: {}, B: {} };
+      let tfAudioChecked = { A: false, B: false };
+
+      function buildTfRows(containerId, items, stateMap, checkedFlag) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        let score = 0;
+        items.forEach(function (item) {
+          const val = stateMap[item.id] || "neutral";
+          const row = document.createElement("div");
+          row.className = "tf-row";
+          if (checkedFlag && val !== "neutral") {
+            if (val === item.answer) { row.classList.add("is-correct"); score += 1; }
+            else { row.classList.add("is-wrong"); }
+          }
+          const stmt = document.createElement("div");
+          stmt.className = "tf-statement";
+          stmt.textContent = item.text;
+
+          const wrap = document.createElement("div");
+          wrap.className = "tf-slider-wrap";
+          const lblFalse = document.createElement("span");
+          lblFalse.className = "tf-label";
+          lblFalse.textContent = "FALSE";
+          const track = document.createElement("div");
+          track.className = "tf-track";
+          track.setAttribute("data-val", val);
+          const thumb = document.createElement("div");
+          thumb.className = "tf-thumb";
+          track.appendChild(thumb);
+
+          ["false", "neutral", "true"].forEach(function (mode) {
+            const seg = document.createElement("button");
+            seg.type = "button";
+            seg.className = "tf-seg";
+            seg.setAttribute("aria-label", item.text + " - " + mode);
+            seg.addEventListener("click", function () {
+              stateMap[item.id] = mode;
+              renderTrueFalse();
+            });
+            track.appendChild(seg);
+          });
+
+          const lblTrue = document.createElement("span");
+          lblTrue.className = "tf-label";
+          lblTrue.textContent = "TRUE";
+
+          wrap.appendChild(lblFalse);
+          wrap.appendChild(track);
+          wrap.appendChild(lblTrue);
+          row.appendChild(stmt);
+          row.appendChild(wrap);
+          container.appendChild(row);
+        });
+        return score;
+      }
+
+      function renderTrueFalse() {
+        const rScore = buildTfRows("tfReadingList", tfReadingItems, tfReadingState, tfReadingChecked);
+        document.getElementById("tfReadingScore").textContent = String(rScore);
+
+        const rec = tfAudioRecordings[tfActiveAudio];
+        document.getElementById("tfAudioBtnA").classList.toggle("active", tfActiveAudio === "A");
+        document.getElementById("tfAudioBtnB").classList.toggle("active", tfActiveAudio === "B");
+        document.getElementById("tfAudioScript").textContent = rec.label + ": " + rec.script;
+
+        const aScore = buildTfRows("tfAudioList", rec.items, tfAudioState[tfActiveAudio], tfAudioChecked[tfActiveAudio]);
+        document.getElementById("tfAudioScore").textContent = String(aScore);
+        document.getElementById("tfTotalScore").textContent = String(rScore + aScore);
+      }
+
+      document.getElementById("tfReadingCheckBtn").addEventListener("click", function () { tfReadingChecked = true; renderTrueFalse(); });
+      document.getElementById("tfReadingResetBtn").addEventListener("click", function () { tfReadingState = {}; tfReadingChecked = false; renderTrueFalse(); });
+      document.getElementById("tfAudioBtnA").addEventListener("click", function () { stopSpeech(); tfActiveAudio = "A"; renderTrueFalse(); });
+      document.getElementById("tfAudioBtnB").addEventListener("click", function () { stopSpeech(); tfActiveAudio = "B"; renderTrueFalse(); });
+      document.getElementById("tfAudioCheckBtn").addEventListener("click", function () { tfAudioChecked[tfActiveAudio] = true; renderTrueFalse(); });
+      document.getElementById("tfAudioResetBtn").addEventListener("click", function () { tfAudioState[tfActiveAudio] = {}; tfAudioChecked[tfActiveAudio] = false; renderTrueFalse(); });
+      document.getElementById("tfPlayAudioBtn").addEventListener("click", function () {
+        stopSpeech();
+        if (!("speechSynthesis" in window)) return;
+        const utter = new SpeechSynthesisUtterance(tfAudioRecordings[tfActiveAudio].script);
+        utter.lang = "en-US"; utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      });
+      document.getElementById("tfStopAudioBtn").addEventListener("click", function () { stopSpeech(); });
+
       renderGrammar();
+      renderTrueFalse();
       renderVocab();
       renderTest1();
       renderTest2();
