@@ -100,8 +100,8 @@
     /* Navigation Tabs */
     .tabs-nav {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -115,9 +115,9 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 12px 14px;
+      padding: 11px 10px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -140,7 +140,7 @@
       display: none !important;
     }
 
-    /* Grammar Table */
+    /* Cards & Grammar Table */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -223,7 +223,7 @@
       color: #ffffff;
     }
 
-    /* Callout Cheat Sheet */
+    /* Cheat Sheet */
     .cheatsheet {
       padding: 20px 22px;
     }
@@ -387,7 +387,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Question Cards (Test 1) */
+    /* Question Cards */
     .questions-list {
       display: flex;
       flex-direction: column;
@@ -436,7 +436,7 @@
       font-size: 1.02rem;
       font-weight: 600;
       color: #f8fafc;
-      line-height: 1.5;
+      line-height: 1.65;
     }
 
     .options-grid {
@@ -606,6 +606,42 @@
       color: #fecaca;
     }
 
+    /* Typed Fill-in-the-Blank Inputs (Test 3) */
+    .fill-input {
+      display: inline-block;
+      width: 195px;
+      max-width: 100%;
+      padding: 5px 11px;
+      margin: 0 4px;
+      border-radius: 8px;
+      border: 2px solid rgba(129, 140, 248, 0.45);
+      background: rgba(11, 17, 32, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      vertical-align: middle;
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .fill-input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22);
+    }
+
+    .fill-input.is-correct {
+      border-color: var(--green-strong);
+      background: var(--green-soft);
+      color: #a7f3d0;
+    }
+
+    .fill-input.is-wrong {
+      border-color: var(--red-strong);
+      background: var(--red-soft);
+      color: #fecaca;
+    }
+
     /* Completion Banner */
     .completion-banner {
       margin-top: 20px;
@@ -645,14 +681,17 @@
     .cta-row {
       display: flex;
       justify-content: flex-end;
-      margin-top: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .tabs-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 680px) {
-      .tabs-nav {
-        grid-template-columns: 1fr;
-      }
-
+      .tabs-nav,
       .options-grid,
       .cheatsheet-grid {
         grid-template-columns: 1fr;
@@ -665,26 +704,30 @@
       .word-bank-card {
         position: static;
       }
+
+      .fill-input {
+        width: 100%;
+        margin: 6px 0;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Header Card -->
     <header class="header-card">
       <div class="lesson-badge">Lesson 5</div>
       <h1 class="header-title">Expressing Reasons, Causes, and Explanations</h1>
-      <p class="header-subtitle">Вивчіть правила та закріпіть їх у двох інтерактивних тестах</p>
+      <p class="header-subtitle">Вивчіть правила та закріпіть їх у трьох інтерактивних тестах</p>
     </header>
 
-    <!-- Navigation Tabs -->
     <nav class="tabs-nav" aria-label="Розділи уроку">
       <button id="tabBtnGrammar" type="button" class="tab-btn active">Grammar</button>
-      <button id="tabBtnTest1" type="button" class="tab-btn">Тест 1: Вибір відповіді</button>
-      <button id="tabBtnTest2" type="button" class="tab-btn">Тест 2: Перетягування слів</button>
+      <button id="tabBtnTest1" type="button" class="tab-btn">Тест 1: Вибір</button>
+      <button id="tabBtnTest2" type="button" class="tab-btn">Тест 2: Банк слів</button>
+      <button id="tabBtnTest3" type="button" class="tab-btn">Тест 3: Ввід слів</button>
     </nav>
 
-    <!-- ===================== TAB 1: GRAMMAR ===================== -->
+    <!-- TAB 1: GRAMMAR -->
     <section id="panelGrammar">
       <div class="card">
         <div class="table-wrap">
@@ -779,10 +822,9 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 2: TEST 1 ===================== -->
+    <!-- TAB 2: TEST 1 -->
     <section id="panelTest1" class="hidden">
       <div class="instruction-bar">Виберіть правильний варіант</div>
-
       <div class="controls-panel">
         <div class="stats-row">
           <div class="score-group">
@@ -795,13 +837,9 @@
             <button id="t1ResetBtn" type="button" class="btn">Скинути тест</button>
           </div>
         </div>
-        <div class="progress-track">
-          <div id="t1ProgressBar" class="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div id="t1ProgressBar" class="progress-fill"></div></div>
       </div>
-
       <div id="t1QuestionsList" class="questions-list"></div>
-
       <div id="t1CompletionBanner" class="completion-banner hidden">
         <div>
           <div class="completion-title">Тест 1 завершено!</div>
@@ -811,10 +849,9 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 3: TEST 2 ===================== -->
+    <!-- TAB 3: TEST 2 -->
     <section id="panelTest2" class="hidden">
       <div class="instruction-bar">Перетягніть слово з банку в пропуск або клікніть слово, потім пропуск</div>
-
       <div class="controls-panel">
         <div class="stats-row">
           <div class="score-group">
@@ -824,208 +861,128 @@
             <button id="t2ResetBtn" type="button" class="btn">Скинути тест</button>
           </div>
         </div>
-        <div class="progress-track">
-          <div id="t2ProgressBar" class="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div id="t2ProgressBar" class="progress-fill"></div></div>
       </div>
-
       <div class="word-bank-card">
         <div class="bank-title">Банк слів</div>
         <div id="t2WordBank" class="word-bank"></div>
       </div>
-
       <div id="t2QuestionsList" class="questions-list"></div>
-
       <div id="t2CompletionBanner" class="completion-banner hidden">
         <div>
           <div class="completion-title">Чудова робота! Усі 10 пропусків заповнено правильно.</div>
-          <div class="completion-sub">Ви успішно закріпили всі конструкції з Lesson 5.</div>
+          <div class="completion-sub">Можете перейти до ручного вводу слів у Тесті 3.</div>
         </div>
-        <button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Пройти ще раз</button>
+        <div class="btn-group">
+          <button id="goToTest3Btn" type="button" class="btn btn-teal">Перейти до Тесту 3 →</button>
+          <button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Пройти ще раз</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TEST 3 -->
+    <section id="panelTest3" class="hidden">
+      <div class="instruction-bar">Впишіть слово або фразу вручну. Перевірка спрацює після натискання Enter або виходу з поля (кліку збоку).</div>
+      <div class="controls-panel">
+        <div class="stats-row">
+          <div class="score-group">
+            <span class="stat-pill">Перевірено: <strong id="t3Checked">0</strong> / 10</span>
+            <span class="stat-pill">Правильно: <strong id="t3Score">0</strong> / 10</span>
+          </div>
+          <div class="btn-group">
+            <button id="t3FilterAll" type="button" class="btn btn-filter-active">Усі</button>
+            <button id="t3FilterWrong" type="button" class="btn">Помилки</button>
+            <button id="t3ResetBtn" type="button" class="btn">Скинути тест</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="t3ProgressBar" class="progress-fill"></div></div>
+      </div>
+      <div id="t3QuestionsList" class="questions-list"></div>
+      <div id="t3CompletionBanner" class="completion-banner hidden">
+        <div>
+          <div class="completion-title">Тест 3 завершено!</div>
+          <div id="t3CompletionText" class="completion-sub"></div>
+        </div>
+        <button id="t3RestartBannerBtn" type="button" class="btn btn-primary">Пройти ще раз</button>
       </div>
     </section>
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // ===================== DATA: TEST 1 =====================
       const test1Data = [
-        {
-          id: 1,
-          question: "Vanya bought a new coat ___ the cold weather.",
-          options: ["because of", "since", "therefore", "that's why"],
-          answer: "because of",
-          explanation: "Після іменникової групи (the cold weather) вживається because of."
-        },
-        {
-          id: 2,
-          question: "___ Oksana forgot her keys, she waited outside for twenty minutes.",
-          options: ["Due to", "As", "As a result of", "Owing to"],
-          answer: "As",
-          explanation: "Далі йде підмет + присудок (Oksana forgot her keys), тому підходить As."
-        },
-        {
-          id: 3,
-          question: "The bus was full; ___, we took a taxi.",
-          options: ["because", "owing to", "therefore", "since"],
-          answer: "therefore",
-          explanation: "Після крапки з комою для вираження наслідку використовується therefore."
-        },
-        {
-          id: 4,
-          question: "They stayed at the café ___ it started snowing.",
-          options: ["due to", "because", "as a result of", "owing to"],
-          answer: "because",
-          explanation: "Перед повноцінним реченням (it started snowing) ставиться because."
-        },
-        {
-          id: 5,
-          question: "The concert was postponed ___ the singer's illness.",
-          options: ["since", "as", "owing to", "that's why"],
-          answer: "owing to",
-          explanation: "Після іменникової групи (the singer's illness) підходить owing to."
-        },
-        {
-          id: 6,
-          question: "Max lost his wallet. ___ he couldn't pay for lunch.",
-          options: ["That's why", "Because of", "As", "Due to"],
-          answer: "That's why",
-          explanation: "Після окремого речення наслідок вводить That's why."
-        },
-        {
-          id: 7,
-          question: "___ the supermarket was closed, we ordered pizza.",
-          options: ["Due to", "As a result of", "Since", "Owing to"],
-          answer: "Since",
-          explanation: "Далі йде підмет + присудок (the supermarket was closed), тому підходить Since."
-        },
-        {
-          id: 8,
-          question: "The shoes were too small, and ___, she returned them.",
-          options: ["for this reason", "because of", "as", "due to"],
-          answer: "for this reason",
-          explanation: "Після and та коми для вираження наслідку використовується for this reason."
-        },
-        {
-          id: 9,
-          question: "He got a headache ___ too much screen time.",
-          options: ["because", "since", "as a result of", "therefore"],
-          answer: "as a result of",
-          explanation: "Після іменникової групи (too much screen time) вживається as a result of."
-        },
-        {
-          id: 10,
-          question: "It was raining hard, so ___ we stayed home and watched a movie.",
-          options: ["owing to", "because of", "that's why", "since"],
-          answer: "that's why",
-          explanation: "Тут виражається наслідок після попередньої події — that's why."
-        }
+        { id: 1, question: "Vanya bought a new coat ___ the cold weather.", options: ["because of", "since", "therefore", "that's why"], answer: "because of", explanation: "Після іменникової групи (the cold weather) вживається because of." },
+        { id: 2, question: "___ Oksana forgot her keys, she waited outside for twenty minutes.", options: ["Due to", "As", "As a result of", "Owing to"], answer: "As", explanation: "Далі йде підмет + присудок (Oksana forgot her keys), тому підходить As." },
+        { id: 3, question: "The bus was full; ___, we took a taxi.", options: ["because", "owing to", "therefore", "since"], answer: "therefore", explanation: "Після крапки з комою для вираження наслідку використовується therefore." },
+        { id: 4, question: "They stayed at the café ___ it started snowing.", options: ["due to", "because", "as a result of", "owing to"], answer: "because", explanation: "Перед повноцінним реченням (it started snowing) ставиться because." },
+        { id: 5, question: "The concert was postponed ___ the singer's illness.", options: ["since", "as", "owing to", "that's why"], answer: "owing to", explanation: "Після іменникової групи (the singer's illness) підходить owing to." },
+        { id: 6, question: "Max lost his wallet. ___ he couldn't pay for lunch.", options: ["That's why", "Because of", "As", "Due to"], answer: "That's why", explanation: "Після окремого речення наслідок вводить That's why." },
+        { id: 7, question: "___ the supermarket was closed, we ordered pizza.", options: ["Due to", "As a result of", "Since", "Owing to"], answer: "Since", explanation: "Далі йде підмет + присудок (the supermarket was closed), тому підходить Since." },
+        { id: 8, question: "The shoes were too small, and ___, she returned them.", options: ["for this reason", "because of", "as", "due to"], answer: "for this reason", explanation: "Після and та коми для вираження наслідку використовується for this reason." },
+        { id: 9, question: "He got a headache ___ too much screen time.", options: ["because", "since", "as a result of", "therefore"], answer: "as a result of", explanation: "Після іменникової групи (too much screen time) вживається as a result of." },
+        { id: 10, question: "It was raining hard, so ___ we stayed home and watched a movie.", options: ["owing to", "because of", "that's why", "since"], answer: "that's why", explanation: "Тут виражається наслідок після попередньої події — that's why." }
       ];
 
-      // ===================== DATA: TEST 2 =====================
       const wordBankPhrases = [
-        "because of",
-        "due to",
-        "as a result of",
-        "owing to",
-        "since",
-        "therefore",
-        "as",
-        "for this reason",
-        "that's why",
-        "because"
+        "because of", "due to", "as a result of", "owing to", "since",
+        "therefore", "as", "for this reason", "that's why", "because"
       ];
 
       const test2Data = [
-        {
-          id: 1,
-          before: "Vanya stayed home ",
-          after: " the heavy rain.",
-          answer: "because of",
-          explanation: "Іменникова група (the heavy rain) вимагає because of."
-        },
-        {
-          id: 2,
-          before: "The train was delayed ",
-          after: " snow on the tracks.",
-          answer: "due to",
-          explanation: "Після іменникової групи (snow on the tracks) підходить due to."
-        },
-        {
-          id: 3,
-          before: "They canceled the picnic ",
-          after: " the strong wind.",
-          answer: "as a result of",
-          explanation: "Іменникова група (the strong wind) поєднується з as a result of."
-        },
-        {
-          id: 4,
-          before: "The flight was canceled ",
-          after: " bad weather.",
-          answer: "owing to",
-          explanation: "Після іменникової групи (bad weather) вживається owing to."
-        },
-        {
-          id: 5,
-          before: "",
-          after: " Maria was tired, she went to bed early.",
-          answer: "since",
-          explanation: "Перед підметом і присудком (Maria was tired) ставиться since."
-        },
-        {
-          id: 6,
-          before: "The shop was closed; ",
-          after: ", we bought bread at the kiosk.",
-          answer: "therefore",
-          explanation: "Після крапки з комою наслідок вводить therefore."
-        },
-        {
-          id: 7,
-          before: "",
-          after: " they had no money left, they walked home.",
-          answer: "as",
-          explanation: "Далі йде повноцінне речення (they had no money left), тому підходить as."
-        },
-        {
-          id: 8,
-          before: "The café was full, and ",
-          after: ", we sat on a bench in the park.",
-          answer: "for this reason",
-          explanation: "Після and та коми наслідок передається через for this reason."
-        },
-        {
-          id: 9,
-          before: "Olena forgot her umbrella. ",
-          after: " she got completely wet.",
-          answer: "that's why",
-          explanation: "На початку нового речення для вираження наслідку ставиться that's why."
-        },
-        {
-          id: 10,
-          before: "He missed the bus ",
-          after: " he woke up late.",
-          answer: "because",
-          explanation: "Перед підметом і присудком (he woke up late) вживається because."
-        }
+        { id: 1, before: "Vanya stayed home ", after: " the heavy rain.", answer: "because of", explanation: "Іменникова група (the heavy rain) вимагає because of." },
+        { id: 2, before: "The train was delayed ", after: " snow on the tracks.", answer: "due to", explanation: "Після іменникової групи (snow on the tracks) підходить due to." },
+        { id: 3, before: "They canceled the picnic ", after: " the strong wind.", answer: "as a result of", explanation: "Іменникова група (the strong wind) поєднується з as a result of." },
+        { id: 4, before: "The flight was canceled ", after: " bad weather.", answer: "owing to", explanation: "Після іменникової групи (bad weather) вживається owing to." },
+        { id: 5, before: "", after: " Maria was tired, she went to bed early.", answer: "since", explanation: "Перед підметом і присудком (Maria was tired) ставиться since." },
+        { id: 6, before: "The shop was closed; ", after: ", we bought bread at the kiosk.", answer: "therefore", explanation: "Після крапки з комою наслідок вводить therefore." },
+        { id: 7, before: "", after: " they had no money left, they walked home.", answer: "as", explanation: "Далі йде повноцінне речення (they had no money left), тому підходить as." },
+        { id: 8, before: "The café was full, and ", after: ", we sat on a bench in the park.", answer: "for this reason", explanation: "Після and та коми наслідок передається через for this reason." },
+        { id: 9, before: "Olena forgot her umbrella. ", after: " she got completely wet.", answer: "that's why", explanation: "На початку нового речення для вираження наслідку ставиться that's why." },
+        { id: 10, before: "He missed the bus ", after: " he woke up late.", answer: "because", explanation: "Перед підметом і присудком (he woke up late) вживається because." }
       ];
 
-      // ===================== TAB NAVIGATION =====================
+      const test3Data = [
+        { id: 1, before: "We took a break ", after: " the constant arguments.", answer: "because of", explanation: "Після іменникової групи (the constant arguments) вживається because of." },
+        { id: 2, before: "", after: " stress, we needed time apart to cool off.", answer: "due to", explanation: "На початку перед іменником stress підходить due to." },
+        { id: 3, before: "They missed the meeting ", after: " the traffic jam.", answer: "as a result of", explanation: "Після іменникової групи (the traffic jam) використовується as a result of." },
+        { id: 4, before: "The match was delayed ", after: " heavy fog.", answer: "owing to", explanation: "Після іменникової групи (heavy fog) підходить owing to." },
+        { id: 5, before: "", after: " we couldn't solve the issue, we called support.", answer: "since", explanation: "Перед підметом і присудком (we couldn't solve the issue) ставиться since." },
+        { id: 6, before: "The battery was dead; ", after: ", the laptop shut down.", answer: "therefore", explanation: "Після крапки з комою наслідок вводить therefore." },
+        { id: 7, before: "", after: " it was getting dark, we headed back.", answer: "as", explanation: "Перед реченням (it was getting dark) вживається as." },
+        { id: 8, before: "The road was blocked, and ", after: ", everyone took a detour.", answer: "for this reason", explanation: "Після and та коми наслідок передається через for this reason." },
+        { id: 9, before: "He forgot his password. ", after: " he couldn't log in.", answer: "that's why", explanation: "Після окремого речення наслідок вводить that's why." },
+        { id: 10, before: "We stayed indoors ", after: " it was freezing outside.", answer: "because", explanation: "Перед підметом і присудком (it was freezing outside) ставиться because." }
+      ];
+
+      function normalizeAnswer(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[\u2018\u2019\u02bc`]/g, "'")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      // Tab Navigation
       const tabBtnGrammar = document.getElementById("tabBtnGrammar");
       const tabBtnTest1 = document.getElementById("tabBtnTest1");
       const tabBtnTest2 = document.getElementById("tabBtnTest2");
+      const tabBtnTest3 = document.getElementById("tabBtnTest3");
 
       const panelGrammar = document.getElementById("panelGrammar");
       const panelTest1 = document.getElementById("panelTest1");
       const panelTest2 = document.getElementById("panelTest2");
+      const panelTest3 = document.getElementById("panelTest3");
 
       function switchTab(tabName) {
         panelGrammar.classList.toggle("hidden", tabName !== "grammar");
         panelTest1.classList.toggle("hidden", tabName !== "test1");
         panelTest2.classList.toggle("hidden", tabName !== "test2");
+        panelTest3.classList.toggle("hidden", tabName !== "test3");
 
         tabBtnGrammar.classList.toggle("active", tabName === "grammar");
         tabBtnTest1.classList.toggle("active", tabName === "test1");
         tabBtnTest2.classList.toggle("active", tabName === "test2");
+        tabBtnTest3.classList.toggle("active", tabName === "test3");
 
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -1033,18 +990,15 @@
       tabBtnGrammar.addEventListener("click", function () { switchTab("grammar"); });
       tabBtnTest1.addEventListener("click", function () { switchTab("test1"); });
       tabBtnTest2.addEventListener("click", function () { switchTab("test2"); });
+      tabBtnTest3.addEventListener("click", function () { switchTab("test3"); });
 
-      document.getElementById("goToTest1Btn").addEventListener("click", function () {
-        switchTab("test1");
-      });
-      document.getElementById("goToTest2Btn").addEventListener("click", function () {
-        switchTab("test2");
-      });
+      document.getElementById("goToTest1Btn").addEventListener("click", function () { switchTab("test1"); });
+      document.getElementById("goToTest2Btn").addEventListener("click", function () { switchTab("test2"); });
+      document.getElementById("goToTest3Btn").addEventListener("click", function () { switchTab("test3"); });
 
-      // ===================== TEST 1 LOGIC =====================
+      // TEST 1: Multiple Choice
       let t1Answers = {};
       let t1Filter = "all";
-
       const t1QuestionsList = document.getElementById("t1QuestionsList");
       const t1AnsweredEl = document.getElementById("t1Answered");
       const t1ScoreEl = document.getElementById("t1Score");
@@ -1058,12 +1012,7 @@
       function renderTest1() {
         const answeredCount = Object.keys(t1Answers).length;
         let correctCount = 0;
-
-        test1Data.forEach(function (q) {
-          if (t1Answers[q.id] === q.answer) {
-            correctCount += 1;
-          }
-        });
+        test1Data.forEach(function (q) { if (t1Answers[q.id] === q.answer) correctCount += 1; });
 
         t1AnsweredEl.textContent = String(answeredCount);
         t1ScoreEl.textContent = String(correctCount);
@@ -1073,20 +1022,15 @@
         t1FilterWrong.classList.toggle("btn-filter-active", t1Filter === "wrong");
 
         const itemsToRender = test1Data.filter(function (q) {
-          if (t1Filter === "wrong") {
-            return Boolean(t1Answers[q.id]) && t1Answers[q.id] !== q.answer;
-          }
+          if (t1Filter === "wrong") return Boolean(t1Answers[q.id]) && t1Answers[q.id] !== q.answer;
           return true;
         });
 
         t1QuestionsList.innerHTML = "";
-
         if (itemsToRender.length === 0) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = answeredCount === 0
-            ? "Поки що немає відповідей. Оберіть варіанти у вкладці «Усі»."
-            : "Помилок немає — чудова робота!";
+          empty.textContent = answeredCount === 0 ? "Поки що немає відповідей. Оберіть варіанти у вкладці «Усі»." : "Помилок немає — чудова робота!";
           t1QuestionsList.appendChild(empty);
         } else {
           itemsToRender.forEach(function (q) {
@@ -1095,52 +1039,36 @@
             const isCorrect = userChoice === q.answer;
 
             const card = document.createElement("div");
-            card.className = "question-card";
-            if (isAnswered) {
-              card.classList.add(isCorrect ? "is-correct" : "is-wrong");
-            }
+            card.className = "question-card" + (isAnswered ? (isCorrect ? " is-correct" : " is-wrong") : "");
 
             const header = document.createElement("div");
             header.className = "q-header";
-
             const num = document.createElement("div");
             num.className = "q-num";
             num.textContent = String(q.id);
-
             const text = document.createElement("div");
             text.className = "q-text";
             text.textContent = q.question;
-
             header.appendChild(num);
             header.appendChild(text);
             card.appendChild(header);
 
             const grid = document.createElement("div");
             grid.className = "options-grid";
-
             q.options.forEach(function (opt) {
               const btn = document.createElement("button");
               btn.type = "button";
               btn.className = "option-btn";
               btn.textContent = opt;
-
               if (isAnswered) {
                 btn.disabled = true;
-                if (opt === q.answer) {
-                  btn.classList.add("correct");
-                } else if (opt === userChoice && userChoice !== q.answer) {
-                  btn.classList.add("wrong");
-                }
+                if (opt === q.answer) btn.classList.add("correct");
+                else if (opt === userChoice) btn.classList.add("wrong");
               } else {
-                btn.addEventListener("click", function () {
-                  t1Answers[q.id] = opt;
-                  renderTest1();
-                });
+                btn.addEventListener("click", function () { t1Answers[q.id] = opt; renderTest1(); });
               }
-
               grid.appendChild(btn);
             });
-
             card.appendChild(grid);
 
             if (isAnswered) {
@@ -1149,7 +1077,6 @@
               exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
               card.appendChild(exp);
             }
-
             t1QuestionsList.appendChild(card);
           });
         }
@@ -1162,27 +1089,14 @@
         }
       }
 
-      t1FilterAll.addEventListener("click", function () {
-        t1Filter = "all";
-        renderTest1();
-      });
+      t1FilterAll.addEventListener("click", function () { t1Filter = "all"; renderTest1(); });
+      t1FilterWrong.addEventListener("click", function () { t1Filter = "wrong"; renderTest1(); });
+      t1ResetBtn.addEventListener("click", function () { t1Answers = {}; t1Filter = "all"; renderTest1(); });
 
-      t1FilterWrong.addEventListener("click", function () {
-        t1Filter = "wrong";
-        renderTest1();
-      });
-
-      t1ResetBtn.addEventListener("click", function () {
-        t1Answers = {};
-        t1Filter = "all";
-        renderTest1();
-      });
-
-      // ===================== TEST 2 LOGIC =====================
-      let t2Slots = {}; // id -> { word: string, correct: boolean }
+      // TEST 2: Word Bank (Drag & Drop + Click-to-Fill)
+      let t2Slots = {};
       let selectedWord = null;
       let draggedWord = null;
-
       const t2WordBank = document.getElementById("t2WordBank");
       const t2QuestionsList = document.getElementById("t2QuestionsList");
       const t2ScoreEl = document.getElementById("t2Score");
@@ -1192,51 +1106,26 @@
       const t2RestartBannerBtn = document.getElementById("t2RestartBannerBtn");
 
       function isWordLocked(word) {
-        return Object.keys(t2Slots).some(function (id) {
-          return t2Slots[id].correct && t2Slots[id].word === word;
-        });
+        return Object.keys(t2Slots).some(function (id) { return t2Slots[id].correct && t2Slots[id].word === word; });
       }
 
       function placeWordInSlot(slotId, word) {
         if (!word) return;
         const item = test2Data.find(function (q) { return q.id === slotId; });
-        if (!item) return;
-
-        // Do not overwrite already correct slot
-        if (t2Slots[slotId] && t2Slots[slotId].correct) {
-          return;
-        }
-
-        const isCorrect = word === item.answer;
-        t2Slots[slotId] = {
-          word: word,
-          correct: isCorrect
-        };
-
+        if (!item || (t2Slots[slotId] && t2Slots[slotId].correct)) return;
+        t2Slots[slotId] = { word: word, correct: word === item.answer };
         selectedWord = null;
         draggedWord = null;
         renderTest2();
       }
 
-      function clearWrongSlot(slotId) {
-        if (t2Slots[slotId] && !t2Slots[slotId].correct) {
-          delete t2Slots[slotId];
-          renderTest2();
-        }
-      }
-
       function renderTest2() {
         let correctCount = 0;
-        test2Data.forEach(function (q) {
-          if (t2Slots[q.id] && t2Slots[q.id].correct) {
-            correctCount += 1;
-          }
-        });
+        test2Data.forEach(function (q) { if (t2Slots[q.id] && t2Slots[q.id].correct) correctCount += 1; });
 
         t2ScoreEl.textContent = String(correctCount);
         t2ProgressBar.style.width = String((correctCount / test2Data.length) * 100) + "%";
 
-        // Render word bank
         t2WordBank.innerHTML = "";
         wordBankPhrases.forEach(function (word) {
           const locked = isWordLocked(word);
@@ -1244,134 +1133,69 @@
           chip.type = "button";
           chip.className = "word-chip";
           chip.textContent = word;
-
           if (locked) {
             chip.classList.add("used");
             chip.disabled = true;
             chip.draggable = false;
           } else {
             chip.draggable = true;
-            if (selectedWord === word) {
-              chip.classList.add("selected");
-            }
-
-            chip.addEventListener("click", function () {
-              if (selectedWord === word) {
-                selectedWord = null;
-              } else {
-                selectedWord = word;
-              }
-              renderTest2();
-            });
-
+            if (selectedWord === word) chip.classList.add("selected");
+            chip.addEventListener("click", function () { selectedWord = selectedWord === word ? null : word; renderTest2(); });
             chip.addEventListener("dragstart", function (e) {
               draggedWord = word;
               selectedWord = word;
-              if (e.dataTransfer) {
-                e.dataTransfer.setData("text/plain", word);
-                e.dataTransfer.effectAllowed = "move";
-              }
+              if (e.dataTransfer) { e.dataTransfer.setData("text/plain", word); e.dataTransfer.effectAllowed = "move"; }
             });
-
-            chip.addEventListener("dragend", function () {
-              draggedWord = null;
-            });
+            chip.addEventListener("dragend", function () { draggedWord = null; });
           }
-
           t2WordBank.appendChild(chip);
         });
 
-        // Render sentences
         t2QuestionsList.innerHTML = "";
         test2Data.forEach(function (q) {
           const slotState = t2Slots[q.id];
           const card = document.createElement("div");
-          card.className = "question-card";
-          if (slotState) {
-            card.classList.add(slotState.correct ? "is-correct" : "is-wrong");
-          }
+          card.className = "question-card" + (slotState ? (slotState.correct ? " is-correct" : " is-wrong") : "");
 
           const header = document.createElement("div");
           header.className = "q-header";
           header.style.marginBottom = slotState ? "10px" : "0";
-
           const num = document.createElement("div");
           num.className = "q-num";
           num.textContent = String(q.id);
-
           const textWrap = document.createElement("div");
           textWrap.className = "q-text";
-
-          if (q.before) {
-            textWrap.appendChild(document.createTextNode(q.before));
-          }
+          if (q.before) textWrap.appendChild(document.createTextNode(q.before));
 
           const slot = document.createElement("span");
           slot.className = "drop-slot";
           slot.setAttribute("role", "button");
           slot.setAttribute("tabindex", "0");
-
           if (slotState) {
             slot.textContent = slotState.word;
             slot.classList.add(slotState.correct ? "correct" : "wrong");
-            if (!slotState.correct) {
-              slot.title = "Клікніть, щоб очистити, або перетягніть інше слово";
-            }
           } else {
             slot.textContent = "___";
           }
 
-          // Click interaction
           slot.addEventListener("click", function () {
-            if (slotState && slotState.correct) {
-              return;
-            }
-            if (selectedWord && !isWordLocked(selectedWord)) {
-              placeWordInSlot(q.id, selectedWord);
-            } else if (slotState && !slotState.correct) {
-              clearWrongSlot(q.id);
-            }
-          });
-
-          // Keyboard interaction
-          slot.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              slot.click();
-            }
-          });
-
-          // Drag & drop interaction
-          slot.addEventListener("dragover", function (e) {
             if (slotState && slotState.correct) return;
-            e.preventDefault();
-            slot.classList.add("drag-over");
+            if (selectedWord && !isWordLocked(selectedWord)) placeWordInSlot(q.id, selectedWord);
+            else if (slotState && !slotState.correct) { delete t2Slots[q.id]; renderTest2(); }
           });
-
-          slot.addEventListener("dragleave", function () {
-            slot.classList.remove("drag-over");
-          });
-
+          slot.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); slot.click(); } });
+          slot.addEventListener("dragover", function (e) { if (slotState && slotState.correct) return; e.preventDefault(); slot.classList.add("drag-over"); });
+          slot.addEventListener("dragleave", function () { slot.classList.remove("drag-over"); });
           slot.addEventListener("drop", function (e) {
             e.preventDefault();
             slot.classList.remove("drag-over");
             if (slotState && slotState.correct) return;
-
-            let word = draggedWord;
-            if (!word && e.dataTransfer) {
-              word = e.dataTransfer.getData("text/plain");
-            }
-            if (word && !isWordLocked(word)) {
-              placeWordInSlot(q.id, word);
-            }
+            const word = draggedWord || (e.dataTransfer && e.dataTransfer.getData("text/plain"));
+            if (word && !isWordLocked(word)) placeWordInSlot(q.id, word);
           });
 
           textWrap.appendChild(slot);
-
-          if (q.after) {
-            textWrap.appendChild(document.createTextNode(q.after));
-          }
-
+          if (q.after) textWrap.appendChild(document.createTextNode(q.after));
           header.appendChild(num);
           header.appendChild(textWrap);
           card.appendChild(header);
@@ -1379,33 +1203,168 @@
           if (slotState) {
             const exp = document.createElement("div");
             exp.className = "explanation " + (slotState.correct ? "correct" : "wrong");
-            if (slotState.correct) {
-              exp.textContent = "Правильно! " + q.explanation;
-            } else {
-              exp.textContent = "Не підходить «" + slotState.word + "». " + q.explanation + " (Клікніть по червоному пропуску або виберіть інше слово.)";
-            }
+            exp.textContent = slotState.correct ? "Правильно! " + q.explanation : "Не підходить «" + slotState.word + "». " + q.explanation;
             card.appendChild(exp);
           }
-
           t2QuestionsList.appendChild(card);
         });
 
         t2CompletionBanner.classList.toggle("hidden", correctCount !== test2Data.length);
       }
 
-      function resetTest2() {
-        t2Slots = {};
-        selectedWord = null;
-        draggedWord = null;
-        renderTest2();
-      }
-
+      function resetTest2() { t2Slots = {}; selectedWord = null; draggedWord = null; renderTest2(); }
       t2ResetBtn.addEventListener("click", resetTest2);
       t2RestartBannerBtn.addEventListener("click", resetTest2);
 
-      // Initial render
+      // TEST 3: Typed Fill-in-the-Blank (Blur / Enter only)
+      let t3Values = {};
+      let t3Checked = {};
+      let t3Filter = "all";
+
+      const t3QuestionsList = document.getElementById("t3QuestionsList");
+      const t3CheckedEl = document.getElementById("t3Checked");
+      const t3ScoreEl = document.getElementById("t3Score");
+      const t3ProgressBar = document.getElementById("t3ProgressBar");
+      const t3FilterAll = document.getElementById("t3FilterAll");
+      const t3FilterWrong = document.getElementById("t3FilterWrong");
+      const t3ResetBtn = document.getElementById("t3ResetBtn");
+      const t3CompletionBanner = document.getElementById("t3CompletionBanner");
+      const t3CompletionText = document.getElementById("t3CompletionText");
+      const t3RestartBannerBtn = document.getElementById("t3RestartBannerBtn");
+
+      function updateTest3StatsOnly() {
+        let checkedCount = 0;
+        let correctCount = 0;
+        test3Data.forEach(function (q) {
+          if (t3Checked[q.id]) {
+            checkedCount += 1;
+            if (normalizeAnswer(t3Values[q.id]) === normalizeAnswer(q.answer)) correctCount += 1;
+          }
+        });
+        t3CheckedEl.textContent = String(checkedCount);
+        t3ScoreEl.textContent = String(correctCount);
+        t3ProgressBar.style.width = String((checkedCount / test3Data.length) * 100) + "%";
+        if (checkedCount === test3Data.length) {
+          t3CompletionBanner.classList.remove("hidden");
+          t3CompletionText.textContent = "Ваш результат: " + correctCount + " із " + test3Data.length + " правильних відповідей.";
+        } else {
+          t3CompletionBanner.classList.add("hidden");
+        }
+      }
+
+      function validateTest3Item(q, card, input, existingExp) {
+        const raw = input.value;
+        t3Values[q.id] = raw;
+        const norm = normalizeAnswer(raw);
+
+        card.classList.remove("is-correct", "is-wrong");
+        input.classList.remove("is-correct", "is-wrong");
+
+        if (!norm) {
+          delete t3Checked[q.id];
+          if (existingExp) existingExp.remove();
+          updateTest3StatsOnly();
+          return;
+        }
+
+        t3Checked[q.id] = true;
+        const isCorrect = norm === normalizeAnswer(q.answer);
+        card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        input.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+        const exp = existingExp || document.createElement("div");
+        exp.className = "explanation " + (isCorrect ? "correct" : "wrong");
+        exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
+        if (!existingExp) card.appendChild(exp);
+
+        updateTest3StatsOnly();
+      }
+
+      function renderTest3() {
+        t3FilterAll.classList.toggle("btn-filter-active", t3Filter === "all");
+        t3FilterWrong.classList.toggle("btn-filter-active", t3Filter === "wrong");
+
+        const itemsToRender = test3Data.filter(function (q) {
+          if (t3Filter === "wrong") {
+            return Boolean(t3Checked[q.id]) && normalizeAnswer(t3Values[q.id]) !== normalizeAnswer(q.answer);
+          }
+          return true;
+        });
+
+        t3QuestionsList.innerHTML = "";
+        if (itemsToRender.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = Object.keys(t3Checked).length === 0 ? "Поки що немає перевірених відповідей." : "Помилок немає — чудова робота!";
+          t3QuestionsList.appendChild(empty);
+        } else {
+          itemsToRender.forEach(function (q) {
+            const isChecked = Boolean(t3Checked[q.id]);
+            const currentVal = t3Values[q.id] || "";
+            const isCorrect = isChecked && normalizeAnswer(currentVal) === normalizeAnswer(q.answer);
+
+            const card = document.createElement("div");
+            card.className = "question-card" + (isChecked ? (isCorrect ? " is-correct" : " is-wrong") : "");
+
+            const header = document.createElement("div");
+            header.className = "q-header";
+            header.style.marginBottom = isChecked ? "10px" : "0";
+            const num = document.createElement("div");
+            num.className = "q-num";
+            num.textContent = String(q.id);
+            const textWrap = document.createElement("div");
+            textWrap.className = "q-text";
+            if (q.before) textWrap.appendChild(document.createTextNode(q.before));
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "fill-input" + (isChecked ? (isCorrect ? " is-correct" : " is-wrong") : "");
+            input.value = currentVal;
+            input.placeholder = "введіть фразу";
+            input.setAttribute("autocomplete", "off");
+            input.setAttribute("spellcheck", "false");
+
+            let exp = null;
+            if (isChecked) {
+              exp = document.createElement("div");
+              exp.className = "explanation " + (isCorrect ? "correct" : "wrong");
+              exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
+            }
+
+            input.addEventListener("input", function () { t3Values[q.id] = input.value; });
+            input.addEventListener("blur", function () {
+              const currentExp = card.querySelector(".explanation");
+              validateTest3Item(q, card, input, currentExp);
+            });
+            input.addEventListener("keydown", function (e) {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                const currentExp = card.querySelector(".explanation");
+                validateTest3Item(q, card, input, currentExp);
+              }
+            });
+
+            textWrap.appendChild(input);
+            if (q.after) textWrap.appendChild(document.createTextNode(q.after));
+            header.appendChild(num);
+            header.appendChild(textWrap);
+            card.appendChild(header);
+            if (exp) card.appendChild(exp);
+            t3QuestionsList.appendChild(card);
+          });
+        }
+        updateTest3StatsOnly();
+      }
+
+      function resetTest3() { t3Values = {}; t3Checked = {}; t3Filter = "all"; renderTest3(); }
+      t3FilterAll.addEventListener("click", function () { t3Filter = "all"; renderTest3(); });
+      t3FilterWrong.addEventListener("click", function () { t3Filter = "wrong"; renderTest3(); });
+      t3ResetBtn.addEventListener("click", resetTest3);
+      t3RestartBannerBtn.addEventListener("click", resetTest3);
+
       renderTest1();
       renderTest2();
+      renderTest3();
     });
   </script>
 </body>
