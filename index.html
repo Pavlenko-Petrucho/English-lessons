@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 5 — Expressing Reasons, Causes, and Explanations</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --surface: #151f33;
+      --surface-hover: #1b2842;
+      --border: #26344f;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #818cf8;
+      --indigo-strong: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --green: #34d399;
+      --green-strong: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #f87171;
+      --red-strong: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(99, 102, 241, 0.14), transparent 36%),
+        radial-gradient(circle at top left, rgba(45, 212, 191, 0.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header Card */
+    .header-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(45, 212, 191, 0.22));
+      color: #e0e7ff;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      font-size: clamp(1.4rem, 3.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .header-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--indigo-strong), #4f46e5);
+      color: #ffffff;
+      border-color: rgba(165, 180, 252, 0.45);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Grammar Table */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      text-align: left;
+    }
+
+    .grammar-table th {
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grammar-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(38, 52, 79, 0.65);
+      font-size: 0.94rem;
+      vertical-align: middle;
+    }
+
+    .grammar-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grammar-table tbody tr:hover {
+      background: rgba(99, 102, 241, 0.06);
+    }
+
+    .grammar-word {
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .form-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .form-noun {
+      background: var(--amber-soft);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .form-clause {
+      background: var(--indigo-soft);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.42);
+    }
+
+    .grammar-example {
+      color: #cbd5e1;
+    }
+
+    .grammar-example strong {
+      color: #ffffff;
+    }
+
+    /* Callout Cheat Sheet */
+    .cheatsheet {
+      padding: 20px 22px;
+    }
+
+    .cheatsheet-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cs-box {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+
+    .cs-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cs-amber { color: var(--amber); }
+    .cs-indigo { color: var(--indigo); }
+    .cs-teal { color: var(--teal); }
+    .cs-green { color: var(--green); }
+
+    .cs-text {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    /* Shared Quiz Controls */
+    .instruction-bar {
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      color: #e0e7ff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .score-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .stat-pill strong {
+      color: #ffffff;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: #3b4f75;
+    }
+
+    .btn-filter-active {
+      background: var(--indigo-soft);
+      border-color: rgba(129, 140, 248, 0.65);
+      color: #e0e7ff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo-strong), #4f46e5);
+      border-color: rgba(165, 180, 252, 0.45);
+      color: #ffffff;
+      padding: 11px 20px;
+      font-size: 0.94rem;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #ffffff;
+      padding: 11px 20px;
+      font-size: 0.94rem;
+    }
+
+    .btn-teal:hover {
+      filter: brightness(1.08);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(11, 17, 32, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(38, 52, 79, 0.7);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--teal));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Cards (Test 1) */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.is-correct {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .question-card.is-wrong {
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.65);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: rgba(129, 140, 248, 0.65);
+      background: rgba(99, 102, 241, 0.14);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green-strong);
+      color: #a7f3d0;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red-strong);
+      color: #fecaca;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border-left: 3px solid transparent;
+    }
+
+    .explanation.correct {
+      background: rgba(16, 185, 129, 0.1);
+      border-left-color: var(--green-strong);
+      color: #d1fae5;
+    }
+
+    .explanation.wrong {
+      background: rgba(239, 68, 68, 0.1);
+      border-left-color: var(--red-strong);
+      color: #fee2e2;
+    }
+
+    /* Word Bank & Drag/Drop (Test 2) */
+    .word-bank-card {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(21, 31, 51, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .bank-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-chip {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #e0e7ff;
+      cursor: grab;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.used) {
+      background: rgba(99, 102, 241, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .word-chip.selected {
+      background: var(--indigo-strong);
+      border-color: #c7d2fe;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
+    }
+
+    .word-chip.used {
+      opacity: 0.35;
+      cursor: default;
+      text-decoration: line-through;
+      background: rgba(148, 163, 184, 0.12);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .drop-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      min-height: 34px;
+      padding: 4px 12px;
+      margin: 0 4px;
+      border-radius: 8px;
+      border: 2px dashed rgba(129, 140, 248, 0.55);
+      background: rgba(11, 17, 32, 0.72);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .drop-slot.drag-over {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: #ffffff;
+    }
+
+    .drop-slot.correct {
+      border: 2px solid var(--green-strong);
+      background: var(--green-soft);
+      color: #a7f3d0;
+      cursor: default;
+    }
+
+    .drop-slot.wrong {
+      border: 2px solid var(--red-strong);
+      background: var(--red-soft);
+      color: #fecaca;
+    }
+
+    /* Completion Banner */
+    .completion-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .completion-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .completion-sub {
+      font-size: 0.94rem;
+      color: #d1fae5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .options-grid,
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-card {
+        padding: 20px 18px;
+      }
+
+      .word-bank-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="lesson-badge">Lesson 5</div>
+      <h1 class="header-title">Expressing Reasons, Causes, and Explanations</h1>
+      <p class="header-subtitle">Вивчіть правила та закріпіть їх у двох інтерактивних тестах</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav" aria-label="Розділи уроку">
+      <button id="tabBtnGrammar" type="button" class="tab-btn active">Grammar</button>
+      <button id="tabBtnTest1" type="button" class="tab-btn">Тест 1: Вибір відповіді</button>
+      <button id="tabBtnTest2" type="button" class="tab-btn">Тест 2: Перетягування слів</button>
+    </nav>
+
+    <!-- ===================== TAB 1: GRAMMAR ===================== -->
+    <section id="panelGrammar">
+      <div class="card">
+        <div class="table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Word / phrase</th>
+                <th>Form</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="grammar-word">because of</td>
+                <td><span class="form-pill form-noun">+ noun</span></td>
+                <td class="grammar-example">We took a break <strong>because of</strong> the constant arguments.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">due to</td>
+                <td><span class="form-pill form-noun">+ noun</span></td>
+                <td class="grammar-example"><strong>Due to</strong> stress, we needed time apart to cool off.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">as a result of</td>
+                <td><span class="form-pill form-noun">+ noun</span></td>
+                <td class="grammar-example"><strong>As a result of</strong> many misunderstandings, we agreed to cool off for a while.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">owing to</td>
+                <td><span class="form-pill form-noun">+ noun</span></td>
+                <td class="grammar-example"><strong>Owing to</strong> different goals, we realized we needed a break.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">since</td>
+                <td><span class="form-pill form-clause">+ subject + verb</span></td>
+                <td class="grammar-example"><strong>Since</strong> we couldn't work through our problems, we decided to take a break.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">therefore</td>
+                <td><span class="form-pill form-clause">+ subject + verb</span></td>
+                <td class="grammar-example">We weren't happy, <strong>therefore</strong> we decided to cool off for some time.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">as</td>
+                <td><span class="form-pill form-clause">+ subject + verb</span></td>
+                <td class="grammar-example"><strong>As</strong> we kept arguing, the relationship started to fall apart.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">for this reason</td>
+                <td><span class="form-pill form-clause">+ subject + verb</span></td>
+                <td class="grammar-example">We couldn't stop fighting, and <strong>for this reason</strong>, we took a break.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">that’s why</td>
+                <td><span class="form-pill form-clause">+ subject + verb</span></td>
+                <td class="grammar-example">We were stressed out. <strong>That’s why</strong> we needed time to figure things out.</td>
+              </tr>
+              <tr>
+                <td class="grammar-word">because</td>
+                <td><span class="form-pill form-clause">+ subject + verb</span></td>
+                <td class="grammar-example">We decided to take a break <strong>because</strong> we were too tired.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cheatsheet">
+        <h2 class="cheatsheet-title">Швидка шпаргалка</h2>
+        <div class="cheatsheet-grid">
+          <div class="cs-box">
+            <span class="cs-label cs-amber">Причина (+ noun)</span>
+            <p class="cs-text">because of, due to, as a result of, owing to</p>
+          </div>
+          <div class="cs-box">
+            <span class="cs-label cs-indigo">Причина (+ subject + verb)</span>
+            <p class="cs-text">because, since, as</p>
+          </div>
+          <div class="cs-box">
+            <span class="cs-label cs-teal">Наслідок (+ subject + verb)</span>
+            <p class="cs-text">therefore, for this reason, that's why</p>
+          </div>
+          <div class="cs-box">
+            <span class="cs-label cs-green">Пунктуація</span>
+            <p class="cs-text">Перед therefore надійніше ставити крапку з комою (;) або крапку (.).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button id="goToTest1Btn" type="button" class="btn btn-primary">Перейти до Тесту 1 →</button>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: TEST 1 ===================== -->
+    <section id="panelTest1" class="hidden">
+      <div class="instruction-bar">Виберіть правильний варіант</div>
+
+      <div class="controls-panel">
+        <div class="stats-row">
+          <div class="score-group">
+            <span class="stat-pill">Відповідей: <strong id="t1Answered">0</strong> / 10</span>
+            <span class="stat-pill">Правильно: <strong id="t1Score">0</strong> / 10</span>
+          </div>
+          <div class="btn-group">
+            <button id="t1FilterAll" type="button" class="btn btn-filter-active">Усі</button>
+            <button id="t1FilterWrong" type="button" class="btn">Помилки</button>
+            <button id="t1ResetBtn" type="button" class="btn">Скинути тест</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="t1ProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="t1QuestionsList" class="questions-list"></div>
+
+      <div id="t1CompletionBanner" class="completion-banner hidden">
+        <div>
+          <div class="completion-title">Тест 1 завершено!</div>
+          <div id="t1CompletionText" class="completion-sub"></div>
+        </div>
+        <button id="goToTest2Btn" type="button" class="btn btn-teal">Перейти до Тесту 2 →</button>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: TEST 2 ===================== -->
+    <section id="panelTest2" class="hidden">
+      <div class="instruction-bar">Перетягніть слово з банку в пропуск або клікніть слово, потім пропуск</div>
+
+      <div class="controls-panel">
+        <div class="stats-row">
+          <div class="score-group">
+            <span class="stat-pill">Правильно: <strong id="t2Score">0</strong> / 10</span>
+          </div>
+          <div class="btn-group">
+            <button id="t2ResetBtn" type="button" class="btn">Скинути тест</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="t2ProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="word-bank-card">
+        <div class="bank-title">Банк слів</div>
+        <div id="t2WordBank" class="word-bank"></div>
+      </div>
+
+      <div id="t2QuestionsList" class="questions-list"></div>
+
+      <div id="t2CompletionBanner" class="completion-banner hidden">
+        <div>
+          <div class="completion-title">Чудова робота! Усі 10 пропусків заповнено правильно.</div>
+          <div class="completion-sub">Ви успішно закріпили всі конструкції з Lesson 5.</div>
+        </div>
+        <button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Пройти ще раз</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // ===================== DATA: TEST 1 =====================
+      const test1Data = [
+        {
+          id: 1,
+          question: "Vanya bought a new coat ___ the cold weather.",
+          options: ["because of", "since", "therefore", "that's why"],
+          answer: "because of",
+          explanation: "Після іменникової групи (the cold weather) вживається because of."
+        },
+        {
+          id: 2,
+          question: "___ Oksana forgot her keys, she waited outside for twenty minutes.",
+          options: ["Due to", "As", "As a result of", "Owing to"],
+          answer: "As",
+          explanation: "Далі йде підмет + присудок (Oksana forgot her keys), тому підходить As."
+        },
+        {
+          id: 3,
+          question: "The bus was full; ___, we took a taxi.",
+          options: ["because", "owing to", "therefore", "since"],
+          answer: "therefore",
+          explanation: "Після крапки з комою для вираження наслідку використовується therefore."
+        },
+        {
+          id: 4,
+          question: "They stayed at the café ___ it started snowing.",
+          options: ["due to", "because", "as a result of", "owing to"],
+          answer: "because",
+          explanation: "Перед повноцінним реченням (it started snowing) ставиться because."
+        },
+        {
+          id: 5,
+          question: "The concert was postponed ___ the singer's illness.",
+          options: ["since", "as", "owing to", "that's why"],
+          answer: "owing to",
+          explanation: "Після іменникової групи (the singer's illness) підходить owing to."
+        },
+        {
+          id: 6,
+          question: "Max lost his wallet. ___ he couldn't pay for lunch.",
+          options: ["That's why", "Because of", "As", "Due to"],
+          answer: "That's why",
+          explanation: "Після окремого речення наслідок вводить That's why."
+        },
+        {
+          id: 7,
+          question: "___ the supermarket was closed, we ordered pizza.",
+          options: ["Due to", "As a result of", "Since", "Owing to"],
+          answer: "Since",
+          explanation: "Далі йде підмет + присудок (the supermarket was closed), тому підходить Since."
+        },
+        {
+          id: 8,
+          question: "The shoes were too small, and ___, she returned them.",
+          options: ["for this reason", "because of", "as", "due to"],
+          answer: "for this reason",
+          explanation: "Після and та коми для вираження наслідку використовується for this reason."
+        },
+        {
+          id: 9,
+          question: "He got a headache ___ too much screen time.",
+          options: ["because", "since", "as a result of", "therefore"],
+          answer: "as a result of",
+          explanation: "Після іменникової групи (too much screen time) вживається as a result of."
+        },
+        {
+          id: 10,
+          question: "It was raining hard, so ___ we stayed home and watched a movie.",
+          options: ["owing to", "because of", "that's why", "since"],
+          answer: "that's why",
+          explanation: "Тут виражається наслідок після попередньої події — that's why."
+        }
+      ];
+
+      // ===================== DATA: TEST 2 =====================
+      const wordBankPhrases = [
+        "because of",
+        "due to",
+        "as a result of",
+        "owing to",
+        "since",
+        "therefore",
+        "as",
+        "for this reason",
+        "that's why",
+        "because"
+      ];
+
+      const test2Data = [
+        {
+          id: 1,
+          before: "Vanya stayed home ",
+          after: " the heavy rain.",
+          answer: "because of",
+          explanation: "Іменникова група (the heavy rain) вимагає because of."
+        },
+        {
+          id: 2,
+          before: "The train was delayed ",
+          after: " snow on the tracks.",
+          answer: "due to",
+          explanation: "Після іменникової групи (snow on the tracks) підходить due to."
+        },
+        {
+          id: 3,
+          before: "They canceled the picnic ",
+          after: " the strong wind.",
+          answer: "as a result of",
+          explanation: "Іменникова група (the strong wind) поєднується з as a result of."
+        },
+        {
+          id: 4,
+          before: "The flight was canceled ",
+          after: " bad weather.",
+          answer: "owing to",
+          explanation: "Після іменникової групи (bad weather) вживається owing to."
+        },
+        {
+          id: 5,
+          before: "",
+          after: " Maria was tired, she went to bed early.",
+          answer: "since",
+          explanation: "Перед підметом і присудком (Maria was tired) ставиться since."
+        },
+        {
+          id: 6,
+          before: "The shop was closed; ",
+          after: ", we bought bread at the kiosk.",
+          answer: "therefore",
+          explanation: "Після крапки з комою наслідок вводить therefore."
+        },
+        {
+          id: 7,
+          before: "",
+          after: " they had no money left, they walked home.",
+          answer: "as",
+          explanation: "Далі йде повноцінне речення (they had no money left), тому підходить as."
+        },
+        {
+          id: 8,
+          before: "The café was full, and ",
+          after: ", we sat on a bench in the park.",
+          answer: "for this reason",
+          explanation: "Після and та коми наслідок передається через for this reason."
+        },
+        {
+          id: 9,
+          before: "Olena forgot her umbrella. ",
+          after: " she got completely wet.",
+          answer: "that's why",
+          explanation: "На початку нового речення для вираження наслідку ставиться that's why."
+        },
+        {
+          id: 10,
+          before: "He missed the bus ",
+          after: " he woke up late.",
+          answer: "because",
+          explanation: "Перед підметом і присудком (he woke up late) вживається because."
+        }
+      ];
+
+      // ===================== TAB NAVIGATION =====================
+      const tabBtnGrammar = document.getElementById("tabBtnGrammar");
+      const tabBtnTest1 = document.getElementById("tabBtnTest1");
+      const tabBtnTest2 = document.getElementById("tabBtnTest2");
+
+      const panelGrammar = document.getElementById("panelGrammar");
+      const panelTest1 = document.getElementById("panelTest1");
+      const panelTest2 = document.getElementById("panelTest2");
+
+      function switchTab(tabName) {
+        panelGrammar.classList.toggle("hidden", tabName !== "grammar");
+        panelTest1.classList.toggle("hidden", tabName !== "test1");
+        panelTest2.classList.toggle("hidden", tabName !== "test2");
+
+        tabBtnGrammar.classList.toggle("active", tabName === "grammar");
+        tabBtnTest1.classList.toggle("active", tabName === "test1");
+        tabBtnTest2.classList.toggle("active", tabName === "test2");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabBtnGrammar.addEventListener("click", function () { switchTab("grammar"); });
+      tabBtnTest1.addEventListener("click", function () { switchTab("test1"); });
+      tabBtnTest2.addEventListener("click", function () { switchTab("test2"); });
+
+      document.getElementById("goToTest1Btn").addEventListener("click", function () {
+        switchTab("test1");
+      });
+      document.getElementById("goToTest2Btn").addEventListener("click", function () {
+        switchTab("test2");
+      });
+
+      // ===================== TEST 1 LOGIC =====================
+      let t1Answers = {};
+      let t1Filter = "all";
+
+      const t1QuestionsList = document.getElementById("t1QuestionsList");
+      const t1AnsweredEl = document.getElementById("t1Answered");
+      const t1ScoreEl = document.getElementById("t1Score");
+      const t1ProgressBar = document.getElementById("t1ProgressBar");
+      const t1FilterAll = document.getElementById("t1FilterAll");
+      const t1FilterWrong = document.getElementById("t1FilterWrong");
+      const t1ResetBtn = document.getElementById("t1ResetBtn");
+      const t1CompletionBanner = document.getElementById("t1CompletionBanner");
+      const t1CompletionText = document.getElementById("t1CompletionText");
+
+      function renderTest1() {
+        const answeredCount = Object.keys(t1Answers).length;
+        let correctCount = 0;
+
+        test1Data.forEach(function (q) {
+          if (t1Answers[q.id] === q.answer) {
+            correctCount += 1;
+          }
+        });
+
+        t1AnsweredEl.textContent = String(answeredCount);
+        t1ScoreEl.textContent = String(correctCount);
+        t1ProgressBar.style.width = String((answeredCount / test1Data.length) * 100) + "%";
+
+        t1FilterAll.classList.toggle("btn-filter-active", t1Filter === "all");
+        t1FilterWrong.classList.toggle("btn-filter-active", t1Filter === "wrong");
+
+        const itemsToRender = test1Data.filter(function (q) {
+          if (t1Filter === "wrong") {
+            return Boolean(t1Answers[q.id]) && t1Answers[q.id] !== q.answer;
+          }
+          return true;
+        });
+
+        t1QuestionsList.innerHTML = "";
+
+        if (itemsToRender.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = answeredCount === 0
+            ? "Поки що немає відповідей. Оберіть варіанти у вкладці «Усі»."
+            : "Помилок немає — чудова робота!";
+          t1QuestionsList.appendChild(empty);
+        } else {
+          itemsToRender.forEach(function (q) {
+            const userChoice = t1Answers[q.id];
+            const isAnswered = Boolean(userChoice);
+            const isCorrect = userChoice === q.answer;
+
+            const card = document.createElement("div");
+            card.className = "question-card";
+            if (isAnswered) {
+              card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+            }
+
+            const header = document.createElement("div");
+            header.className = "q-header";
+
+            const num = document.createElement("div");
+            num.className = "q-num";
+            num.textContent = String(q.id);
+
+            const text = document.createElement("div");
+            text.className = "q-text";
+            text.textContent = q.question;
+
+            header.appendChild(num);
+            header.appendChild(text);
+            card.appendChild(header);
+
+            const grid = document.createElement("div");
+            grid.className = "options-grid";
+
+            q.options.forEach(function (opt) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "option-btn";
+              btn.textContent = opt;
+
+              if (isAnswered) {
+                btn.disabled = true;
+                if (opt === q.answer) {
+                  btn.classList.add("correct");
+                } else if (opt === userChoice && userChoice !== q.answer) {
+                  btn.classList.add("wrong");
+                }
+              } else {
+                btn.addEventListener("click", function () {
+                  t1Answers[q.id] = opt;
+                  renderTest1();
+                });
+              }
+
+              grid.appendChild(btn);
+            });
+
+            card.appendChild(grid);
+
+            if (isAnswered) {
+              const exp = document.createElement("div");
+              exp.className = "explanation " + (isCorrect ? "correct" : "wrong");
+              exp.textContent = (isCorrect ? "Правильно! " : "Неправильно. Правильна відповідь: " + q.answer + ". ") + q.explanation;
+              card.appendChild(exp);
+            }
+
+            t1QuestionsList.appendChild(card);
+          });
+        }
+
+        if (answeredCount === test1Data.length) {
+          t1CompletionBanner.classList.remove("hidden");
+          t1CompletionText.textContent = "Ваш результат: " + correctCount + " із " + test1Data.length + " правильних відповідей.";
+        } else {
+          t1CompletionBanner.classList.add("hidden");
+        }
+      }
+
+      t1FilterAll.addEventListener("click", function () {
+        t1Filter = "all";
+        renderTest1();
+      });
+
+      t1FilterWrong.addEventListener("click", function () {
+        t1Filter = "wrong";
+        renderTest1();
+      });
+
+      t1ResetBtn.addEventListener("click", function () {
+        t1Answers = {};
+        t1Filter = "all";
+        renderTest1();
+      });
+
+      // ===================== TEST 2 LOGIC =====================
+      let t2Slots = {}; // id -> { word: string, correct: boolean }
+      let selectedWord = null;
+      let draggedWord = null;
+
+      const t2WordBank = document.getElementById("t2WordBank");
+      const t2QuestionsList = document.getElementById("t2QuestionsList");
+      const t2ScoreEl = document.getElementById("t2Score");
+      const t2ProgressBar = document.getElementById("t2ProgressBar");
+      const t2ResetBtn = document.getElementById("t2ResetBtn");
+      const t2CompletionBanner = document.getElementById("t2CompletionBanner");
+      const t2RestartBannerBtn = document.getElementById("t2RestartBannerBtn");
+
+      function isWordLocked(word) {
+        return Object.keys(t2Slots).some(function (id) {
+          return t2Slots[id].correct && t2Slots[id].word === word;
+        });
+      }
+
+      function placeWordInSlot(slotId, word) {
+        if (!word) return;
+        const item = test2Data.find(function (q) { return q.id === slotId; });
+        if (!item) return;
+
+        // Do not overwrite already correct slot
+        if (t2Slots[slotId] && t2Slots[slotId].correct) {
+          return;
+        }
+
+        const isCorrect = word === item.answer;
+        t2Slots[slotId] = {
+          word: word,
+          correct: isCorrect
+        };
+
+        selectedWord = null;
+        draggedWord = null;
+        renderTest2();
+      }
+
+      function clearWrongSlot(slotId) {
+        if (t2Slots[slotId] && !t2Slots[slotId].correct) {
+          delete t2Slots[slotId];
+          renderTest2();
+        }
+      }
+
+      function renderTest2() {
+        let correctCount = 0;
+        test2Data.forEach(function (q) {
+          if (t2Slots[q.id] && t2Slots[q.id].correct) {
+            correctCount += 1;
+          }
+        });
+
+        t2ScoreEl.textContent = String(correctCount);
+        t2ProgressBar.style.width = String((correctCount / test2Data.length) * 100) + "%";
+
+        // Render word bank
+        t2WordBank.innerHTML = "";
+        wordBankPhrases.forEach(function (word) {
+          const locked = isWordLocked(word);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "word-chip";
+          chip.textContent = word;
+
+          if (locked) {
+            chip.classList.add("used");
+            chip.disabled = true;
+            chip.draggable = false;
+          } else {
+            chip.draggable = true;
+            if (selectedWord === word) {
+              chip.classList.add("selected");
+            }
+
+            chip.addEventListener("click", function () {
+              if (selectedWord === word) {
+                selectedWord = null;
+              } else {
+                selectedWord = word;
+              }
+              renderTest2();
+            });
+
+            chip.addEventListener("dragstart", function (e) {
+              draggedWord = word;
+              selectedWord = word;
+              if (e.dataTransfer) {
+                e.dataTransfer.setData("text/plain", word);
+                e.dataTransfer.effectAllowed = "move";
+              }
+            });
+
+            chip.addEventListener("dragend", function () {
+              draggedWord = null;
+            });
+          }
+
+          t2WordBank.appendChild(chip);
+        });
+
+        // Render sentences
+        t2QuestionsList.innerHTML = "";
+        test2Data.forEach(function (q) {
+          const slotState = t2Slots[q.id];
+          const card = document.createElement("div");
+          card.className = "question-card";
+          if (slotState) {
+            card.classList.add(slotState.correct ? "is-correct" : "is-wrong");
+          }
+
+          const header = document.createElement("div");
+          header.className = "q-header";
+          header.style.marginBottom = slotState ? "10px" : "0";
+
+          const num = document.createElement("div");
+          num.className = "q-num";
+          num.textContent = String(q.id);
+
+          const textWrap = document.createElement("div");
+          textWrap.className = "q-text";
+
+          if (q.before) {
+            textWrap.appendChild(document.createTextNode(q.before));
+          }
+
+          const slot = document.createElement("span");
+          slot.className = "drop-slot";
+          slot.setAttribute("role", "button");
+          slot.setAttribute("tabindex", "0");
+
+          if (slotState) {
+            slot.textContent = slotState.word;
+            slot.classList.add(slotState.correct ? "correct" : "wrong");
+            if (!slotState.correct) {
+              slot.title = "Клікніть, щоб очистити, або перетягніть інше слово";
+            }
+          } else {
+            slot.textContent = "___";
+          }
+
+          // Click interaction
+          slot.addEventListener("click", function () {
+            if (slotState && slotState.correct) {
+              return;
+            }
+            if (selectedWord && !isWordLocked(selectedWord)) {
+              placeWordInSlot(q.id, selectedWord);
+            } else if (slotState && !slotState.correct) {
+              clearWrongSlot(q.id);
+            }
+          });
+
+          // Keyboard interaction
+          slot.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              slot.click();
+            }
+          });
+
+          // Drag & drop interaction
+          slot.addEventListener("dragover", function (e) {
+            if (slotState && slotState.correct) return;
+            e.preventDefault();
+            slot.classList.add("drag-over");
+          });
+
+          slot.addEventListener("dragleave", function () {
+            slot.classList.remove("drag-over");
+          });
+
+          slot.addEventListener("drop", function (e) {
+            e.preventDefault();
+            slot.classList.remove("drag-over");
+            if (slotState && slotState.correct) return;
+
+            let word = draggedWord;
+            if (!word && e.dataTransfer) {
+              word = e.dataTransfer.getData("text/plain");
+            }
+            if (word && !isWordLocked(word)) {
+              placeWordInSlot(q.id, word);
+            }
+          });
+
+          textWrap.appendChild(slot);
+
+          if (q.after) {
+            textWrap.appendChild(document.createTextNode(q.after));
+          }
+
+          header.appendChild(num);
+          header.appendChild(textWrap);
+          card.appendChild(header);
+
+          if (slotState) {
+            const exp = document.createElement("div");
+            exp.className = "explanation " + (slotState.correct ? "correct" : "wrong");
+            if (slotState.correct) {
+              exp.textContent = "Правильно! " + q.explanation;
+            } else {
+              exp.textContent = "Не підходить «" + slotState.word + "». " + q.explanation + " (Клікніть по червоному пропуску або виберіть інше слово.)";
+            }
+            card.appendChild(exp);
+          }
+
+          t2QuestionsList.appendChild(card);
+        });
+
+        t2CompletionBanner.classList.toggle("hidden", correctCount !== test2Data.length);
+      }
+
+      function resetTest2() {
+        t2Slots = {};
+        selectedWord = null;
+        draggedWord = null;
+        renderTest2();
+      }
+
+      t2ResetBtn.addEventListener("click", resetTest2);
+      t2RestartBannerBtn.addEventListener("click", resetTest2);
+
+      // Initial render
+      renderTest1();
+      renderTest2();
+    });
+  </script>
+</body>
+</html>
