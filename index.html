@@ -5,100 +5,229 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>English Hub — Уроки</title>
   <style>
+    /* =========================================================
+       Design Tokens & Theme Support (Light / Dark)
+       ========================================================= */
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
+      --bg: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.96);
       --surface-2: #eef2f7;
       --text: #0f172a;
       --muted: #475569;
-      --border: #dbe3ee;
+      --border: #cbd5e1;
       --accent: #0f766e;
       --accent-soft: #ccfbf1;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+
+      /* Clean framing fade tokens (no halftone dots) */
+      --side-fade-start: rgba(244, 247, 251, 0.08);
+      --side-fade-end: rgba(244, 247, 251, 0.98);
+      --top-banner-opacity: 0.92;
+      --side-panel-opacity: 0.85;
+      --frame-fallback-bg: linear-gradient(135deg, #1e3a8a 0%, #7f1d1d 55%, #0f172a 100%);
     }
 
     html[data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
+      --bg: #080d19;
+      --surface: rgba(15, 23, 42, 0.96);
       --surface-2: #1e293b;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #263349;
+      --border: #334155;
       --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --accent-soft: rgba(45, 212, 191, 0.18);
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+
+      --side-fade-start: rgba(8, 13, 25, 0.12);
+      --side-fade-end: rgba(8, 13, 25, 0.99);
+      --top-banner-opacity: 0.86;
+      --side-panel-opacity: 0.80;
+      --frame-fallback-bg: linear-gradient(135deg, #0f172a 0%, #450a0a 55%, #172554 100%);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
     }
 
+    /* =========================================================
+       Clean Image Framing / Skin Layout (GitHub Pages Asset)
+       ========================================================= */
+    .skin-top-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 152px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: var(--top-banner-opacity);
+      background: var(--frame-fallback-bg) center / cover no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .skin-top-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .skin-side {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: clamp(150px, 20vw, 310px);
+      z-index: 1;
+      pointer-events: none;
+      opacity: var(--side-panel-opacity);
+      background: var(--frame-fallback-bg) center / cover no-repeat;
+      overflow: hidden;
+    }
+
+    .skin-side.left {
+      left: 0;
+    }
+
+    .skin-side.right {
+      right: 0;
+    }
+
+    .skin-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .skin-side.left img {
+      object-position: left center;
+    }
+
+    .skin-side.right img {
+      object-position: right center;
+      transform: scaleX(-1);
+    }
+
+    .skin-side.left::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--side-fade-start) 0%, var(--side-fade-end) 100%);
+    }
+
+    .skin-side.right::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, var(--side-fade-start) 0%, var(--side-fade-end) 100%);
+    }
+
+    .asset-fallback-note {
+      position: fixed;
+      left: 14px;
+      top: 14px;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: none;
+    }
+
+    .asset-fallback-note.visible {
+      display: inline-block;
+    }
+
+    @media (max-width: 980px) {
+      .skin-side {
+        display: none;
+      }
+      .skin-top-banner {
+        height: 118px;
+      }
+    }
+
+    /* =========================================================
+       Main Content Container
+       ========================================================= */
     .wrap {
-      max-width: 1020px;
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 36px 20px 96px;
+      padding: 28px 18px 104px;
+    }
+
+    .hub-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
     }
 
     .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
     .kicker {
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
       letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
     }
 
     button, a.btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.92rem;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    button:hover, a.btn:hover {
+    button:hover:not(:disabled), a.btn:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
     }
@@ -110,34 +239,39 @@
     }
 
     html[data-theme="dark"] .btn-primary {
-      color: #062825;
+      color: #042f2e;
     }
 
     .resume-bar {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
+      border-radius: 15px;
+      padding: 13px 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .chip {
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
+      background: var(--surface);
     }
 
     .chip.active {
@@ -146,33 +280,39 @@
       color: var(--accent);
     }
 
+    /* Compact Lesson Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 11px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+      border-radius: 13px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 5px;
     }
 
     .badge.draft {
@@ -181,28 +321,57 @@
     }
 
     .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-    }
-
-    .card p {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
+      line-height: 1.28;
     }
 
     .card-footer {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      gap: 10px;
     }
 
-    .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .card .btn {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 9px;
     }
 
+    .card .btn-disabled {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
+    /* Preview feedback toast (no alert()) */
+    .toast {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: min(420px, calc(100vw - 40px));
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 11px 15px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    /* =========================================================
+       Floating Ask AI Widget
+       ========================================================= */
     .ai-widget {
       position: fixed;
       right: 20px;
@@ -211,29 +380,31 @@
     }
 
     .popover {
-      width: min(380px, calc(100vw - 40px));
+      width: min(370px, calc(100vw - 36px));
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 17px;
+      padding: 15px;
       box-shadow: var(--shadow);
       display: none;
     }
 
-    .popover.open { display: block; }
+    .popover.open {
+      display: block;
+    }
 
     .popover textarea {
       width: 100%;
-      min-height: 82px;
+      min-height: 78px;
       resize: vertical;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 10px;
+      padding: 9px 10px;
       font-family: inherit;
-      font-size: 0.92rem;
-      margin: 10px 0;
+      font-size: 0.88rem;
+      margin: 9px 0;
     }
 
     .popover-row {
@@ -247,14 +418,14 @@
     .ai-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 6px;
     }
 
     .status {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 7px;
       min-height: 1.2em;
     }
 
@@ -268,35 +439,58 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <div>
-        <div class="kicker">English Hub</div>
-        <h1>Вибір уроків</h1>
-        <p class="subtitle">Головна сторінка для GitHub Pages — відкривай готовий урок або додавай наступні.</p>
-      </div>
-      <div class="controls">
-        <button id="themeToggle" type="button" aria-label="Перемкнути тему">☀️ Light</button>
-      </div>
-    </header>
-
-    <section class="resume-bar" id="resumeBar">
-      <div>
-        <strong>Останній відкритий урок:</strong>
-        <span id="resumeText" class="meta">Ще не розпочато — почни з Lesson 5</span>
-      </div>
-      <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-5/index.html">Відкрити Lesson 5 →</a>
-    </section>
-
-    <div class="filters" role="tablist" aria-label="Фільтр уроків">
-      <button class="chip active" data-filter="all" type="button">Усі</button>
-      <button class="chip" data-filter="ready" type="button">Готові</button>
-      <button class="chip" data-filter="draft" type="button">Заплановані</button>
-    </div>
-
-    <main class="grid" id="lessonsGrid"></main>
+  <!-- Clean image framing pointing to ./assets/english-book-uk.webp (GitHub Pages) -->
+  <div class="skin-top-banner" aria-hidden="true">
+    <img id="topFrameImg" src="./assets/english-book-uk.webp" alt="" />
   </div>
 
+  <aside class="skin-side left" aria-hidden="true">
+    <img id="leftFrameImg" src="./assets/english-book-uk.webp" alt="" />
+  </aside>
+
+  <aside class="skin-side right" aria-hidden="true">
+    <img id="rightFrameImg" src="./assets/english-book-uk.webp" alt="" />
+  </aside>
+
+  <div class="asset-fallback-note" id="assetFallbackNote">
+    Локальний файл ./assets/english-book-uk.webp не знайдено у прев'ю (активний фон-заглушка)
+  </div>
+
+  <!-- Central Application Container -->
+  <div class="wrap">
+    <div class="hub-shell">
+      <header class="topbar">
+        <div>
+          <div class="kicker">English Hub</div>
+          <h1>Вибір уроків</h1>
+        </div>
+        <div class="controls">
+          <button id="themeToggle" type="button" aria-label="Перемкнути тему">☀️ Light</button>
+        </div>
+      </header>
+
+      <section class="resume-bar" id="resumeBar">
+        <div>
+          <strong>Останній відкритий урок:</strong>
+          <span id="resumeText" class="meta">Ще не розпочато — почни з Lesson 5</span>
+        </div>
+        <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-5/index.html" data-open-lesson="lesson-5">Відкрити Lesson 5 →</a>
+      </section>
+
+      <div class="filters" role="tablist" aria-label="Фільтр уроків">
+        <button class="chip active" data-filter="all" type="button">Усі (7)</button>
+        <button class="chip" data-filter="ready" type="button">Готові</button>
+        <button class="chip" data-filter="draft" type="button">Заплановані</button>
+      </div>
+
+      <main class="grid" id="lessonsGrid"></main>
+    </div>
+  </div>
+
+  <!-- Non-blocking toast notification for preview navigation -->
+  <div class="toast" id="previewToast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Ask AI Widget -->
   <div class="ai-widget">
     <button class="btn btn-primary fab-ai" id="openAiBtn" type="button">✨ Ask AI</button>
 
@@ -320,174 +514,301 @@
   </div>
 
   <script>
-    const LESSONS = [
-      {
-        id: "lesson-5",
-        code: "Lesson 5",
-        title: "Expressing Reasons, Causes, and Explanations",
-        description: "7 вкладок, 3 типи тестів (5×10), True/False з ілюстрацією, переклад виділення та Useful Links.",
-        level: "B1–B2",
-        status: "ready",
-        href: "./lessons/lesson-5/index.html"
-      },
-      {
-        id: "lesson-6",
-        code: "Lesson 6",
-        title: "Contrast & Concession (Although, Even though, Despite)",
-        description: "Чернетка під наступний урок за схемою Lesson 5.",
-        level: "B1–B2",
-        status: "draft",
-        href: "#"
-      },
-      {
-        id: "lesson-7",
-        code: "Lesson 7",
-        title: "Purpose & Results (So that, In order to, As a result)",
-        description: "Чернетка під наступний урок за схемою Lesson 5.",
-        level: "B1–B2",
-        status: "draft",
-        href: "#"
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         Lessons Registry (Lessons 1–7)
+         ========================================================= */
+      const LESSONS = [
+        { id: "lesson-1", code: "Lesson 1", title: "Назва уроку", status: "draft", href: "#" },
+        { id: "lesson-2", code: "Lesson 2", title: "Назва уроку", status: "draft", href: "#" },
+        { id: "lesson-3", code: "Lesson 3", title: "Назва уроку", status: "draft", href: "#" },
+        { id: "lesson-4", code: "Lesson 4", title: "Назва уроку", status: "draft", href: "#" },
+        { id: "lesson-5", code: "Lesson 5", title: "Expressing Reasons, Causes, and Explanations", status: "ready", href: "./lessons/lesson-5/index.html" },
+        { id: "lesson-6", code: "Lesson 6", title: "Назва уроку", status: "draft", href: "#" },
+        { id: "lesson-7", code: "Lesson 7", title: "Назва уроку", status: "draft", href: "#" }
+      ];
+
+      const THEME_KEY = "hub_theme";
+      const LAST_LESSON_KEY = "hub_last_lesson";
+
+      /* =========================================================
+         Local Asset Fallback Check (Preview-safe)
+         ========================================================= */
+      const frameImgs = [
+        document.getElementById("topFrameImg"),
+        document.getElementById("leftFrameImg"),
+        document.getElementById("rightFrameImg")
+      ];
+      const fallbackNote = document.getElementById("assetFallbackNote");
+
+      function markAssetMissing() {
+        frameImgs.forEach(function (img) {
+          if (img) img.style.display = "none";
+        });
+        if (fallbackNote) fallbackNote.classList.add("visible");
       }
-    ];
 
-    const THEME_KEY = "hub_theme";
-    const LAST_LESSON_KEY = "hub_last_lesson";
+      frameImgs.forEach(function (img) {
+        if (!img) return;
+        img.addEventListener("error", markAssetMissing);
+        if (img.complete && img.naturalWidth === 0) {
+          markAssetMissing();
+        }
+      });
 
-    const themeBtn = document.getElementById("themeToggle");
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
-      themeBtn.textContent = theme === "dark" ? "🌙 Dark" : "☀️ Light";
-    }
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-    });
+      /* =========================================================
+         Safe Storage Helpers
+         ========================================================= */
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_) {
+          return null;
+        }
+      }
 
-    const grid = document.getElementById("lessonsGrid");
-    let currentFilter = "all";
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_) {}
+      }
 
-    function renderLessons() {
-      const filtered = LESSONS.filter((l) => currentFilter === "all" || l.status === currentFilter);
-      grid.innerHTML = filtered.map((l) => {
-        const isReady = l.status === "ready";
-        return `
-          <article class="card">
-            <div>
-              <span class="badge ${isReady ? "" : "draft"}">${isReady ? "Готово" : "Заплановано"}</span>
-              <h2>${l.code}: ${l.title}</h2>
-              <p>${l.description}</p>
-            </div>
-            <div class="card-footer">
-              <span class="meta">Рівень: ${l.level}</span>
-              ${isReady
-                ? `<a class="btn btn-primary" data-open-lesson="${l.id}" href="${l.href}">Відкрити →</a>`
-                : `<button type="button" disabled style="opacity:.6;cursor:not-allowed;">Скоро</button>`
-              }
-            </div>
-          </article>
-        `;
-      }).join("");
+      /* =========================================================
+         Theme Persistence (hub_theme)
+         ========================================================= */
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        const safeTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", safeTheme);
+        writeStorage(THEME_KEY, safeTheme);
+        themeBtn.textContent = safeTheme === "dark" ? "🌙 Dark" : "☀️ Light";
+      }
 
-      grid.querySelectorAll("[data-open-lesson]").forEach((el) => {
-        el.addEventListener("click", () => {
-          localStorage.setItem(LAST_LESSON_KEY, el.getAttribute("data-open-lesson"));
+      applyTheme(readStorage(THEME_KEY) || "light");
+      themeBtn.addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      /* =========================================================
+         Toast Feedback (Preview-safe, no alert())
+         ========================================================= */
+      const toastEl = document.getElementById("previewToast");
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 3200);
+      }
+
+      /* =========================================================
+         Lesson Rendering, Filter & Resume Bar
+         ========================================================= */
+      const grid = document.getElementById("lessonsGrid");
+      let currentFilter = "all";
+
+      function handleLessonOpen(event, lesson) {
+        writeStorage(LAST_LESSON_KEY, lesson.id);
+        updateResumeBar();
+        if (window.location.protocol === "blob:" || window.location.protocol === "about:") {
+          event.preventDefault();
+          showToast("Прев'ю: збережено " + lesson.code + " (" + lesson.href + ")");
+        }
+      }
+
+      function renderLessons() {
+        const filtered = LESSONS.filter(function (lesson) {
+          return currentFilter === "all" || lesson.status === currentFilter;
+        });
+
+        grid.innerHTML = filtered.map(function (lesson) {
+          const isReady = lesson.status === "ready";
+          return (
+            '<article class="card">' +
+              "<div>" +
+                '<span class="badge ' + (isReady ? "" : "draft") + '">' + (isReady ? "Готово" : "Заплановано") + "</span>" +
+                "<h2>" + lesson.code + ": " + lesson.title + "</h2>" +
+              "</div>" +
+              '<div class="card-footer">' +
+                (isReady
+                  ? '<a class="btn btn-primary" data-open-lesson="' + lesson.id + '" href="' + lesson.href + '">Відкрити →</a>'
+                  : '<button type="button" class="btn btn-disabled" disabled>Скоро</button>') +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-open-lesson]").forEach(function (el) {
+          el.addEventListener("click", function (event) {
+            const lesson = LESSONS.find(function (item) {
+              return item.id === el.getAttribute("data-open-lesson");
+            });
+            if (lesson) handleLessonOpen(event, lesson);
+          });
+        });
+      }
+
+      function updateResumeBar() {
+        const lastId = readStorage(LAST_LESSON_KEY);
+        const defaultLesson = LESSONS.find(function (item) { return item.status === "ready"; }) || LESSONS[0];
+        const lesson = LESSONS.find(function (item) { return item.id === lastId && item.status === "ready"; }) || defaultLesson;
+
+        document.getElementById("resumeText").textContent = lesson.code + " — " + lesson.title;
+        const link = document.getElementById("resumeLink");
+        link.href = lesson.href;
+        link.textContent = "Відкрити " + lesson.code + " →";
+        link.onclick = function (event) {
+          handleLessonOpen(event, lesson);
+        };
+      }
+
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".chip").forEach(function (item) {
+            item.classList.remove("active");
+          });
+          chip.classList.add("active");
+          currentFilter = chip.getAttribute("data-filter") || "all";
+          renderLessons();
         });
       });
-    }
 
-    function updateResumeBar() {
-      const lastId = localStorage.getItem(LAST_LESSON_KEY);
-      const lesson = LESSONS.find((l) => l.id === lastId && l.status === "ready") || LESSONS[0];
-      document.getElementById("resumeText").textContent = `${lesson.code} — ${lesson.title}`;
-      const link = document.getElementById("resumeLink");
-      link.href = lesson.href;
-      link.textContent = `Відкрити ${lesson.code} →`;
-    }
+      /* =========================================================
+         Floating Ask AI Widget (UA/EN Dictation + Gemini/GPT)
+         ========================================================= */
+      const openAiBtn = document.getElementById("openAiBtn");
+      const aiPopover = document.getElementById("aiPopover");
+      const aiPrompt = document.getElementById("aiPrompt");
+      const aiStatus = document.getElementById("aiStatus");
+      const langToggle = document.getElementById("langToggle");
+      let speechLang = "uk-UA";
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        currentFilter = chip.dataset.filter;
-        renderLessons();
+      function setAiOpen(isOpen) {
+        aiPopover.classList.toggle("open", isOpen);
+        openAiBtn.classList.toggle("hidden", isOpen);
+        if (isOpen) aiPrompt.focus();
+      }
+
+      openAiBtn.addEventListener("click", function () {
+        const sel = window.getSelection ? String(window.getSelection().toString() || "").trim() : "";
+        if (sel && !aiPrompt.value.trim()) aiPrompt.value = sel;
+        setAiOpen(true);
       });
-    });
 
-    const openAiBtn = document.getElementById("openAiBtn");
-    const aiPopover = document.getElementById("aiPopover");
-    const aiPrompt = document.getElementById("aiPrompt");
-    const aiStatus = document.getElementById("aiStatus");
-    const langToggle = document.getElementById("langToggle");
-    let speechLang = "uk-UA";
+      document.getElementById("closeAiBtn").addEventListener("click", function () {
+        setAiOpen(false);
+      });
 
-    function setAiOpen(isOpen) {
-      aiPopover.classList.toggle("open", isOpen);
-      openAiBtn.classList.toggle("hidden", isOpen);
-      if (isOpen) aiPrompt.focus();
-    }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && aiPopover.classList.contains("open")) {
+          setAiOpen(false);
+        }
+      });
 
-    openAiBtn.addEventListener("click", () => {
-      const sel = window.getSelection()?.toString().trim();
-      if (sel && !aiPrompt.value.trim()) aiPrompt.value = sel;
-      setAiOpen(true);
-    });
+      langToggle.addEventListener("click", function () {
+        speechLang = speechLang === "uk-UA" ? "en-US" : "uk-UA";
+        langToggle.textContent = speechLang === "uk-UA" ? "🎙️ UA" : "🎙️ EN";
+      });
 
-    document.getElementById("closeAiBtn").addEventListener("click", () => setAiOpen(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && aiPopover.classList.contains("open")) setAiOpen(false);
-    });
-
-    langToggle.addEventListener("click", () => {
-      speechLang = speechLang === "uk-UA" ? "en-US" : "uk-UA";
-      langToggle.textContent = speechLang === "uk-UA" ? "🎙️ UA" : "🎙️ EN";
-    });
-
-    async function launchAi(targetUrl, name) {
-      const text = aiPrompt.value.trim();
-      if (!text) {
-        aiStatus.textContent = "Спочатку введи або надиктуй запит.";
-        return;
+      function copyFallback(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch (_) {
+          return false;
+        }
       }
-      try {
-        await navigator.clipboard.writeText(text);
-        aiStatus.textContent = `Запит скопійовано в буфер. Відкриваю ${name}...`;
-      } catch {
-        aiStatus.textContent = `Відкриваю ${name}...`;
+
+      function launchAi(targetUrl, providerName) {
+        const text = aiPrompt.value.trim();
+        if (!text) {
+          aiStatus.textContent = "Спочатку введи або надиктуй запит.";
+          return;
+        }
+
+        const finishOpen = function (copied) {
+          aiStatus.textContent = copied
+            ? "Запит скопійовано. Відкриваю " + providerName + "..."
+            : "Відкриваю " + providerName + "...";
+          try {
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+          } catch (_) {}
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text)
+            .then(function () { finishOpen(true); })
+            .catch(function () { finishOpen(copyFallback(text)); });
+        } else {
+          finishOpen(copyFallback(text));
+        }
       }
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    }
 
-    document.getElementById("askGemini").addEventListener("click", () => launchAi("https://gemini.google.com/app", "Gemini"));
-    document.getElementById("askGpt").addEventListener("click", () => launchAi("https://chatgpt.com/", "GPT"));
+      document.getElementById("askGemini").addEventListener("click", function () {
+        launchAi("https://gemini.google.com/app", "Gemini");
+      });
 
-    function startDictation(targetName) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        aiStatus.textContent = "Голосове введення не підтримується в цьому браузері.";
-        return;
+      document.getElementById("askGpt").addEventListener("click", function () {
+        launchAi("https://chatgpt.com/", "GPT");
+      });
+
+      function startDictation(targetName) {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          aiStatus.textContent = "Голосове введення не підтримується в цьому браузері.";
+          return;
+        }
+
+        try {
+          const rec = new SpeechRec();
+          rec.lang = speechLang;
+          rec.interimResults = false;
+          aiStatus.textContent = "Слухаю (" + (speechLang === "uk-UA" ? "UA" : "EN") + ")...";
+
+          rec.onresult = function (event) {
+            const transcript = event && event.results && event.results[0] && event.results[0][0]
+              ? event.results[0][0].transcript
+              : "";
+            if (transcript) {
+              aiPrompt.value = (aiPrompt.value + " " + transcript).trim();
+              aiStatus.textContent = "Розпізнано для " + targetName + ". Натисни " + targetName + " ↗.";
+            }
+          };
+
+          rec.onerror = function () {
+            aiStatus.textContent = "Не вдалося розпізнати голос. Перевір дозвіл мікрофона.";
+          };
+
+          rec.start();
+        } catch (_) {
+          aiStatus.textContent = "Не вдалося запустити мікрофон.";
+        }
       }
-      const rec = new SR();
-      rec.lang = speechLang;
-      rec.interimResults = false;
-      aiStatus.textContent = `Слухаю (${speechLang === "uk-UA" ? "UA" : "EN"})...`;
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        aiPrompt.value = (aiPrompt.value + " " + transcript).trim();
-        aiStatus.textContent = `Розпізнано для ${targetName}. Натисни ${targetName} ↗ або перевір текст.`;
-      };
-      rec.onerror = () => {
-        aiStatus.textContent = "Не вдалося розпізнати голос. Перевір дозвіл мікрофона.";
-      };
-      rec.start();
-    }
 
-    document.getElementById("micGemini").addEventListener("click", () => startDictation("Gemini"));
-    document.getElementById("micGpt").addEventListener("click", () => startDictation("GPT"));
+      document.getElementById("micGemini").addEventListener("click", function () {
+        startDictation("Gemini");
+      });
 
-    renderLessons();
-    updateResumeBar();
+      document.getElementById("micGpt").addEventListener("click", function () {
+        startDictation("GPT");
+      });
+
+      renderLessons();
+      updateResumeBar();
+    })();
   </script>
 </body>
 </html>
