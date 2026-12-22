@@ -92,24 +92,139 @@
       flex-direction: column;
       gap: 18px;
       z-index: 40;
-      overflow-y: auto;
+      overflow: visible;
     }
 
     .sidebar-brand {
+      position: relative;
       padding: 14px 15px;
       border-radius: var(--radius);
       background: var(--bg-soft);
       border: 1px solid var(--border);
     }
 
-    .sidebar-kicker {
-      display: block;
-      font-size: 1.15rem;
-      font-weight: 800;
+    .lesson-switcher-btn {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .lesson-switcher-btn:hover,
+    .lesson-switcher-btn:focus-visible {
+      border-color: var(--indigo);
+      outline: none;
+    }
+
+    .lesson-popover {
+      position: absolute;
+      top: 0;
+      left: calc(100% + 12px);
+      min-width: 280px;
+      background: var(--surface);
+      border: 1px solid var(--indigo);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow);
+      z-index: 90;
+      display: none;
+    }
+
+    .lesson-popover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -14px;
+      width: 14px;
+    }
+
+    .lesson-popover.open {
+      display: block;
+    }
+
+    .lesson-popover a,
+    .lesson-popover .lesson-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .lesson-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lesson-item-name {
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .lesson-item-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .lesson-item-badge {
+      font-size: 0.72rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lesson-popover a:hover {
+      background: var(--surface-hover);
+      color: var(--indigo);
+    }
+
+    .lesson-popover .current {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 800;
+    }
+
+    .lesson-popover .current .lesson-item-sub {
+      color: var(--indigo);
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .lesson-popover .muted-item {
+      color: var(--text-muted);
+      opacity: 0.78;
+    }
+
+    .lesson-popover .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 2px;
+    }
+
+    .lesson-popover .hub-link {
+      font-weight: 800;
       color: var(--teal);
-      margin-bottom: 5px;
     }
 
     .sidebar-title {
@@ -176,6 +291,13 @@
     }
 
     .mobile-topbar, .sidebar-backdrop { display: none; }
+    .mobile-topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .mobile-hub-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
     .main-content { padding: 24px 140px 60px 24px; }
     .container { max-width: 920px; margin: 0 auto; }
     .hidden { display: none !important; }
@@ -1091,6 +1213,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
         position: sticky;
         top: 0;
         z-index: 45;
@@ -1104,9 +1227,19 @@
         left: 0;
         top: 0;
         width: 280px;
+        overflow-y: auto;
         transform: translateX(-100%);
         transition: transform 0.2s ease;
         z-index: 60;
+      }
+      .lesson-popover {
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        min-width: 0;
+      }
+      .lesson-popover::before {
+        display: none;
       }
       .sidebar.open { transform: translateX(0); }
       .sidebar-backdrop.open {
@@ -1180,7 +1313,10 @@
 
   <!-- Mobile Topbar & Backdrop -->
   <div class="mobile-topbar">
-    <button id="mobileMenuBtn" type="button" class="btn">☰ Menu</button>
+    <div class="mobile-topbar-actions">
+      <button id="mobileMenuBtn" type="button" class="btn">☰ Menu</button>
+      <a href="../../index.html" class="btn mobile-hub-link">← Усі уроки</a>
+    </div>
     <div id="mobileActiveTitle" class="mobile-topbar-title">1. Grammar</div>
   </div>
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
@@ -1188,9 +1324,66 @@
   <div class="app-layout">
     <!-- Left Sticky Sidebar -->
     <aside id="sidebar" class="sidebar" aria-label="Lesson navigation">
-      <div class="sidebar-brand">
-        <span class="sidebar-kicker">Lesson 5</span>
+      <div class="sidebar-brand" id="lessonSwitcherBrand">
+        <button id="lessonSwitcherBtn" type="button" class="lesson-switcher-btn" aria-expanded="false" aria-controls="lessonSwitcherPopover">
+          <span>Lesson 5</span>
+          <span aria-hidden="true">▾</span>
+        </button>
         <div class="sidebar-title">Expressing Reasons, Causes, and Explanations</div>
+
+        <nav id="lessonSwitcherPopover" class="lesson-popover" aria-label="Switch lesson">
+          <div class="lesson-item muted-item">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 1</span>
+              <span class="lesson-item-sub">Назва уроку</span>
+            </div>
+            <small class="lesson-item-badge">скоро</small>
+          </div>
+          <div class="lesson-item muted-item">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 2</span>
+              <span class="lesson-item-sub">Назва уроку</span>
+            </div>
+            <small class="lesson-item-badge">скоро</small>
+          </div>
+          <div class="lesson-item muted-item">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 3</span>
+              <span class="lesson-item-sub">Назва уроку</span>
+            </div>
+            <small class="lesson-item-badge">скоро</small>
+          </div>
+          <div class="lesson-item muted-item">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 4</span>
+              <span class="lesson-item-sub">Назва уроку</span>
+            </div>
+            <small class="lesson-item-badge">скоро</small>
+          </div>
+          <div class="lesson-item current">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 5</span>
+              <span class="lesson-item-sub">Expressing Reasons, Causes, and Explanations</span>
+            </div>
+            <small class="lesson-item-badge">поточний</small>
+          </div>
+          <div class="lesson-item muted-item">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 6</span>
+              <span class="lesson-item-sub">Назва уроку</span>
+            </div>
+            <small class="lesson-item-badge">скоро</small>
+          </div>
+          <div class="lesson-item muted-item">
+            <div class="lesson-item-info">
+              <span class="lesson-item-name">Lesson 7</span>
+              <span class="lesson-item-sub">Назва уроку</span>
+            </div>
+            <small class="lesson-item-badge">скоро</small>
+          </div>
+          <div class="divider"></div>
+          <a class="hub-link" href="../../index.html">← Усі уроки (Головна)</a>
+        </nav>
       </div>
 
       <div>
@@ -1207,7 +1400,7 @@
       </div>
 
       <div class="sidebar-footer">
-        Select any English text to see its Ukrainian translation.
+        Hover or click <strong>Lesson 5 ▾</strong> to switch lessons or return to the hub. Select any English text for UA translation.
       </div>
     </aside>
 
@@ -1785,6 +1978,61 @@
       }
 
       /* =========================================
+         Lesson Switcher Popover
+         ========================================= */
+      const lessonSwitcherBtn = document.getElementById("lessonSwitcherBtn");
+      const lessonSwitcherPopover = document.getElementById("lessonSwitcherPopover");
+      const lessonSwitcherBrand = document.getElementById("lessonSwitcherBrand");
+      let lessonCloseTimer = null;
+
+      function openLessonPopover() {
+        if (lessonCloseTimer) {
+          clearTimeout(lessonCloseTimer);
+          lessonCloseTimer = null;
+        }
+        lessonSwitcherPopover.classList.add("open");
+        lessonSwitcherBtn.setAttribute("aria-expanded", "true");
+      }
+
+      function scheduleCloseLessonPopover() {
+        if (lessonCloseTimer) clearTimeout(lessonCloseTimer);
+        lessonCloseTimer = setTimeout(function () {
+          lessonSwitcherPopover.classList.remove("open");
+          lessonSwitcherBtn.setAttribute("aria-expanded", "false");
+          lessonCloseTimer = null;
+        }, 1000);
+      }
+
+      function closeLessonPopoverNow() {
+        if (lessonCloseTimer) {
+          clearTimeout(lessonCloseTimer);
+          lessonCloseTimer = null;
+        }
+        lessonSwitcherPopover.classList.remove("open");
+        lessonSwitcherBtn.setAttribute("aria-expanded", "false");
+      }
+
+      lessonSwitcherBrand.addEventListener("mouseenter", openLessonPopover);
+      lessonSwitcherBrand.addEventListener("mouseleave", scheduleCloseLessonPopover);
+      lessonSwitcherPopover.addEventListener("mouseenter", openLessonPopover);
+      lessonSwitcherPopover.addEventListener("mouseleave", scheduleCloseLessonPopover);
+
+      lessonSwitcherBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (lessonSwitcherPopover.classList.contains("open")) {
+          closeLessonPopoverNow();
+        } else {
+          openLessonPopover();
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!lessonSwitcherBrand.contains(e.target)) {
+          closeLessonPopoverNow();
+        }
+      });
+
+      /* =========================================
          Sidebar & Tab Navigation
          ========================================= */
       const sidebarEl = document.getElementById("sidebar");
@@ -1841,7 +2089,10 @@
         themeToggleBtn.setAttribute("data-mode", currentTheme);
         themeToggleBtn.setAttribute("aria-pressed", String(isDark));
         themeToggleBtn.textContent = isDark ? "🌙 Dark" : "☀️ Light";
-        try { localStorage.setItem("lesson5_theme", currentTheme); } catch (_) {}
+        try {
+          localStorage.setItem("lesson5_theme", currentTheme);
+          localStorage.setItem("hub_theme", currentTheme);
+        } catch (_) {}
       }
 
       themeToggleBtn.addEventListener("click", function () {
@@ -1849,7 +2100,7 @@
       });
 
       try {
-        const savedTheme = localStorage.getItem("lesson5_theme");
+        const savedTheme = localStorage.getItem("lesson5_theme") || localStorage.getItem("hub_theme");
         applyTheme(savedTheme === "dark" ? "dark" : "light");
       } catch (_) {
         applyTheme("light");
@@ -2640,11 +2891,12 @@
 
       (function runSelfCheck() {
         const requiredIds = [
-          "themeFloat", "themeToggleBtn", "askAiBtn", "askAiPopover", "askAiCloseBtn",
-          "aiUseSelectionBtn", "aiLangUkBtn", "aiLangEnBtn", "aiPromptInput",
-          "askGeminiBtn", "micGeminiBtn", "askGptBtn", "micGptBtn", "aiCopyPromptBtn", "aiStatusText",
-          "selectionPopover", "panelGrammar", "panelVocab", "panelTest1", "panelTest2",
-          "panelTest3", "panelTrueFalse", "panelUsefulLinks", "goToLinksBtn"
+          "lessonSwitcherBtn", "lessonSwitcherPopover", "themeFloat", "themeToggleBtn",
+          "askAiBtn", "askAiPopover", "askAiCloseBtn", "aiUseSelectionBtn", "aiLangUkBtn",
+          "aiLangEnBtn", "aiPromptInput", "askGeminiBtn", "micGeminiBtn", "askGptBtn",
+          "micGptBtn", "aiCopyPromptBtn", "aiStatusText", "selectionPopover", "panelGrammar",
+          "panelVocab", "panelTest1", "panelTest2", "panelTest3", "panelTrueFalse",
+          "panelUsefulLinks", "goToLinksBtn"
         ];
         const missing = requiredIds.filter(function (id) { return !document.getElementById(id); });
         const expectedLinks = [
