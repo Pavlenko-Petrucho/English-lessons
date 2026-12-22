@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Hub — Уроки</title>
+  <title>English Hub — Lessons</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -15,8 +15,7 @@
       --accent: #0f766e;
       --accent-soft: #ccfbf1;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --side-fade: rgba(246, 248, 251, 0.96);
-      --side-tint: rgba(246, 248, 251, 0.22);
+      --side-tint: rgba(246, 248, 251, 0.14);
     }
 
     html[data-theme="dark"] {
@@ -29,8 +28,7 @@
       --accent: #2dd4bf;
       --accent-soft: rgba(45, 212, 191, 0.14);
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      --side-fade: rgba(11, 17, 32, 0.97);
-      --side-tint: rgba(11, 17, 32, 0.34);
+      --side-tint: rgba(11, 17, 32, 0.28);
     }
 
     * { box-sizing: border-box; }
@@ -45,12 +43,12 @@
       overflow-x: hidden;
     }
 
-    /* Бокове обрамлення: Англія зліва, Америка справа */
+    /* Side framing: England on the left, USA on the right */
     .side-art {
       position: fixed;
       top: 0;
       bottom: 0;
-      width: clamp(180px, 24vw, 360px);
+      width: clamp(240px, 31vw, 480px);
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
@@ -61,15 +59,15 @@
     .side-art--left {
       left: 0;
       background-image: url("./assets/Background-England.jpg");
-      -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 52%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 52%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
     }
 
     .side-art--right {
       right: 0;
       background-image: url("./assets/Background-USA.jpg");
-      -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 52%, transparent 100%);
-      mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 52%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
     }
 
     .side-art::after {
@@ -309,25 +307,25 @@
     <header class="topbar">
       <div>
         <div class="kicker">English Hub</div>
-        <h1>Вибір уроків</h1>
+        <h1>Lesson Selection</h1>
       </div>
       <div class="controls">
-        <button id="themeToggle" type="button" aria-label="Перемкнути тему">☀️ Light</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme">☀️ Light</button>
       </div>
     </header>
 
     <section class="resume-bar" id="resumeBar">
       <div>
-        <strong>Останній відкритий урок:</strong>
+        <strong>Last opened lesson:</strong>
         <span id="resumeText" class="meta">Lesson 5 — Expressing Reasons, Causes, and Explanations</span>
       </div>
-      <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-5/index.html">Відкрити Lesson 5 →</a>
+      <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-5/index.html">Open Lesson 5 →</a>
     </section>
 
-    <div class="filters" role="tablist" aria-label="Фільтр уроків">
-      <button class="chip active" data-filter="all" type="button">Усі (7)</button>
-      <button class="chip" data-filter="ready" type="button">Готові</button>
-      <button class="chip" data-filter="draft" type="button">Заплановані</button>
+    <div class="filters" role="tablist" aria-label="Lesson filter">
+      <button class="chip active" data-filter="all" type="button">All (7)</button>
+      <button class="chip" data-filter="ready" type="button">Ready</button>
+      <button class="chip" data-filter="draft" type="button">Draft</button>
     </div>
 
     <main class="grid" id="lessonsGrid"></main>
@@ -338,18 +336,18 @@
 
     <aside class="popover" id="aiPopover" aria-label="Ask AI">
       <div class="popover-row">
-        <strong>Запитати ШІ</strong>
+        <strong>Ask AI</strong>
         <div style="display:flex;gap:6px;">
-          <button type="button" id="langToggle">🎙️ UA</button>
-          <button type="button" id="closeAiBtn" aria-label="Закрити">✕</button>
+          <button type="button" id="langToggle">🎙️ EN</button>
+          <button type="button" id="closeAiBtn" aria-label="Close">✕</button>
         </div>
       </div>
-      <textarea id="aiPrompt" placeholder="Напиши запит або натисни мікрофон біля Gemini / GPT..."></textarea>
+      <textarea id="aiPrompt" placeholder="Type a prompt or click a mic next to Gemini / GPT..."></textarea>
       <div class="ai-actions">
         <button type="button" id="askGemini">Gemini ↗</button>
-        <button type="button" id="micGemini" title="Голосовий запит для Gemini">🎙️</button>
+        <button type="button" id="micGemini" title="Voice prompt for Gemini">🎙️</button>
         <button type="button" id="askGpt">GPT ↗</button>
-        <button type="button" id="micGpt" title="Голосовий запит для GPT">🎙️</button>
+        <button type="button" id="micGpt" title="Voice prompt for GPT">🎙️</button>
       </div>
       <div class="status" id="aiStatus"></div>
     </aside>
@@ -357,13 +355,13 @@
 
   <script>
     const LESSONS = [
-      { id: "lesson-1", code: "Lesson 1", title: "Назва уроку", status: "draft", href: "#" },
-      { id: "lesson-2", code: "Lesson 2", title: "Назва уроку", status: "draft", href: "#" },
-      { id: "lesson-3", code: "Lesson 3", title: "Назва уроку", status: "draft", href: "#" },
-      { id: "lesson-4", code: "Lesson 4", title: "Назва уроку", status: "draft", href: "#" },
+      { id: "lesson-1", code: "Lesson 1", title: "Lesson Title", status: "draft", href: "#" },
+      { id: "lesson-2", code: "Lesson 2", title: "Lesson Title", status: "draft", href: "#" },
+      { id: "lesson-3", code: "Lesson 3", title: "Lesson Title", status: "draft", href: "#" },
+      { id: "lesson-4", code: "Lesson 4", title: "Lesson Title", status: "draft", href: "#" },
       { id: "lesson-5", code: "Lesson 5", title: "Expressing Reasons, Causes, and Explanations", status: "ready", href: "./lessons/lesson-5/index.html" },
-      { id: "lesson-6", code: "Lesson 6", title: "Назва уроку", status: "draft", href: "#" },
-      { id: "lesson-7", code: "Lesson 7", title: "Назва уроку", status: "draft", href: "#" }
+      { id: "lesson-6", code: "Lesson 6", title: "Lesson Title", status: "draft", href: "#" },
+      { id: "lesson-7", code: "Lesson 7", title: "Lesson Title", status: "draft", href: "#" }
     ];
 
     const THEME_KEY = "hub_theme";
@@ -391,13 +389,13 @@
         return `
           <article class="card">
             <div>
-              <span class="badge ${isReady ? "" : "draft"}">${isReady ? "Готово" : "Заплановано"}</span>
+              <span class="badge ${isReady ? "" : "draft"}">${isReady ? "Ready" : "Draft"}</span>
               <h2>${l.code} — ${l.title}</h2>
             </div>
             <div class="card-footer">
               ${isReady
-                ? `<a class="btn btn-primary" data-open-lesson="${l.id}" href="${l.href}">Відкрити →</a>`
-                : `<button type="button" disabled style="opacity:.6;cursor:not-allowed;">Скоро</button>`
+                ? `<a class="btn btn-primary" data-open-lesson="${l.id}" href="${l.href}">Open →</a>`
+                : `<button type="button" disabled style="opacity:.6;cursor:not-allowed;">Soon</button>`
               }
             </div>
           </article>
@@ -418,7 +416,7 @@
       document.getElementById("resumeText").textContent = `${lesson.code} — ${lesson.title}`;
       const link = document.getElementById("resumeLink");
       link.href = lesson.href;
-      link.textContent = `Відкрити ${lesson.code} →`;
+      link.textContent = `Open ${lesson.code} →`;
     }
 
     document.querySelectorAll(".chip").forEach((chip) => {
@@ -435,7 +433,7 @@
     const aiPrompt = document.getElementById("aiPrompt");
     const aiStatus = document.getElementById("aiStatus");
     const langToggle = document.getElementById("langToggle");
-    let speechLang = "uk-UA";
+    let speechLang = "en-US";
 
     function setAiOpen(isOpen) {
       aiPopover.classList.toggle("open", isOpen);
@@ -455,21 +453,21 @@
     });
 
     langToggle.addEventListener("click", () => {
-      speechLang = speechLang === "uk-UA" ? "en-US" : "uk-UA";
-      langToggle.textContent = speechLang === "uk-UA" ? "🎙️ UA" : "🎙️ EN";
+      speechLang = speechLang === "en-US" ? "uk-UA" : "en-US";
+      langToggle.textContent = speechLang === "en-US" ? "🎙️ EN" : "🎙️ UA";
     });
 
     async function launchAi(targetUrl, name) {
       const text = aiPrompt.value.trim();
       if (!text) {
-        aiStatus.textContent = "Спочатку введи або надиктуй запит.";
+        aiStatus.textContent = "Enter or dictate a prompt first.";
         return;
       }
       try {
         await navigator.clipboard.writeText(text);
-        aiStatus.textContent = `Запит скопійовано в буфер. Відкриваю ${name}...`;
+        aiStatus.textContent = `Prompt copied to clipboard. Opening ${name}...`;
       } catch {
-        aiStatus.textContent = `Відкриваю ${name}...`;
+        aiStatus.textContent = `Opening ${name}...`;
       }
       window.open(targetUrl, "_blank", "noopener,noreferrer");
     }
@@ -480,20 +478,20 @@
     function startDictation(targetName) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        aiStatus.textContent = "Голосове введення не підтримується в цьому браузері.";
+        aiStatus.textContent = "Voice input is not supported in this browser.";
         return;
       }
       const rec = new SR();
       rec.lang = speechLang;
       rec.interimResults = false;
-      aiStatus.textContent = `Слухаю (${speechLang === "uk-UA" ? "UA" : "EN"})...`;
+      aiStatus.textContent = `Listening (${speechLang === "en-US" ? "EN" : "UA"})...`;
       rec.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
         aiPrompt.value = (aiPrompt.value + " " + transcript).trim();
-        aiStatus.textContent = `Розпізнано для ${targetName}. Натисни ${targetName} ↗ або перевір текст.`;
+        aiStatus.textContent = `Recognized for ${targetName}. Click ${targetName} ↗ or review text.`;
       };
       rec.onerror = () => {
-        aiStatus.textContent = "Не вдалося розпізнати голос. Перевір дозвіл мікрофона.";
+        aiStatus.textContent = "Could not recognize speech. Check microphone permissions.";
       };
       rec.start();
     }
