@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 4 — Direct &amp; Indirect Questions · Relationships</title>
+  <style>
+    /* =========================================
+       Theme Tokens (Light-mode-first)
+       ========================================= */
+    :root, :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --indigo: #4f46e5;
+      --indigo-strong: #4338ca;
+      --indigo-soft: rgba(79, 70, 229, 0.11);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --green: #059669;
+      --green-strong: #047857;
+      --green-soft: rgba(5, 150, 105, 0.13);
+      --red: #dc2626;
+      --red-strong: #b91c1c;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --surface: #151f33;
+      --surface-hover: #1b2842;
+      --border: #26344f;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #818cf8;
+      --indigo-strong: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --green: #34d399;
+      --green-strong: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #f87171;
+      --red-strong: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --shadow: 0 12px 30px rgba(2, 6, 23, 0.44);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, var(--indigo-soft), transparent 36%),
+        radial-gradient(circle at top left, var(--teal-soft), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* =========================================
+       App Layout & Sidebar Navigation
+       ========================================= */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      position: relative;
+      padding: 14px 15px;
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sidebar-brand:hover,
+    .sidebar-brand:focus-visible,
+    .sidebar-brand.is-open {
+      border-color: var(--indigo);
+      background: var(--surface-hover);
+    }
+
+    .sidebar-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 12px;
+    }
+
+    .sidebar-kicker-arrow {
+      font-size: 0.8rem;
+      color: var(--teal);
+      line-height: 1;
+    }
+
+    .sidebar-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .lesson-hover-popover {
+      position: fixed;
+      top: 24px;
+      left: 288px;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      max-height: 440px;
+      background: var(--surface);
+      border: 1.5px solid var(--indigo);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .lesson-popover-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 4px;
+      flex: 1 1 auto;
+      min-height: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .lesson-popover-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .lesson-popover-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .lesson-popover-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .lesson-popover-list::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    .lesson-popover-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .lesson-popover-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .lesson-popover-item.is-current {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .lesson-popover-item.is-upcoming {
+      opacity: 0.55;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .lesson-popover-item.is-progress-test {
+      border: 1px dashed var(--teal);
+      background: var(--teal-soft);
+      opacity: 0.72;
+      margin: 2px 0;
+    }
+
+    .lesson-popover-item.is-progress-test .lesson-popover-code {
+      color: var(--teal);
+    }
+
+    .lesson-popover-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lesson-popover-code {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: inherit;
+    }
+
+    .lesson-popover-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .lesson-popover-item.is-current .lesson-popover-name {
+      color: var(--indigo);
+    }
+
+    .lesson-popover-status {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lesson-popover-item.is-current .lesson-popover-status {
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .lesson-popover-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 4px 6px;
+      flex-shrink: 0;
+    }
+
+    .lesson-popover-home {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--teal);
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+
+    .lesson-popover-home:hover {
+      background: var(--teal-soft);
+    }
+
+    .sidebar-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .tabs-nav { display: flex; flex-direction: column; gap: 5px; }
+
+    .tab-btn {
+      appearance: none;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-strong));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .mobile-topbar, .sidebar-backdrop { display: none; }
+    .main-content { padding: 24px 140px 60px 24px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    /* =========================================
+       Floating Theme Toggle & Ask AI Popover
+       ========================================= */
+    .theme-float {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .float-actions-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .theme-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .theme-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--indigo);
+    }
+
+    .theme-pill[data-mode="light"] {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: #a5b4fc;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), 0 8px 20px rgba(79, 70, 229, 0.25);
+    }
+
+    .theme-pill[data-mode="dark"] {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      border-color: #5eead4;
+      color: #042f2e;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22), 0 8px 20px rgba(13, 148, 136, 0.32);
+    }
+
+    .ai-pill {
+      background: var(--surface);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    .ai-pill[aria-expanded="true"] {
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-strong));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .ai-popover {
+      width: min(344px, calc(100vw - 32px));
+      background: var(--surface);
+      border: 1px solid var(--indigo);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ai-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ai-popover-title { font-size: 0.88rem; font-weight: 800; color: var(--text); }
+    .ai-popover-close {
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      font-size: 1rem; font-weight: 800; cursor: pointer; line-height: 1; padding: 2px 5px; border-radius: 6px;
+    }
+    .ai-popover-close:hover { background: var(--surface-hover); color: var(--text); }
+
+    .ai-toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .ai-mini-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer;
+    }
+    .ai-mini-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+    .ai-mini-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+    .ai-prompt-input {
+      width: 100%; min-height: 76px; resize: vertical; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.83rem; line-height: 1.45; padding: 8px 10px; outline: none;
+    }
+    .ai-prompt-input:focus { border-color: var(--indigo); }
+
+    .ai-provider-rows { display: flex; flex-direction: column; gap: 7px; }
+    .ai-provider-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; }
+    .ai-provider-btn {
+      appearance: none; border: 1px solid var(--indigo); background: var(--indigo-soft); color: var(--indigo);
+      font-family: inherit; font-size: 0.83rem; font-weight: 800; padding: 8px 10px;
+      border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s ease; text-align: left;
+    }
+    .ai-provider-btn:hover { background: linear-gradient(135deg, var(--indigo), var(--indigo-strong)); border-color: transparent; color: #ffffff; }
+
+    .ai-mic-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; padding: 0 11px;
+      border-radius: var(--radius-sm); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .ai-mic-btn.recording { border-color: var(--red-strong); background: var(--red-soft); color: var(--red); }
+
+    .ai-copy-btn {
+      appearance: none; width: 100%; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .ai-copy-btn:hover { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .ai-status { font-size: 0.77rem; font-weight: 600; color: var(--teal); min-height: 18px; line-height: 1.35; }
+
+    /* =========================================
+       Shared Components & Banners
+       ========================================= */
+    .section-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 18px; margin-bottom: 12px; border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--indigo-soft), var(--teal-soft));
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .section-banner-title { font-size: 1.18rem; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text); }
+    .section-banner-sub { font-size: 0.82rem; font-weight: 700; color: var(--teal); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
+    .instruction-bar { background: var(--indigo-soft); border: 1px solid var(--indigo); border-radius: var(--radius-sm); padding: 10px 14px; color: var(--text); font-weight: 600; font-size: 0.92rem; margin-bottom: 12px; }
+
+    .controls-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .score-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .stat-pill { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; font-weight: 600; color: var(--text); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.83rem; font-weight: 700; padding: 7px 12px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: all 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--indigo); }
+    .btn-filter-active { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+    .btn-swap { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+    .btn-primary { background: linear-gradient(135deg, var(--indigo), var(--indigo-strong)); border-color: transparent; color: #ffffff; padding: 10px 18px; font-size: 0.9rem; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, var(--teal)); border-color: transparent; color: #ffffff; padding: 10px 18px; font-size: 0.9rem; }
+
+    .progress-track { width: 100%; height: 7px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--teal)); border-radius: 999px; transition: width 0.22s ease; }
+    .cta-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .empty-state { text-align: center; padding: 24px 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted); font-weight: 600; }
+
+    /* =========================================
+       Tab 1: Grammar
+       ========================================= */
+    .grammar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lang-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
+    .lang-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+    .lang-btn.active { background: var(--indigo-strong); color: #ffffff; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .grammar-table { width: 100%; border-collapse: collapse; min-width: 580px; text-align: left; }
+    .grammar-table th { background: var(--bg-soft); color: var(--text-muted); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .grammar-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 0.92rem; vertical-align: middle; }
+    .grammar-table tbody tr:last-child td { border-bottom: none; }
+    .grammar-word { font-weight: 700; color: var(--text); white-space: nowrap; }
+    .form-pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .form-noun { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+    .form-clause { background: var(--indigo-soft); color: var(--indigo); border: 1px solid var(--indigo); }
+    .grammar-example { color: var(--text); }
+    .grammar-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    .cheatsheet { padding: 16px 18px; }
+    .cheatsheet-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .cheatsheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cs-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 14px; }
+    .cs-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+    .cs-amber { color: var(--amber); }
+    .cs-indigo { color: var(--indigo); }
+    .cs-teal { color: var(--teal); }
+    .cs-green { color: var(--green); }
+    .cs-text { font-size: 0.88rem; color: var(--text); }
+
+    /* =========================================
+       Tab 2: Vocabulary
+       ========================================= */
+    .vocab-compact-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 14px; box-shadow: var(--shadow); }
+    .vocab-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 6px; border-bottom: 1px solid var(--border); }
+    .vocab-row:last-child { border-bottom: none; }
+    .vocab-inline-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 420px; }
+    .vocab-phrase { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .vocab-def { font-size: 0.9rem; color: var(--text-muted); }
+    .vocab-ua { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--teal); border-radius: 999px; padding: 2px 10px; }
+    .vocab-inline-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .vocab-inline-example { padding: 5px 8px 11px 14px; border-bottom: 1px solid var(--border); font-style: italic; font-size: 0.89rem; color: var(--text-muted); }
+    .vocab-inline-example:last-child { border-bottom: none; }
+
+    .audio-btn { flex-shrink: 0; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--indigo); background: var(--indigo-soft); color: var(--indigo); font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .audio-btn.speaking { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    .vocab-status { font-size: 0.78rem; color: var(--text-muted); min-height: 14px; }
+
+    /* =========================================
+       Tabs 3, 4, 5: Tests
+       ========================================= */
+    .questions-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+    .question-card.is-correct { border-color: var(--green-strong); }
+    .question-card.is-wrong { border-color: var(--red-strong); }
+
+    .merged-questions-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px 18px;
+      box-shadow: var(--shadow);
+    }
+    .merged-question-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .merged-question-row:last-child { border-bottom: none; }
+    .merged-question-row.is-correct .q-num {
+      background: var(--green-soft);
+      border-color: var(--green-strong);
+      color: var(--green);
+    }
+    .merged-question-row.is-wrong .q-num {
+      background: var(--red-soft);
+      border-color: var(--red-strong);
+      color: var(--red);
+    }
+
+    .q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .q-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; background: var(--indigo-soft); border: 1px solid var(--indigo); color: var(--indigo); font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .q-text { font-size: 0.98rem; font-weight: 600; color: var(--text); line-height: 1.55; }
+
+    .options-list { display: flex; flex-direction: column; padding-left: 36px; gap: 2px; }
+    .option-row { appearance: none; width: 100%; border: none; background: transparent; color: var(--text); font-family: inherit; font-size: 0.94rem; font-weight: 600; padding: 6px 10px; border-radius: 7px; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; }
+    .option-row:hover:not(:disabled) { background: var(--indigo-soft); }
+    .option-row:disabled { cursor: default; }
+    .option-letter { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-muted); flex-shrink: 0; }
+    .option-row.correct { background: var(--green-soft); color: var(--green); }
+    .option-row.correct .option-letter { background: var(--green-strong); border-color: var(--green-strong); color: #ffffff; }
+    .option-row.wrong { background: var(--red-soft); color: var(--red); }
+    .option-row.wrong .option-letter { background: var(--red-strong); border-color: var(--red-strong); color: #ffffff; }
+    .option-row.is-selected { background: var(--indigo-soft); border: 1px solid var(--indigo); color: var(--indigo); }
+    .option-row.is-selected .option-letter { background: var(--indigo-strong); border-color: var(--indigo-strong); color: #ffffff; }
+
+    .explanation { margin-top: 9px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.87rem; line-height: 1.45; border-left: 3px solid transparent; }
+    .explanation.correct { background: var(--green-soft); border-left-color: var(--green-strong); color: var(--text); }
+    .explanation.wrong { background: var(--red-soft); border-left-color: var(--red-strong); color: var(--text); }
+
+    .word-bank-card { position: sticky; top: 10px; z-index: 20; background: var(--surface); border: 1px solid var(--indigo); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .bank-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; }
+    .word-chip { appearance: none; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--indigo-soft); border: 1px solid var(--indigo); color: var(--indigo); cursor: grab; }
+    .word-chip.selected { background: var(--indigo-strong); color: #ffffff; }
+    .word-chip.used { opacity: 0.35; cursor: default; text-decoration: line-through; }
+
+    .drop-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 124px; min-height: 30px; padding: 2px 10px; margin: 0 4px; border-radius: 7px; border: 2px dashed var(--indigo); background: var(--bg-soft); color: var(--text-muted); font-size: 0.9rem; font-weight: 700; vertical-align: middle; cursor: pointer; }
+    .drop-slot.correct { border: 2px solid var(--green-strong); background: var(--green-soft); color: var(--green); cursor: default; }
+    .drop-slot.wrong { border: 2px solid var(--red-strong); background: var(--red-soft); color: var(--red); }
+
+    .fill-input { display: inline-block; width: 205px; max-width: 100%; padding: 4px 10px; margin: 0 4px; border-radius: 7px; border: 2px solid var(--indigo); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.92rem; font-weight: 700; vertical-align: middle; outline: none; }
+    .fill-input.is-correct { border-color: var(--green-strong); background: var(--green-soft); color: var(--green); }
+    .fill-input.is-wrong { border-color: var(--red-strong); background: var(--red-soft); color: var(--red); }
+
+    .completion-banner { margin-top: 16px; background: var(--green-soft); border: 1px solid var(--green-strong); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .completion-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .completion-sub { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* =========================================
+       Tab 6: True/False
+       ========================================= */
+    .tf-passage-card,
+    .tf-audio-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .tf-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .tf-card-title { font-size: 1.02rem; font-weight: 800; color: var(--text); }
+    .tf-illustration-wrap {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden;
+      border: 1px solid var(--border); background: linear-gradient(135deg, var(--indigo-soft), var(--amber-soft)); margin-bottom: 14px;
+    }
+    .tf-illustration-wrap svg { width: 100%; height: 100%; display: block; }
+    .tf-passage-text p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.68; margin-bottom: 10px; }
+    .tf-passage-text p:last-child { margin-bottom: 0; }
+    .tf-passage-text strong { color: var(--text); }
+
+    .audio-tabs-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .audio-tab-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-muted);
+      font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 8px 14px; border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .audio-tab-btn.active { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+    .tf-audio-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tf-transcript-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--bg-soft); border-left: 3px solid var(--teal); font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); font-style: italic;
+    }
+
+    .tf-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .tf-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; }
+    .tf-row.is-correct { border-color: var(--green-strong); background: var(--green-soft); }
+    .tf-row.is-wrong { border-color: var(--red-strong); background: var(--red-soft); }
+    .tf-statement { font-size: 0.94rem; font-weight: 600; color: var(--text); flex: 1 1 auto; }
+    .tf-slider-wrap { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tf-label { font-size: 0.74rem; font-weight: 900; color: var(--text-muted); user-select: none; }
+    .tf-track {
+      position: relative; width: 82px; height: 30px; border-radius: 999px; border: 1px solid var(--border);
+      background: linear-gradient(90deg, var(--red-soft), var(--bg-soft) 50%, var(--green-soft));
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; cursor: pointer;
+    }
+    .tf-seg { appearance: none; border: none; background: transparent; cursor: pointer; z-index: 1; }
+    .tf-thumb {
+      position: absolute; top: 3px; left: 28px; width: 24px; height: 22px; border-radius: 999px;
+      background: var(--text-muted); transition: transform 0.16s ease, background 0.16s ease; pointer-events: none;
+    }
+    .tf-track[data-val="false"] .tf-thumb { transform: translateX(-25px); background: var(--red-strong); }
+    .tf-track[data-val="true"] .tf-thumb { transform: translateX(25px); background: var(--green-strong); }
+    .tf-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+
+    /* =========================================
+       Tab 7: Useful Links
+       ========================================= */
+    .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .link-group-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+    .link-group-title { font-size: 0.96rem; font-weight: 800; color: var(--text); padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .link-item { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); text-decoration: none; transition: all 0.15s ease; }
+    .link-item:hover { border-color: var(--indigo); background: var(--surface-hover); transform: translateY(-1px); }
+    .link-item-name { font-size: 0.9rem; font-weight: 800; color: var(--indigo); }
+    .link-item-desc { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
+    .link-item-ua { font-size: 0.78rem; font-weight: 600; color: var(--teal); }
+
+    /* =========================================
+       Selection-based Ukrainian Translation Popover
+       ========================================= */
+    .selection-popover {
+      position: fixed; z-index: 95; max-width: 320px; min-width: 190px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--indigo);
+      border-radius: 12px; padding: 10px 13px; box-shadow: var(--shadow); font-size: 0.86rem;
+    }
+    .selection-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 800; color: var(--indigo); margin-bottom: 4px; word-break: break-word; }
+    .selection-popover-close { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 1rem; font-weight: 800; line-height: 1; cursor: pointer; padding: 0 3px; }
+    .selection-popover-ua { color: var(--text); font-weight: 600; line-height: 1.45; }
+
+    /* =========================================
+       Responsive Breakpoints
+       ========================================= */
+    @media (max-width: 1120px) {
+      .main-content { padding: 24px 20px 84px; }
+      .theme-float { top: auto; bottom: 16px; right: 16px; align-items: flex-end; }
+      .float-actions-row { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+      .links-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .app-layout { grid-template-columns: minmax(0, 1fr); }
+      .mobile-topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        position: sticky; top: 0; z-index: 45; background: var(--surface);
+        border-bottom: 1px solid var(--border); padding: 11px 14px;
+      }
+      .mobile-topbar-title { font-size: 0.94rem; font-weight: 800; color: var(--text); }
+      .sidebar { position: fixed; left: 0; top: 0; width: 280px; transform: translateX(-100%); transition: transform 0.2s ease; z-index: 60; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 50; }
+      .main-content { padding: 16px 12px 84px; }
+      .lesson-hover-popover { left: 16px; top: 152px; width: min(300px, calc(100vw - 32px)); }
+    }
+
+    @media (max-width: 680px) {
+      .cheatsheet-grid { grid-template-columns: 1fr; }
+      .options-list { padding-left: 0; }
+      .word-bank-card { position: static; }
+      .fill-input { width: 100%; margin: 6px 0; }
+      .tf-row { flex-direction: column; align-items: flex-start; }
+      .tf-slider-wrap { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Theme Toggle & Ask AI Controls -->
+  <div id="themeFloat" class="theme-float" aria-label="Floating controls">
+    <div class="float-actions-row">
+      <button id="themeToggleBtn" type="button" class="theme-pill" data-mode="light" aria-pressed="false">☀️ Light</button>
+      <button id="askAiBtn" type="button" class="theme-pill ai-pill" aria-expanded="false" aria-controls="askAiPopover">✨ Ask AI</button>
+    </div>
+
+    <div id="askAiPopover" class="ai-popover hidden" role="dialog" aria-label="Ask AI">
+      <div class="ai-popover-head">
+        <span class="ai-popover-title">Ask AI about Lesson 4</span>
+        <button id="askAiCloseBtn" type="button" class="ai-popover-close" aria-label="Close Ask AI">×</button>
+      </div>
+      <div class="ai-toolbar-row">
+        <button id="aiUseSelectionBtn" type="button" class="ai-mini-btn">Use selected text</button>
+        <div style="display:flex;gap:4px;">
+          <button id="aiLangUkBtn" type="button" class="ai-mini-btn active" data-lang="uk-UA">🎙️ UA</button>
+          <button id="aiLangEnBtn" type="button" class="ai-mini-btn" data-lang="en-US">🎙️ EN</button>
+        </div>
+      </div>
+      <textarea id="aiPromptInput" class="ai-prompt-input" placeholder="Select English text on the page, dictate with a mic, or type a question..."></textarea>
+      <div class="ai-provider-rows">
+        <div class="ai-provider-row">
+          <button id="askGeminiBtn" type="button" class="ai-provider-btn" data-url="https://gemini.google.com/app">Ask Gemini ↗</button>
+          <button id="micGeminiBtn" type="button" class="ai-mic-btn" data-target="gemini" aria-label="Dictate prompt for Gemini">🎙️ Mic</button>
+        </div>
+        <div class="ai-provider-row">
+          <button id="askGptBtn" type="button" class="ai-provider-btn" data-url="https://chatgpt.com/">Ask GPT ↗</button>
+          <button id="micGptBtn" type="button" class="ai-mic-btn" data-target="gpt" aria-label="Dictate prompt for GPT">🎙️ Mic</button>
+        </div>
+      </div>
+      <button id="aiCopyPromptBtn" type="button" class="ai-copy-btn">Copy prompt</button>
+      <div id="aiStatusText" class="ai-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Selection-based Ukrainian Translation Popover -->
+  <div id="selectionPopover" class="selection-popover hidden" role="tooltip" aria-live="polite">
+    <div class="selection-popover-head">
+      <span id="selectionSourceText">UA Translation</span>
+      <button id="selectionPopoverClose" type="button" class="selection-popover-close" aria-label="Close translation">×</button>
+    </div>
+    <div id="selectionTranslatedText" class="selection-popover-ua"></div>
+  </div>
+
+  <!-- Mobile Topbar & Backdrop -->
+  <div class="mobile-topbar">
+    <button id="mobileMenuBtn" type="button" class="btn">☰ Menu</button>
+    <div id="mobileActiveTitle" class="mobile-topbar-title">1. Grammar</div>
+  </div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <!-- Left Sticky Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Lesson navigation">
+      <div
+        id="lessonBrandCard"
+        class="sidebar-brand"
+        tabindex="0"
+        role="button"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="lessonHoverPopover"
+      >
+        <span class="sidebar-kicker">
+          <span>Lesson 4</span>
+          <span class="sidebar-kicker-arrow" aria-hidden="true">▾</span>
+        </span>
+        <div class="sidebar-title">Direct and Indirect Questions</div>
+      </div>
+
+      <div id="lessonHoverPopover" class="lesson-hover-popover hidden" role="menu" aria-label="All lessons">
+        <div class="lesson-popover-list">
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 1</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 2</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 3</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <a class="lesson-popover-item is-current" role="menuitem" href="./index.html" aria-current="page">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 4</span>
+              <span class="lesson-popover-name">Direct and Indirect Questions</span>
+            </div>
+            <span class="lesson-popover-status">current</span>
+          </a>
+          <a class="lesson-popover-item" role="menuitem" href="../lesson-5/index.html">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 5</span>
+              <span class="lesson-popover-name">Expressing Reasons, Causes, and Explanations</span>
+            </div>
+          </a>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 6</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming is-progress-test" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">📝 Progress Test 1–6</span>
+              <span class="lesson-popover-name">Review: Lessons 1–6</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 7</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 8</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 9</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 10</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 11</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming is-progress-test" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">📝 Progress Test 7–11</span>
+              <span class="lesson-popover-name">Review: Lessons 7–11</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+          <div class="lesson-popover-item is-upcoming" aria-disabled="true">
+            <div class="lesson-popover-text">
+              <span class="lesson-popover-code">Lesson 12</span>
+              <span class="lesson-popover-name">Lesson title</span>
+            </div>
+            <span class="lesson-popover-status">soon</span>
+          </div>
+        </div>
+        <div class="lesson-popover-divider" role="separator"></div>
+        <a class="lesson-popover-home" role="menuitem" href="../../index.html">← All lessons (Home)</a>
+      </div>
+
+      <div>
+        <div class="sidebar-label">Sections</div>
+        <nav class="tabs-nav">
+          <button id="tabBtnGrammar" type="button" class="tab-btn active">📘 1. Grammar</button>
+          <button id="tabBtnVocab" type="button" class="tab-btn">📖 2. Vocabulary</button>
+          <button id="tabBtnTest1" type="button" class="tab-btn">✅ 3. Test 1: Choice</button>
+          <button id="tabBtnTest2" type="button" class="tab-btn">🧩 4. Test 2: Word Bank</button>
+          <button id="tabBtnTest3" type="button" class="tab-btn">✍️ 5. Test 3: Fill-in</button>
+          <button id="tabBtnTrueFalse" type="button" class="tab-btn">🎚️ 6. True/False</button>
+          <button id="tabBtnLinks" type="button" class="tab-btn">🔗 7. Useful Links</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        Select any English text to see its Ukrainian translation.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- TAB 1: GRAMMAR -->
+        <section id="panelGrammar">
+          <div class="grammar-toolbar">
+            <div class="instruction-bar" style="margin-bottom:0;flex:1 1 320px;">
+              <span id="grammarIntroText">Direct and Indirect Questions: word order, subject questions, and polite clauses.</span>
+            </div>
+            <div class="lang-toggle" role="group" aria-label="Grammar language">
+              <button id="langEnBtn" type="button" class="lang-btn active">EN</button>
+              <button id="langUaBtn" type="button" class="lang-btn">UA</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="grammar-table">
+                <thead>
+                  <tr>
+                    <th id="thWord">Pattern / phrase</th>
+                    <th id="thForm">Type</th>
+                    <th id="thExample">Rule &amp; example</th>
+                  </tr>
+                </thead>
+                <tbody id="grammarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card cheatsheet">
+            <h2 id="cheatsheetTitle" class="cheatsheet-title">Quick reference</h2>
+            <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
+          </div>
+
+          <div class="cta-row">
+            <button id="goToVocabBtn" type="button" class="btn btn-primary">Go to Vocabulary →</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: VOCABULARY -->
+        <section id="panelVocab" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">VOCABULARY</div>
+            <div class="section-banner-sub">Relationships phrases · EN / UA</div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="stats-row" style="margin-bottom:0;">
+              <a class="btn btn-teal" href="../../vocab-trainer.html?lesson=4">Learn vocabulary →</a>
+              <button id="vocabToggleExamplesBtn" type="button" class="btn">Hide examples</button>
+            </div>
+          </div>
+
+          <div id="vocabList"></div>
+
+          <div class="cta-row">
+            <button id="goToTest1FromVocabBtn" type="button" class="btn btn-teal">Go to Test 1 →</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: TEST 1 (PURE GRAMMAR) -->
+        <section id="panelTest1" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">TEST 1 · MULTIPLE CHOICE</div>
+            <div class="section-banner-sub">Grammar only · 3 sets</div>
+          </div>
+          <div class="instruction-bar">Choose A, B, C, or D for each question, then click <strong>Check answers</strong> at the bottom.</div>
+          <div class="controls-panel">
+            <div class="stats-row">
+              <div class="score-group">
+                <span class="stat-pill">Set: <strong id="t1SetLabel">1</strong> / 3</span>
+                <span class="stat-pill">Answered: <strong id="t1Answered">0</strong> / 10</span>
+                <span class="stat-pill">Correct: <strong id="t1Score">0</strong> / 10</span>
+              </div>
+              <div class="btn-group">
+                <button id="t1ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t1ResetBtn" type="button" class="btn">Reset test</button>
+              </div>
+            </div>
+            <div class="progress-track"><div id="t1ProgressBar" class="progress-fill"></div></div>
+          </div>
+          <div id="t1QuestionsList" class="questions-list"></div>
+          <div class="tf-actions">
+            <span class="stat-pill">Score: <strong id="t1BottomScore">0</strong> / 10</span>
+            <div class="btn-group">
+              <button id="t1CheckBtn" type="button" class="btn btn-primary">Check answers</button>
+              <button id="t1ResetBottomBtn" type="button" class="btn">Reset test</button>
+            </div>
+          </div>
+          <div id="t1CompletionBanner" class="completion-banner hidden">
+            <div>
+              <div class="completion-title">Test 1 completed!</div>
+              <div id="t1CompletionText" class="completion-sub"></div>
+            </div>
+            <button id="goToTest2Btn" type="button" class="btn btn-teal">Go to Test 2 →</button>
+          </div>
+        </section>
+
+        <!-- TAB 4: TEST 2 (WORD BANK) -->
+        <section id="panelTest2" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">TEST 2 · WORD BANK</div>
+            <div class="section-banner-sub">Drag or click · 3 sets</div>
+          </div>
+          <div class="instruction-bar">Drag a phrase from the word bank into a blank, or click a phrase and then click a blank.</div>
+          <div class="controls-panel">
+            <div class="stats-row">
+              <div class="score-group">
+                <span class="stat-pill">Set: <strong id="t2SetLabel">1</strong> / 3</span>
+                <span class="stat-pill">Correct: <strong id="t2Score">0</strong> / 7</span>
+              </div>
+              <div class="btn-group">
+                <button id="t2ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t2ResetBtn" type="button" class="btn">Reset test</button>
+              </div>
+            </div>
+            <div class="progress-track"><div id="t2ProgressBar" class="progress-fill"></div></div>
+          </div>
+          <div class="word-bank-card">
+            <div class="bank-title">Word bank</div>
+            <div id="t2WordBank" class="word-bank"></div>
+          </div>
+          <div id="t2QuestionsList"></div>
+          <div id="t2CompletionBanner" class="completion-banner hidden">
+            <div>
+              <div class="completion-title">All 7 blanks are correct!</div>
+              <div class="completion-sub">Continue to Test 3.</div>
+            </div>
+            <button id="goToTest3Btn" type="button" class="btn btn-teal">Go to Test 3 →</button>
+          </div>
+        </section>
+
+        <!-- TAB 5: TEST 3 (FILL-IN) -->
+        <section id="panelTest3" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">TEST 3 · FILL-IN</div>
+            <div class="section-banner-sub">Manual typing · 3 sets</div>
+          </div>
+          <div class="instruction-bar">Type the missing indirect-question clause or starter, then click <strong>Check answers</strong> at the bottom.</div>
+          <div class="controls-panel">
+            <div class="stats-row">
+              <div class="score-group">
+                <span class="stat-pill">Set: <strong id="t3SetLabel">1</strong> / 3</span>
+                <span class="stat-pill">Answered: <strong id="t3Checked">0</strong> / 10</span>
+                <span class="stat-pill">Correct: <strong id="t3Score">0</strong> / 10</span>
+              </div>
+              <div class="btn-group">
+                <button id="t3ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t3ResetBtn" type="button" class="btn">Reset test</button>
+              </div>
+            </div>
+            <div class="progress-track"><div id="t3ProgressBar" class="progress-fill"></div></div>
+          </div>
+          <div id="t3QuestionsList"></div>
+          <div class="tf-actions">
+            <span class="stat-pill">Score: <strong id="t3BottomScore">0</strong> / 10</span>
+            <div class="btn-group">
+              <button id="t3CheckBtn" type="button" class="btn btn-primary">Check answers</button>
+              <button id="t3ResetBottomBtn" type="button" class="btn">Reset test</button>
+            </div>
+          </div>
+          <div id="t3CompletionBanner" class="completion-banner hidden">
+            <div>
+              <div class="completion-title">Test 3 completed!</div>
+              <div id="t3CompletionText" class="completion-sub"></div>
+            </div>
+            <button id="goToTfBtn" type="button" class="btn btn-teal">Go to True/False →</button>
+          </div>
+        </section>
+
+        <!-- TAB 6: TRUE/FALSE -->
+        <section id="panelTrueFalse" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">TRUE / FALSE</div>
+            <div class="section-banner-sub">Part 1 Reading + Part 2 Listening (Audio A &amp; B) · 18 statements</div>
+          </div>
+
+          <div class="tf-passage-card">
+            <div class="tf-card-head">
+              <div class="tf-card-title">📖 Part 1 — Reading: How Maya and Daniel Found Their Rhythm</div>
+              <span class="stat-pill">Reading: <strong id="tfReadingScore">0</strong> / 6</span>
+            </div>
+
+            <div class="tf-illustration-wrap" role="img" aria-label="Cozy coffee shop illustration showing Maya and Daniel smiling and talking over coffee">
+              <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cafeWall" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96" />
+                    <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.92" />
+                  </linearGradient>
+                  <linearGradient id="windowSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bae6fd" />
+                    <stop offset="100%" stop-color="#fef3c7" />
+                  </linearGradient>
+                  <linearGradient id="woodTable" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#92400e" />
+                    <stop offset="50%" stop-color="#b45309" />
+                    <stop offset="100%" stop-color="#92400e" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="800" height="450" fill="url(#cafeWall)" />
+                <path d="M 190 290 L 190 120 A 210 110 0 0 1 610 120 L 610 290 Z" fill="url(#windowSky)" stroke="#94a3b8" stroke-width="6" />
+                <line x1="400" y1="10" x2="400" y2="290" stroke="#94a3b8" stroke-width="4" />
+                <line x1="190" y1="185" x2="610" y2="185" stroke="#94a3b8" stroke-width="4" />
+                <circle cx="280" cy="215" r="48" fill="#86efac" opacity="0.82" />
+                <circle cx="340" cy="225" r="36" fill="#4ade80" opacity="0.72" />
+                <circle cx="520" cy="215" r="52" fill="#86efac" opacity="0.82" />
+                <circle cx="465" cy="230" r="32" fill="#2dd4bf" opacity="0.62" />
+                <line x1="250" y1="0" x2="250" y2="75" stroke="#475569" stroke-width="3" />
+                <path d="M 225 75 Q 250 48 275 75 Z" fill="#f59e0b" />
+                <circle cx="250" cy="80" r="10" fill="#fef08a" />
+                <line x1="550" y1="0" x2="550" y2="75" stroke="#475569" stroke-width="3" />
+                <path d="M 525 75 Q 550 48 575 75 Z" fill="#f59e0b" />
+                <circle cx="550" cy="80" r="10" fill="#fef08a" />
+                <rect x="72" y="308" width="56" height="58" rx="8" fill="#0d9488" />
+                <ellipse cx="100" cy="285" rx="22" ry="38" fill="#10b981" transform="rotate(-18 100 285)" />
+                <ellipse cx="112" cy="288" rx="18" ry="34" fill="#059669" transform="rotate(20 112 288)" />
+                <rect x="676" y="314" width="48" height="52" rx="8" fill="#d97706" />
+                <ellipse cx="700" cy="292" rx="18" ry="32" fill="#10b981" transform="rotate(-12 700 292)" />
+                <ellipse cx="688" cy="296" rx="15" ry="28" fill="#059669" transform="rotate(18 688 296)" />
+                <rect x="650" y="160" width="110" height="10" rx="4" fill="#78350f" />
+                <rect x="662" y="120" width="16" height="40" rx="2" fill="#4f46e5" />
+                <rect x="681" y="128" width="14" height="32" rx="2" fill="#0d9488" />
+                <rect x="698" y="114" width="18" height="46" rx="2" fill="#d97706" />
+                <rect x="0" y="355" width="800" height="95" fill="#cbd5e1" opacity="0.55" />
+                <ellipse cx="290" cy="300" rx="44" ry="52" fill="#4f46e5" />
+                <circle cx="290" cy="215" r="34" fill="#fde68a" />
+                <path d="M 254 218 Q 256 172 292 174 Q 328 176 326 218 Q 312 192 286 196 Q 266 198 254 218 Z" fill="#451a03" />
+                <circle cx="299" cy="210" r="3" fill="#0f172a" />
+                <circle cx="312" cy="210" r="3" fill="#0f172a" />
+                <path d="M 297 224 Q 306 233 315 223" fill="none" stroke="#991b1b" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="510" cy="302" rx="46" ry="54" fill="#0d9488" />
+                <circle cx="510" cy="210" r="35" fill="#fed7aa" />
+                <path d="M 476 205 Q 484 166 520 170 Q 544 173 544 205 Q 528 188 504 188 Q 484 190 476 205 Z" fill="#1e293b" />
+                <circle cx="490" cy="206" r="3" fill="#0f172a" />
+                <circle cx="503" cy="206" r="3" fill="#0f172a" />
+                <path d="M 488 220 Q 497 229 506 219" fill="none" stroke="#7c2d12" stroke-width="3" stroke-linecap="round" />
+                <rect x="255" y="310" width="290" height="22" rx="10" fill="url(#woodTable)" />
+                <rect x="386" y="332" width="28" height="106" fill="#78350f" />
+                <ellipse cx="400" cy="436" rx="72" ry="12" fill="#451a03" opacity="0.85" />
+                <rect x="328" y="280" width="32" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                <path d="M 360 288 Q 371 288 371 296 Q 371 304 360 304" fill="none" stroke="#cbd5e1" stroke-width="3" />
+                <path d="M 338 272 Q 333 260 340 248" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+                <rect x="440" y="280" width="32" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                <path d="M 440 288 Q 429 288 429 296 Q 429 304 440 304" fill="none" stroke="#cbd5e1" stroke-width="3" />
+                <path d="M 456 272 Q 461 260 454 248" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+                <path d="M 400 185 C 400 175 384 170 384 182 C 384 192 400 202 400 202 C 400 202 416 192 416 182 C 416 170 400 175 400 185 Z" fill="#f43f5e" opacity="0.82" />
+              </svg>
+            </div>
+
+            <div class="tf-passage-text">
+              <p>When Maya first spotted Daniel at a neighborhood bookshop during a rainy Saturday afternoon, it was definitely not <strong>love at first sight</strong>. She was busy searching for an architecture guide, and he was quietly organizing travel essays near the window. Neither of them said a word that day. A few weeks later, however, a mutual friend casually asked whether Maya knew that Daniel had developed a quiet <strong>crush</strong> on her after seeing her sketches at a local workshop.</p>
+              <p>At first, their friends laughed because the two seemed like complete opposites. Maya loved spontaneous weekend trips and crowded cafés, while Daniel preferred quiet evenings, detailed schedules, and long walks in the park. Nobody thought they looked like <strong>the ones</strong> for each other. Still, curiosity pushed Maya to invite him for coffee near the square.</p>
+              <p>Over several months of Friday afternoon conversations, something unexpected happened. Maya slowly <strong>fell for</strong> Daniel’s calm honesty, dry humor, and the way he remembered tiny details from earlier talks. Before the year ended, she realized she was completely <strong>head over heels in love</strong>. Of course, their relationship was never free of friction. Whenever work deadlines piled up, they argued about travel budgets or how to spend holidays. Yet instead of holding grudges, they always talked things through and managed to <strong>kiss and make up</strong> before going to sleep.</p>
+              <p>Today, people often ask them whether a lasting relationship depends on luck or daily effort. Maya smiles and explains that the secret is staying curious and asking thoughtful questions. Most of the time, the two of them are <strong>on the same page</strong> about their future goals, and that steady trust has built a <strong>deep connection</strong> that neither of them takes for granted.</p>
+            </div>
+          </div>
+
+          <div id="tfReadingList" class="tf-list"></div>
+
+          <div class="tf-audio-card">
+            <div class="tf-card-head">
+              <div class="tf-card-title">🎧 Part 2 — Listening (Audio A / B)</div>
+              <span class="stat-pill">Audio (<span id="tfActiveAudioLabel">A</span>): <strong id="tfActiveAudioScore">0</strong> / 6</span>
+            </div>
+
+            <div class="audio-tabs-row" role="tablist" aria-label="Listening recordings">
+              <button id="audioTabABtn" type="button" class="audio-tab-btn active" role="tab" aria-selected="true">Recording A</button>
+              <button id="audioTabBBtn" type="button" class="audio-tab-btn" role="tab" aria-selected="false">Recording B</button>
+            </div>
+
+            <div id="audioPanelA">
+              <div class="tf-audio-controls">
+                <button id="playAudioABtn" type="button" class="btn btn-teal">▶ Play recording</button>
+                <button id="toggleTranscriptABtn" type="button" class="btn">Show transcript</button>
+              </div>
+              <div id="transcriptABox" class="tf-transcript-box hidden">
+                “People always ask how I met my partner, and I still laugh when I remember that Tuesday evening at the neighborhood book club. I honestly did not believe in love at first sight, so I never expected anything romantic to happen. Still, he was my quiet crush after the very first discussion because he asked thoughtful questions and listened carefully. Because I was nervous, I avoided direct questions and politely asked, ‘Could you tell me if you enjoyed the ending?’ That tiny conversation turned into coffee every weekend. Over the next few months, I slowly fell for his humor and kindness, and we built a deep connection that feels effortless today.”
+              </div>
+              <div id="tfAudioAList" class="tf-list" style="margin-top:12px;"></div>
+            </div>
+
+            <div id="audioPanelB" class="hidden">
+              <div class="tf-audio-controls">
+                <button id="playAudioBBtn" type="button" class="btn btn-teal">▶ Play recording</button>
+                <button id="toggleTranscriptBBtn" type="button" class="btn">Show transcript</button>
+              </div>
+              <div id="transcriptBBox" class="tf-transcript-box hidden">
+                “Last Friday my partner and I had a frustrating disagreement while planning our weekend trip. I had already booked a hotel near the coast, and she suddenly asked, ‘Why didn’t you tell me you preferred the mountains?’ Honestly, we were both tired after work and started talking over each other. Instead of making the argument worse, we decided to take a short walk and cool off for thirty minutes. When we came back, we sat down with tea and made sure we were on the same page about the budget and the drive. We always manage to kiss and make up quickly because we genuinely feel like the ones for each other.”
+              </div>
+              <div id="tfAudioBList" class="tf-list" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div class="tf-actions">
+            <span class="stat-pill">Total Score: <strong id="tfTotalScore">0</strong> / 18</span>
+            <div class="btn-group">
+              <button id="tfReadingCheckBtn" type="button" class="btn btn-primary">Check all</button>
+              <button id="tfReadingResetBtn" type="button" class="btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button id="goToLinksBtn" type="button" class="btn btn-teal">Go to Useful Links →</button>
+          </div>
+        </section>
+
+        <!-- TAB 7: USEFUL LINKS -->
+        <section id="panelUsefulLinks" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">USEFUL LINKS</div>
+            <div class="section-banner-sub">External practice · EN / UA</div>
+          </div>
+          <div class="links-grid">
+            <div class="link-group-card">
+              <div class="link-group-title">🎯 Direct &amp; Indirect Questions</div>
+              <a class="link-item" href="https://test-english.com/grammar-points/b2/indirect-questions/" target="_blank" rel="noopener noreferrer">
+                <span class="link-item-name">Test-English: Indirect Questions ↗</span>
+                <span class="link-item-desc">B2 rules and exercises on indirect questions and word order.</span>
+                <span class="link-item-ua">Правила та вправи B2 на непрямі запитання</span>
+              </a>
+              <a class="link-item" href="https://dictionary.cambridge.org/grammar/british-grammar/questions-question-words-and-types" target="_blank" rel="noopener noreferrer">
+                <span class="link-item-name">Cambridge Grammar: Questions ↗</span>
+                <span class="link-item-desc">Subject questions, negative questions, and polite phrasing.</span>
+                <span class="link-item-ua">Запитання до підмета, заперечні та ввічливі форми</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      /* =========================================
+         Lesson Data
+         ========================================= */
+      const grammarRows = [
+        { word: "Direct word order", formType: "clause", formEn: "Question", formUa: "Пряме питання", example: "(wh- +) auxiliary/modal + subject + verb — <strong>Have you told</strong> her?", expEn: "Invert auxiliary/modal and subject in standard direct questions.", expUa: "У стандартних прямих питаннях допоміжне/модальне дієслово стоїть перед підметом." },
+        { word: "Subject questions", formType: "clause", formEn: "Affirmative verb", formUa: "Ствердна форма", example: "Who <strong>loves</strong> her? (NOT <em>Who does love her?</em>)", expEn: "No do/does/did when who/what is the subject.", expUa: "Без do/does/did, коли who або what є підметом." },
+        { word: "Negative questions", formType: "clause", formEn: "Surprise / check", formUa: "Здивування", example: "Why <strong>didn't</strong> you tell him you were there?", expEn: "Expresses surprise or invites confirmation.", expUa: "Виражає здивування або очікування підтвердження." },
+        { word: "Indirect word order", formType: "noun", formEn: "Statement order", formUa: "Порядок розповідного", example: "Could you tell me <strong>how much she loves</strong> him?", expEn: "Keep subject + verb order inside the indirect clause.", expUa: "Усередині непрямого питання зберігається порядок підмет + присудок." },
+        { word: "if / whether", formType: "noun", formEn: "Yes/No indirect", formUa: "Без питального слова", example: "Do you know <strong>whether</strong> they are home now?", expEn: "Introduces yes/no indirect questions.", expUa: "Вводять непрямі питання без питального слова." },
+        { word: "Question mark rule", formType: "noun", formEn: "Punctuation", formUa: "Пунктуація", example: "<strong>Do</strong> you mind asking if he is married? / I wonder whether he is married.", expEn: "Punctuation depends on the introductory clause.", expUa: "Знак питання залежить від вступної частини." }
+      ];
+
+      const vocabData = [
+        { id: "kiss-make-up", phrase: "kiss and make up", definition: "stop being angry and reconcile after a fight", ua: "помиритися після сварки", example: "Oh, we do argue! But we always kiss and make up." },
+        { id: "fall-for", phrase: "fall for", definition: "start having strong romantic feelings for someone", ua: "закохатися", example: "Over time, I really fell for him." },
+        { id: "head-over-heels", phrase: "head over heels in love", definition: "deeply and passionately in love", ua: "по вуха закоханий", example: "Before the year ended, she was head over heels in love." },
+        { id: "same-page", phrase: "on the same page", definition: "in agreement and sharing the same understanding", ua: "на одній хвилі", example: "Are you two on the same page about the plan?" },
+        { id: "love-at-first-sight", phrase: "love at first sight", definition: "instant romantic attraction on first meeting", ua: "кохання з першого погляду", example: "Was it love at first sight?" },
+        { id: "crush", phrase: "crush", definition: "strong, often early liking for someone", ua: "симпатія, закоханість", example: "Was he your crush right away?" },
+        { id: "the-ones", phrase: "the ones", definition: "people who are ideally suited for each other", ua: "ті самі (ідеальна пара)", example: "We didn't look like the ones for each other." },
+        { id: "deep-connection", phrase: "deep connection", definition: "close emotional bond and mutual trust", ua: "глибокий зв'язок", example: "Now they have a deep connection." }
+      ];
+
+      const test1Pool = [
+        [
+          { id: 1, question: "Could you tell me where ___?", options: ["she lives", "does she live", "lives she", "did she live"], answer: "she lives", explanation: "Indirect questions use statement word order." },
+          { id: 2, question: "Who ___ the book club last week?", options: ["organized", "did organize", "does organize", "organize"], answer: "organized", explanation: "Subject questions use affirmative verb form." },
+          { id: 3, question: "Do you know ___ they are coming tonight?", options: ["whether", "who", "whom", "whose"], answer: "whether", explanation: "Use if/whether for yes/no indirect questions." },
+          { id: 4, question: "Why ___ you call me earlier?", options: ["didn't", "don't you", "weren't", "haven't"], answer: "didn't", explanation: "Negative past question for surprise." },
+          { id: 5, question: "I wonder what time ___.", options: ["the train leaves", "does the train leave", "leaves the train", "did leave"], answer: "the train leaves", explanation: "No auxiliary inversion after 'I wonder'." },
+          { id: 6, question: "___ me asking if he is married?", options: ["Do you mind", "I wonder", "Can you tell", "I'd like to know"], answer: "Do you mind", explanation: "Polite question lead-in takes a question mark." },
+          { id: 7, question: "Can you explain why ___ late?", options: ["they were", "were they", "did they be", "are they"], answer: "they were", explanation: "Indirect question keeps statement order." },
+          { id: 8, question: "What ___ on the table?", options: ["happened", "did happen", "was happen", "happen"], answer: "happened", explanation: "Subject question with 'what'." },
+          { id: 9, question: "I would like to know ___ you need help.", options: ["if", "who", "which", "whose"], answer: "if", explanation: "Use if/whether before a yes/no clause." },
+          { id: 10, question: "Have you any idea ___?", options: ["where he went", "where did he go", "went he where", "does he go"], answer: "where he went", explanation: "Statement order inside indirect question." }
+        ],
+        [
+          { id: 1, question: "Do you know what ___ about the trip?", options: ["Daniel thinks", "does Daniel think", "thinks Daniel", "did Daniel think"], answer: "Daniel thinks", explanation: "Indirect questions keep subject + verb order." },
+          { id: 2, question: "Who ___ that email?", options: ["sent", "did send", "does send", "send"], answer: "sent", explanation: "Subject questions do not use 'did'." },
+          { id: 3, question: "Could you tell me ___ the café is open?", options: ["whether", "what", "whence", "whom"], answer: "whether", explanation: "Use whether/if for yes/no indirect questions." },
+          { id: 4, question: "Aren't you going to ask ___?", options: ["what happened", "what did happen", "happened what", "does happen"], answer: "what happened", explanation: "Subject question stays affirmative inside the clause." },
+          { id: 5, question: "I'm not sure how long ___.", options: ["the meeting lasts", "does the meeting last", "lasts the meeting", "did last"], answer: "the meeting lasts", explanation: "Statement word order after 'I'm not sure'." },
+          { id: 6, question: "Do you happen to know ___?", options: ["who she met", "who did she meet", "met she who", "does she meet"], answer: "who she met", explanation: "Object indirect question uses statement order." },
+          { id: 7, question: "Why ___ tell him the truth?", options: ["didn't you", "you didn't", "weren't you", "did you not to"], answer: "didn't you", explanation: "Direct negative question inverts auxiliary and subject." },
+          { id: 8, question: "Tell me ___ you agree.", options: ["if", "who", "what", "whose"], answer: "if", explanation: "Conditional/yes-no indirect clause uses if/whether." },
+          { id: 9, question: "I wonder ___.", options: ["why they left early", "why did they leave early", "why leave they", "why left they"], answer: "why they left early", explanation: "No inversion after 'I wonder'." },
+          { id: 10, question: "Do you mind ___ the window?", options: ["closing", "close", "to close", "closed"], answer: "closing", explanation: "'Mind' is followed by a gerund (-ing)." }
+        ],
+        [
+          { id: 1, question: "Could you let me know when ___?", options: ["they arrive", "do they arrive", "arrive they", "did they arrive"], answer: "they arrive", explanation: "Indirect clause keeps statement order." },
+          { id: 2, question: "Which team ___ the match?", options: ["won", "did win", "does win", "win"], answer: "won", explanation: "Subject question uses affirmative past tense." },
+          { id: 3, question: "I can't remember ___ I locked the door.", options: ["whether", "who", "whom", "whose"], answer: "whether", explanation: "Use whether/if for yes/no indirect questions." },
+          { id: 4, question: "Didn't she say ___?", options: ["she would be late", "would she be late", "she will be late?", "was she late"], answer: "she would be late", explanation: "Indirect clause uses statement order." },
+          { id: 5, question: "Do you know how much ___?", options: ["this ticket costs", "does this ticket cost", "costs this ticket", "did cost"], answer: "this ticket costs", explanation: "Statement order inside indirect question." },
+          { id: 6, question: "Would you mind ___ me a hand?", options: ["giving", "give", "to give", "given"], answer: "giving", explanation: "'Would you mind' takes -ing." },
+          { id: 7, question: "Please tell me where ___.", options: ["the keys are", "are the keys", "be the keys", "do the keys"], answer: "the keys are", explanation: "Subject + verb inside indirect question." },
+          { id: 8, question: "Who ___ you that advice?", options: ["gave", "did give", "does give", "give"], answer: "gave", explanation: "Affirmative verb in subject question." },
+          { id: 9, question: "I'd like to know ___.", options: ["if he is available", "is he available", "if is he available", "whether he is?"], answer: "if he is available", explanation: "Statement word order after 'if'." },
+          { id: 10, question: "Why ___ join us for coffee?", options: ["don't you", "you don't", "aren't you", "do you not"], answer: "don't you", explanation: "Direct negative suggestion/question." }
+        ]
+      ];
+
+      const test2Pool = [
+        [
+          { id: 1, before: "Could you tell me ", after: " she is coming?", answer: "whether" },
+          { id: 2, before: "Do you know ", after: "?", answer: "where he lives" },
+          { id: 3, before: "I ", after: " what they decided.", answer: "wonder" },
+          { id: 4, before: "Do you have any ", after: " when it starts?", answer: "idea" },
+          { id: 5, before: "Who ", after: " the meeting?", answer: "organized" },
+          { id: 6, before: "Why ", after: " you tell him?", answer: "didn't" },
+          { id: 7, before: "Do you ", after: " me asking?", answer: "mind" }
+        ],
+        [
+          { id: 1, before: "I'm not sure ", after: " they agree.", answer: "whether" },
+          { id: 2, before: "Can you explain ", after: "?", answer: "where he lives" },
+          { id: 3, before: "We ", after: " why the train was late.", answer: "wonder" },
+          { id: 4, before: "Have you any ", after: " who called?", answer: "idea" },
+          { id: 5, before: "Which team ", after: " the meeting?", answer: "organized" },
+          { id: 6, before: "Why ", after: " you tell him?", answer: "didn't" },
+          { id: 7, before: "Would you ", after: " me asking?", answer: "mind" }
+        ],
+        [
+          { id: 1, before: "Tell me ", after: " he can join us.", answer: "whether" },
+          { id: 2, before: "Nobody knows ", after: "?", answer: "where he lives" },
+          { id: 3, before: "I often ", after: " how they met.", answer: "wonder" },
+          { id: 4, before: "Do you have an ", after: " when it starts?", answer: "idea" },
+          { id: 5, before: "Who actually ", after: " the meeting?", answer: "organized" },
+          { id: 6, before: "Why ", after: " you tell him?", answer: "didn't" },
+          { id: 7, before: "Do you ", after: " me asking?", answer: "mind" }
+        ]
+      ];
+
+      const test3Pool = [
+        [
+          { id: 1, before: "Could you tell me where ", after: "?", answer: "he lives" },
+          { id: 2, before: "Do you know ", after: " she is coming?", answer: "if" },
+          { id: 3, before: "I ", after: " what they decided.", answer: "wonder" },
+          { id: 4, before: "Do you have any ", after: " when it starts?", answer: "idea" },
+          { id: 5, before: "I would like to know ", after: " he is married.", answer: "whether" },
+          { id: 6, before: "Do you ", after: " me asking?", answer: "mind" },
+          { id: 7, before: "Who ", after: " the project?", answer: "led" },
+          { id: 8, before: "Why ", after: " you call earlier?", answer: "didn't" },
+          { id: 9, before: "Can you tell me how much ", after: "?", answer: "it costs" },
+          { id: 10, before: "I'm not sure when ", after: ".", answer: "they arrive" }
+        ],
+        [
+          { id: 1, before: "Could you explain where ", after: "?", answer: "she works" },
+          { id: 2, before: "Do you know ", after: " they are ready?", answer: "whether" },
+          { id: 3, before: "We ", after: " who sent the note.", answer: "wonder" },
+          { id: 4, before: "Have you any ", after: " where the café is?", answer: "idea" },
+          { id: 5, before: "I'd like to know ", after: " it rains tomorrow.", answer: "if" },
+          { id: 6, before: "Would you ", after: " waiting a minute?", answer: "mind" },
+          { id: 7, before: "Who ", after: " the invitation?", answer: "wrote" },
+          { id: 8, before: "Why ", after: " you stay?", answer: "didn't" },
+          { id: 9, before: "Do you know how long ", after: "?", answer: "it takes" },
+          { id: 10, before: "Tell me what ", after: ".", answer: "he said" }
+        ],
+        [
+          { id: 1, before: "Please tell me where ", after: "?", answer: "they live" },
+          { id: 2, before: "Do you know ", after: " he accepted?", answer: "if" },
+          { id: 3, before: "I ", after: " why she smiled.", answer: "wonder" },
+          { id: 4, before: "Do you have any ", after: " who won?", answer: "idea" },
+          { id: 5, before: "I would like to know ", after: " they can come.", answer: "whether" },
+          { id: 6, before: "Do you ", after: " repeating that?", answer: "mind" },
+          { id: 7, before: "Who ", after: " the tickets?", answer: "booked" },
+          { id: 8, before: "Why ", after: " you tell her?", answer: "didn't" },
+          { id: 9, before: "Can you check what time ", after: "?", answer: "it opens" },
+          { id: 10, before: "I'm not sure why ", after: ".", answer: "they left" }
+        ]
+      ];
+
+      const tfReadingItems = [
+        { id: "r1", text: "1. Maya felt it was love at first sight when she saw Daniel at the bookshop.", answer: "false" },
+        { id: "r2", text: "2. A mutual friend mentioned that Daniel had a quiet crush on Maya.", answer: "true" },
+        { id: "r3", text: "3. Friends immediately thought Maya and Daniel looked like the ones for each other.", answer: "false" },
+        { id: "r4", text: "4. Maya eventually fell for Daniel and became head over heels in love.", answer: "true" },
+        { id: "r5", text: "5. They never argue and refuse to kiss and make up.", answer: "false" },
+        { id: "r6", text: "6. They are usually on the same page and share a deep connection.", answer: "true" }
+      ];
+
+      const tfAudioAItems = [
+        { id: "a1", text: "1. The speaker believed in love at first sight at the book club.", answer: "false" },
+        { id: "a2", text: "2. He was her quiet crush after the first discussion.", answer: "true" },
+        { id: "a3", text: "3. She asked a direct, blunt question about the ending.", answer: "false" },
+        { id: "a4", text: "4. She used an indirect polite question starting with 'Could you tell me'.", answer: "true" },
+        { id: "a5", text: "5. They stopped meeting after one coffee.", answer: "false" },
+        { id: "a6", text: "6. They built a deep connection over time.", answer: "true" }
+      ];
+
+      const tfAudioBItems = [
+        { id: "b1", text: "1. They had a disagreement while planning a weekend trip.", answer: "true" },
+        { id: "b2", text: "2. She asked a negative question about the mountains.", answer: "true" },
+        { id: "b3", text: "3. They argued for three hours without taking a break.", answer: "false" },
+        { id: "b4", text: "4. They took a walk to cool off for thirty minutes.", answer: "true" },
+        { id: "b5", text: "5. They disagreed completely on the budget and drive.", answer: "false" },
+        { id: "b6", text: "6. They always kiss and make up quickly.", answer: "true" }
+      ];
+
+      const localUaDict = {
+        "kiss and make up": "помиритися після сварки",
+        "fall for": "закохатися",
+        "head over heels in love": "по вуха закоханий",
+        "on the same page": "на одній хвилі",
+        "love at first sight": "кохання з першого погляду",
+        "crush": "симпатія, закоханість",
+        "the ones": "ті самі (ідеальна пара)",
+        "deep connection": "глибокий зв'язок",
+        "whether": "чи, чи не",
+        "indirect questions": "непрямі запитання",
+        "subject questions": "запитання до підмета"
+      };
+
+      function normalizeAnswer(str) {
+        return String(str || "").toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ").trim();
+      }
+
+      /* =========================================
+         Sidebar, Lesson Popover & Tab Navigation
+         ========================================= */
+      const sidebarEl = document.getElementById("sidebar");
+      const backdropEl = document.getElementById("sidebarBackdrop");
+      const mobileActiveTitle = document.getElementById("mobileActiveTitle");
+      const lessonBrandCard = document.getElementById("lessonBrandCard");
+      const lessonHoverPopover = document.getElementById("lessonHoverPopover");
+      let lessonPopoverTimer = null;
+
+      function openLessonPopover() {
+        clearTimeout(lessonPopoverTimer);
+        lessonHoverPopover.classList.remove("hidden");
+        lessonBrandCard.classList.add("is-open");
+        lessonBrandCard.setAttribute("aria-expanded", "true");
+      }
+
+      function scheduleCloseLessonPopover(delay) {
+        clearTimeout(lessonPopoverTimer);
+        lessonPopoverTimer = setTimeout(function () {
+          lessonHoverPopover.classList.add("hidden");
+          lessonBrandCard.classList.remove("is-open");
+          lessonBrandCard.setAttribute("aria-expanded", "false");
+        }, delay || 120);
+      }
+
+      lessonBrandCard.addEventListener("mouseenter", openLessonPopover);
+      lessonBrandCard.addEventListener("focus", openLessonPopover);
+      lessonBrandCard.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (lessonHoverPopover.classList.contains("hidden")) openLessonPopover();
+        else scheduleCloseLessonPopover(0);
+      });
+      lessonBrandCard.addEventListener("mouseleave", function () { scheduleCloseLessonPopover(140); });
+      lessonHoverPopover.addEventListener("mouseenter", openLessonPopover);
+      lessonHoverPopover.addEventListener("mouseleave", function () { scheduleCloseLessonPopover(120); });
+
+      const tabs = {
+        grammar: { title: "1. Grammar", btn: document.getElementById("tabBtnGrammar"), panel: document.getElementById("panelGrammar") },
+        vocab: { title: "2. Vocabulary", btn: document.getElementById("tabBtnVocab"), panel: document.getElementById("panelVocab") },
+        test1: { title: "3. Test 1: Choice", btn: document.getElementById("tabBtnTest1"), panel: document.getElementById("panelTest1") },
+        test2: { title: "4. Test 2: Word Bank", btn: document.getElementById("tabBtnTest2"), panel: document.getElementById("panelTest2") },
+        test3: { title: "5. Test 3: Fill-in", btn: document.getElementById("tabBtnTest3"), panel: document.getElementById("panelTest3") },
+        truefalse: { title: "6. True/False", btn: document.getElementById("tabBtnTrueFalse"), panel: document.getElementById("panelTrueFalse") },
+        links: { title: "7. Useful Links", btn: document.getElementById("tabBtnLinks"), panel: document.getElementById("panelUsefulLinks") }
+      };
+
+      function stopSpeech() { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {} }
+      function closeSidebar() { sidebarEl.classList.remove("open"); backdropEl.classList.remove("open"); }
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () { sidebarEl.classList.toggle("open"); backdropEl.classList.toggle("open"); });
+      backdropEl.addEventListener("click", closeSidebar);
+
+      const selectionPopoverEl = document.getElementById("selectionPopover");
+
+      function switchTab(name) {
+        if (!tabs[name]) return;
+        stopSpeech();
+        resetAudioButtons();
+        scheduleCloseLessonPopover(0);
+        selectionPopoverEl.classList.add("hidden");
+        Object.keys(tabs).forEach(function (k) {
+          tabs[k].panel.classList.toggle("hidden", k !== name);
+          tabs[k].btn.classList.toggle("active", k === name);
+        });
+        mobileActiveTitle.textContent = tabs[name].title;
+        closeSidebar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      Object.keys(tabs).forEach(function (k) { tabs[k].btn.addEventListener("click", function () { switchTab(k); }); });
+      document.getElementById("goToVocabBtn").addEventListener("click", function () { switchTab("vocab"); });
+      document.getElementById("goToTest1FromVocabBtn").addEventListener("click", function () { switchTab("test1"); });
+      document.getElementById("goToTest2Btn").addEventListener("click", function () { switchTab("test2"); });
+      document.getElementById("goToTest3Btn").addEventListener("click", function () { switchTab("test3"); });
+      document.getElementById("goToTfBtn").addEventListener("click", function () { switchTab("truefalse"); });
+      document.getElementById("goToLinksBtn").addEventListener("click", function () { switchTab("links"); });
+
+      /* =========================================
+         Theme Toggle (localStorage: lesson4_theme)
+         ========================================= */
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      let currentTheme = "light";
+      function applyTheme(mode) {
+        currentTheme = mode === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        themeToggleBtn.setAttribute("data-mode", currentTheme);
+        themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "dark"));
+        themeToggleBtn.textContent = currentTheme === "dark" ? "🌙 Dark" : "☀️ Light";
+        try { localStorage.setItem("lesson4_theme", currentTheme); } catch (_) {}
+      }
+      themeToggleBtn.addEventListener("click", function () { applyTheme(currentTheme === "dark" ? "light" : "dark"); });
+      try { applyTheme(localStorage.getItem("lesson4_theme") || "light"); } catch (_) { applyTheme("light"); }
+
+      /* =========================================
+         Ask AI Popover
+         ========================================= */
+      const askAiBtn = document.getElementById("askAiBtn");
+      const askAiPopover = document.getElementById("askAiPopover");
+      const aiPromptInput = document.getElementById("aiPromptInput");
+      const aiStatusText = document.getElementById("aiStatusText");
+      let speechLang = "uk-UA", recognition = null, activeMicTarget = null;
+
+      function setAskAiOpen(open) {
+        askAiPopover.classList.toggle("hidden", !open);
+        askAiBtn.setAttribute("aria-expanded", String(open));
+        if (!open && recognition) { try { recognition.stop(); } catch (_) {} activeMicTarget = null; }
+      }
+      askAiBtn.addEventListener("click", function (e) { e.stopPropagation(); setAskAiOpen(askAiPopover.classList.contains("hidden")); });
+      document.getElementById("askAiCloseBtn").addEventListener("click", function () { setAskAiOpen(false); });
+      document.getElementById("aiUseSelectionBtn").addEventListener("click", function () {
+        const sel = window.getSelection ? String(window.getSelection().toString() || "").trim() : "";
+        if (sel) aiPromptInput.value = "Explain this from Lesson 4 (Direct & Indirect Questions): \"" + sel + "\"";
+      });
+      document.getElementById("aiLangUkBtn").addEventListener("click", function () { speechLang = "uk-UA"; document.getElementById("aiLangUkBtn").classList.add("active"); document.getElementById("aiLangEnBtn").classList.remove("active"); });
+      document.getElementById("aiLangEnBtn").addEventListener("click", function () { speechLang = "en-US"; document.getElementById("aiLangEnBtn").classList.add("active"); document.getElementById("aiLangUkBtn").classList.remove("active"); });
+
+      function startDictation(target) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { aiStatusText.textContent = "Voice input not supported."; return; }
+        if (activeMicTarget === target) { try { recognition.stop(); } catch (_) {} activeMicTarget = null; return; }
+        recognition = new SR(); recognition.lang = speechLang; activeMicTarget = target;
+        aiStatusText.textContent = "Listening (" + speechLang + ")...";
+        recognition.onresult = function (e) { aiPromptInput.value = (aiPromptInput.value + " " + e.results[0][0].transcript).trim(); };
+        recognition.onend = function () { activeMicTarget = null; aiStatusText.textContent = "Ready."; };
+        recognition.start();
+      }
+      document.getElementById("micGeminiBtn").addEventListener("click", function () { startDictation("gemini"); });
+      document.getElementById("micGptBtn").addEventListener("click", function () { startDictation("gpt"); });
+      function launchAi(name, url) {
+        const text = (aiPromptInput.value || "").trim() || "Explain direct vs indirect questions with 2 examples.";
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        window.open(url, "_blank", "noopener,noreferrer");
+        aiStatusText.textContent = "Copied & opening " + name + "...";
+      }
+      document.getElementById("askGeminiBtn").addEventListener("click", function () { launchAi("Gemini", "https://gemini.google.com/app"); });
+      document.getElementById("askGptBtn").addEventListener("click", function () { launchAi("GPT", "https://chatgpt.com/"); });
+      document.getElementById("aiCopyPromptBtn").addEventListener("click", function () {
+        if (navigator.clipboard && aiPromptInput.value.trim()) navigator.clipboard.writeText(aiPromptInput.value.trim());
+        aiStatusText.textContent = "Copied.";
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!askAiPopover.classList.contains("hidden") && !askAiPopover.contains(e.target) && !askAiBtn.contains(e.target)) {
+          setAskAiOpen(false);
+        }
+        if (!lessonHoverPopover.classList.contains("hidden") && !lessonHoverPopover.contains(e.target) && !lessonBrandCard.contains(e.target)) {
+          scheduleCloseLessonPopover(0);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          setAskAiOpen(false);
+          scheduleCloseLessonPopover(0);
+          selectionPopoverEl.classList.add("hidden");
+        }
+      });
+
+      /* =========================================
+         Tab 1: Grammar
+         ========================================= */
+      let grammarLang = "en";
+      function renderGrammar() {
+        const isUa = grammarLang === "ua";
+        document.getElementById("langEnBtn").classList.toggle("active", !isUa);
+        document.getElementById("langUaBtn").classList.toggle("active", isUa);
+        document.getElementById("grammarIntroText").textContent = isUa
+          ? "Прямі та непрямі запитання: порядок слів, запитання до підмета та ввічливі форми."
+          : "Direct and Indirect Questions: word order, subject questions, and polite clauses.";
+        document.getElementById("grammarTableBody").innerHTML = grammarRows.map(function (r) {
+          return "<tr><td class='grammar-word'>" + r.word + "</td><td><span class='form-pill " + (r.formType === "noun" ? "form-noun" : "form-clause") + "'>" + (isUa ? r.formUa : r.formEn) + "</span></td><td class='grammar-example'>" + r.example + "<div class='grammar-note'>" + (isUa ? r.expUa : r.expEn) + "</div></td></tr>";
+        }).join("");
+        const boxes = isUa
+          ? [
+              ["cs-indigo", "Прямі запитання", "(Wh-) + допоміжне/модальне + підмет + дієслово."],
+              ["cs-amber", "Запитання до підмета", "Who loves her? (без does/did)."],
+              ["cs-teal", "Непрямі запитання", "Вступна фраза + підмет + дієслово; if/whether."],
+              ["cs-green", "Знак питання", "Залежить від вступної фрази (Do you mind... ?)."]
+            ]
+          : [
+              ["cs-indigo", "Direct questions", "(Wh-) + auxiliary/modal + subject + main verb."],
+              ["cs-amber", "Subject questions", "Who loves her? (NO does/did)."],
+              ["cs-teal", "Indirect questions", "Intro phrase + subject + verb; use if/whether."],
+              ["cs-green", "Punctuation", "Depends on intro phrase (Do you mind... ?)."]
+            ];
+        document.getElementById("cheatsheetGrid").innerHTML = boxes.map(function (b) {
+          return "<div class='cs-box'><span class='cs-label " + b[0] + "'>" + b[1] + "</span><p class='cs-text'>" + b[2] + "</p></div>";
+        }).join("");
+      }
+      document.getElementById("langEnBtn").addEventListener("click", function () { grammarLang = "en"; renderGrammar(); });
+      document.getElementById("langUaBtn").addEventListener("click", function () { grammarLang = "ua"; renderGrammar(); });
+
+      /* =========================================
+         Tab 2: Vocabulary
+         ========================================= */
+      let hideVocabExamples = false;
+      try { if (localStorage.getItem("lesson4_hide_vocab_examples") === "1") hideVocabExamples = true; } catch (_) {}
+
+      function renderVocab() {
+        const toggleExBtn = document.getElementById("vocabToggleExamplesBtn");
+        toggleExBtn.textContent = hideVocabExamples ? "Show examples" : "Hide examples";
+        toggleExBtn.classList.toggle("btn-filter-active", hideVocabExamples);
+
+        const list = document.getElementById("vocabList");
+        list.innerHTML = "";
+        const wrap = document.createElement("div");
+        wrap.className = "vocab-compact-card";
+
+        vocabData.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "vocab-row";
+
+          const main = document.createElement("div");
+          main.className = "vocab-inline-main";
+          main.innerHTML = "<span class='vocab-phrase'>" + item.phrase + "</span><span class='vocab-def'>— " + item.definition + "</span><span class='vocab-ua'>" + item.ua + "</span>";
+
+          const actions = document.createElement("div");
+          actions.className = "vocab-inline-actions";
+          const statusEl = document.createElement("span");
+          statusEl.className = "vocab-status";
+
+          const audioBtn = document.createElement("button");
+          audioBtn.type = "button";
+          audioBtn.className = "audio-btn";
+          audioBtn.textContent = "🔊";
+          audioBtn.setAttribute("aria-label", "Play example for " + item.phrase);
+          audioBtn.addEventListener("click", function () {
+            stopSpeech();
+            if (!("speechSynthesis" in window)) { statusEl.textContent = "Audio unavailable."; return; }
+            const u = new SpeechSynthesisUtterance(item.example);
+            u.lang = "en-US"; u.rate = 0.95;
+            audioBtn.classList.add("speaking"); statusEl.textContent = "Playing...";
+            u.onend = function () { audioBtn.classList.remove("speaking"); statusEl.textContent = ""; };
+            u.onerror = function () { audioBtn.classList.remove("speaking"); statusEl.textContent = ""; };
+            window.speechSynthesis.speak(u);
+          });
+
+          actions.appendChild(statusEl);
+          actions.appendChild(audioBtn);
+          row.appendChild(main);
+          row.appendChild(actions);
+          wrap.appendChild(row);
+
+          if (!hideVocabExamples) {
+            const ex = document.createElement("div");
+            ex.className = "vocab-inline-example";
+            ex.textContent = item.example;
+            wrap.appendChild(ex);
+          }
+        });
+        list.appendChild(wrap);
+      }
+
+      document.getElementById("vocabToggleExamplesBtn").addEventListener("click", function () {
+        hideVocabExamples = !hideVocabExamples;
+        try { localStorage.setItem("lesson4_hide_vocab_examples", hideVocabExamples ? "1" : "0"); } catch (_) {}
+        renderVocab();
+      });
+
+      /* =========================================
+         Tab 3: Test 1 (Pure Grammar · 3 Sets)
+         ========================================= */
+      let t1Set = 0, t1Answers = {}, t1Checked = false;
+      function renderTest1() {
+        const data = test1Pool[t1Set];
+        document.getElementById("t1SetLabel").textContent = String(t1Set + 1);
+        const answered = Object.keys(t1Answers).length;
+        let correct = 0;
+        if (t1Checked) {
+          data.forEach(function (q) { if (t1Answers[q.id] === q.answer) correct += 1; });
+        }
+        document.getElementById("t1Answered").textContent = String(answered);
+        document.getElementById("t1Score").textContent = t1Checked ? String(correct) : "0";
+        document.getElementById("t1BottomScore").textContent = t1Checked ? String(correct) : "0";
+        document.getElementById("t1ProgressBar").style.width = String((answered / data.length) * 100) + "%";
+
+        const list = document.getElementById("t1QuestionsList"); list.innerHTML = "";
+        data.forEach(function (q) {
+          const choice = t1Answers[q.id], isAns = Boolean(choice), isOk = choice === q.answer;
+          const card = document.createElement("div");
+          card.className = "question-card" + (t1Checked && isAns ? (isOk ? " is-correct" : " is-wrong") : "");
+          card.innerHTML = "<div class='q-header'><div class='q-num'>" + q.id + "</div><div class='q-text'>" + q.question + "</div></div>";
+          const opts = document.createElement("div"); opts.className = "options-list";
+          q.options.forEach(function (opt, idx) {
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "option-row";
+            btn.innerHTML = "<span class='option-letter'>" + ["A", "B", "C", "D"][idx] + "</span><span>" + opt + "</span>";
+            if (t1Checked) {
+              btn.disabled = true;
+              if (opt === q.answer) btn.classList.add("correct");
+              else if (opt === choice) btn.classList.add("wrong");
+            } else {
+              if (opt === choice) btn.classList.add("is-selected");
+              btn.addEventListener("click", function () { t1Answers[q.id] = opt; renderTest1(); });
+            }
+            opts.appendChild(btn);
+          });
+          card.appendChild(opts);
+          if (t1Checked) {
+            const exp = document.createElement("div");
+            exp.className = "explanation " + (isOk ? "correct" : "wrong");
+            exp.textContent = (isOk ? "Correct! " : "Answer: " + q.answer + ". ") + q.explanation;
+            card.appendChild(exp);
+          }
+          list.appendChild(card);
+        });
+        document.getElementById("t1CompletionBanner").classList.toggle("hidden", !t1Checked);
+        document.getElementById("t1CompletionText").textContent = "Score: " + correct + " / " + data.length;
+      }
+      function resetTest1() { t1Answers = {}; t1Checked = false; renderTest1(); }
+      document.getElementById("t1CheckBtn").addEventListener("click", function () { t1Checked = true; renderTest1(); });
+      document.getElementById("t1ChangeBtn").addEventListener("click", function () { t1Set = (t1Set + 1) % test1Pool.length; resetTest1(); });
+      document.getElementById("t1ResetBtn").addEventListener("click", resetTest1);
+      document.getElementById("t1ResetBottomBtn").addEventListener("click", resetTest1);
+
+      /* =========================================
+         Tab 4: Test 2 (Word Bank · Merged Card · 3 Sets)
+         ========================================= */
+      const t2BankWords = ["whether", "where he lives", "wonder", "idea", "organized", "didn't", "mind"];
+      let t2Set = 0, t2Slots = {}, selectedWord = null, draggedWord = null;
+
+      function renderTest2() {
+        const data = test2Pool[t2Set];
+        document.getElementById("t2SetLabel").textContent = String(t2Set + 1);
+        let correct = 0;
+        data.forEach(function (q) { if (t2Slots[q.id] && t2Slots[q.id].correct) correct += 1; });
+        document.getElementById("t2Score").textContent = String(correct);
+        document.getElementById("t2ProgressBar").style.width = String((correct / data.length) * 100) + "%";
+
+        const bank = document.getElementById("t2WordBank");
+        bank.innerHTML = "";
+        t2BankWords.forEach(function (w) {
+          const used = Object.keys(t2Slots).some(function (id) { return t2Slots[id].correct && t2Slots[id].word === w; });
+          const chip = document.createElement("button"); chip.type = "button"; chip.className = "word-chip"; chip.textContent = w;
+          if (used) { chip.classList.add("used"); chip.disabled = true; }
+          else {
+            chip.draggable = true;
+            if (selectedWord === w) chip.classList.add("selected");
+            chip.addEventListener("click", function () { selectedWord = selectedWord === w ? null : w; renderTest2(); });
+            chip.addEventListener("dragstart", function (e) { draggedWord = w; selectedWord = w; if (e.dataTransfer) e.dataTransfer.setData("text/plain", w); });
+          }
+          bank.appendChild(chip);
+        });
+        const list = document.getElementById("t2QuestionsList"); list.innerHTML = "";
+        const mergedCard = document.createElement("div"); mergedCard.className = "merged-questions-card";
+        data.forEach(function (q) {
+          const st = t2Slots[q.id];
+          const row = document.createElement("div"); row.className = "merged-question-row" + (st ? (st.correct ? " is-correct" : " is-wrong") : "");
+          const header = document.createElement("div"); header.className = "q-header"; header.style.marginBottom = "0"; header.innerHTML = "<div class='q-num'>" + q.id + "</div>";
+          const wrap = document.createElement("div"); wrap.className = "q-text";
+          wrap.appendChild(document.createTextNode(q.before));
+          const slot = document.createElement("span"); slot.className = "drop-slot" + (st ? (st.correct ? " correct" : " wrong") : "");
+          slot.textContent = st ? st.word : "___";
+          function place(word) { if (!word || (st && st.correct)) return; t2Slots[q.id] = { word: word, correct: word === q.answer }; selectedWord = null; draggedWord = null; renderTest2(); }
+          slot.addEventListener("click", function () { if (selectedWord) place(selectedWord); });
+          slot.addEventListener("dragover", function (e) { e.preventDefault(); });
+          slot.addEventListener("drop", function (e) { e.preventDefault(); place(draggedWord || (e.dataTransfer && e.dataTransfer.getData("text/plain"))); });
+          wrap.appendChild(slot); wrap.appendChild(document.createTextNode(q.after));
+          header.appendChild(wrap); row.appendChild(header); mergedCard.appendChild(row);
+        });
+        list.appendChild(mergedCard);
+        document.getElementById("t2CompletionBanner").classList.toggle("hidden", correct !== data.length);
+      }
+      function resetTest2() { t2Slots = {}; selectedWord = null; draggedWord = null; renderTest2(); }
+      document.getElementById("t2ChangeBtn").addEventListener("click", function () { t2Set = (t2Set + 1) % test2Pool.length; resetTest2(); });
+      document.getElementById("t2ResetBtn").addEventListener("click", resetTest2);
+
+      /* =========================================
+         Tab 5: Test 3 (Fill-in · Merged Card · 3 Sets · 10 Items)
+         ========================================= */
+      let t3Set = 0, t3Values = {}, t3Checked = false;
+      function updateTest3Stats() {
+        const data = test3Pool[t3Set];
+        let filled = 0, correct = 0;
+        data.forEach(function (q) {
+          if (normalizeAnswer(t3Values[q.id])) filled += 1;
+          if (t3Checked && normalizeAnswer(t3Values[q.id]) === normalizeAnswer(q.answer)) correct += 1;
+        });
+        document.getElementById("t3Checked").textContent = String(filled);
+        document.getElementById("t3Score").textContent = t3Checked ? String(correct) : "0";
+        document.getElementById("t3BottomScore").textContent = t3Checked ? String(correct) : "0";
+        document.getElementById("t3ProgressBar").style.width = String((filled / data.length) * 100) + "%";
+        return correct;
+      }
+      function renderTest3() {
+        const data = test3Pool[t3Set];
+        document.getElementById("t3SetLabel").textContent = String(t3Set + 1);
+        const correct = updateTest3Stats();
+        const list = document.getElementById("t3QuestionsList"); list.innerHTML = "";
+        const mergedCard = document.createElement("div"); mergedCard.className = "merged-questions-card";
+        data.forEach(function (q) {
+          const val = t3Values[q.id] || "", isOk = t3Checked && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const row = document.createElement("div");
+          row.className = "merged-question-row" + (t3Checked ? (isOk ? " is-correct" : " is-wrong") : "");
+          const header = document.createElement("div"); header.className = "q-header"; header.style.marginBottom = (t3Checked && !isOk) ? "8px" : "0"; header.innerHTML = "<div class='q-num'>" + q.id + "</div>";
+          const wrap = document.createElement("div"); wrap.className = "q-text";
+          wrap.appendChild(document.createTextNode(q.before));
+          const inp = document.createElement("input"); inp.type = "text";
+          inp.className = "fill-input" + (t3Checked ? (isOk ? " is-correct" : " is-wrong") : "");
+          inp.value = val; inp.placeholder = "type here";
+          inp.disabled = t3Checked;
+          inp.addEventListener("input", function () { t3Values[q.id] = inp.value; updateTest3Stats(); });
+          wrap.appendChild(inp); wrap.appendChild(document.createTextNode(q.after));
+          header.appendChild(wrap); row.appendChild(header);
+          if (t3Checked && !isOk) { const exp = document.createElement("div"); exp.className = "explanation wrong"; exp.textContent = "Answer: " + q.answer; row.appendChild(exp); }
+          mergedCard.appendChild(row);
+        });
+        list.appendChild(mergedCard);
+        document.getElementById("t3CompletionBanner").classList.toggle("hidden", !t3Checked);
+        document.getElementById("t3CompletionText").textContent = "Score: " + correct + " / " + data.length;
+      }
+      function resetTest3() { t3Values = {}; t3Checked = false; renderTest3(); }
+      document.getElementById("t3CheckBtn").addEventListener("click", function () { t3Checked = true; renderTest3(); });
+      document.getElementById("t3ChangeBtn").addEventListener("click", function () { t3Set = (t3Set + 1) % test3Pool.length; resetTest3(); });
+      document.getElementById("t3ResetBtn").addEventListener("click", resetTest3);
+      document.getElementById("t3ResetBottomBtn").addEventListener("click", resetTest3);
+
+      /* =========================================
+         Tab 6: True/False (Reading + Audio A & B)
+         ========================================= */
+      let tfState = {}, tfChecked = false, activeAudioTab = "A", playingAudioKey = null;
+
+      function resetAudioButtons() {
+        playingAudioKey = null;
+        const btnA = document.getElementById("playAudioABtn");
+        const btnB = document.getElementById("playAudioBBtn");
+        if (btnA) btnA.textContent = "▶ Play recording";
+        if (btnB) btnB.textContent = "▶ Play recording";
+      }
+
+      function renderTfGroup(items, containerId) {
+        const list = document.getElementById(containerId);
+        list.innerHTML = "";
+        let score = 0;
+        items.forEach(function (item) {
+          const val = tfState[item.id] || "neutral";
+          const row = document.createElement("div"); row.className = "tf-row";
+          if (tfChecked && val !== "neutral") { if (val === item.answer) { row.classList.add("is-correct"); score += 1; } else row.classList.add("is-wrong"); }
+          const stmt = document.createElement("div"); stmt.className = "tf-statement"; stmt.textContent = item.text;
+          const wrap = document.createElement("div"); wrap.className = "tf-slider-wrap";
+          const lblFalse = document.createElement("span"); lblFalse.className = "tf-label"; lblFalse.textContent = "FALSE";
+          const track = document.createElement("div"); track.className = "tf-track"; track.setAttribute("data-val", val);
+          track.innerHTML = "<div class='tf-thumb'></div>";
+          ["false", "neutral", "true"].forEach(function (m) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tf-seg";
+            b.setAttribute("aria-label", item.text + " — " + m);
+            b.addEventListener("click", function () { tfState[item.id] = m; renderTf(); });
+            track.appendChild(b);
+          });
+          const lblTrue = document.createElement("span"); lblTrue.className = "tf-label"; lblTrue.textContent = "TRUE";
+          wrap.appendChild(lblFalse); wrap.appendChild(track); wrap.appendChild(lblTrue);
+          row.appendChild(stmt); row.appendChild(wrap); list.appendChild(row);
+        });
+        return score;
+      }
+      function renderTf() {
+        const sRead = renderTfGroup(tfReadingItems, "tfReadingList");
+        const sA = renderTfGroup(tfAudioAItems, "tfAudioAList");
+        const sB = renderTfGroup(tfAudioBItems, "tfAudioBList");
+        document.getElementById("tfReadingScore").textContent = String(sRead);
+        document.getElementById("tfActiveAudioLabel").textContent = activeAudioTab;
+        document.getElementById("tfActiveAudioScore").textContent = String(activeAudioTab === "A" ? sA : sB);
+        document.getElementById("tfTotalScore").textContent = String(sRead + sA + sB);
+      }
+      function switchAudioTab(key) {
+        activeAudioTab = key;
+        stopSpeech();
+        resetAudioButtons();
+        const isA = key === "A";
+        document.getElementById("audioTabABtn").classList.toggle("active", isA);
+        document.getElementById("audioTabABtn").setAttribute("aria-selected", String(isA));
+        document.getElementById("audioTabBBtn").classList.toggle("active", !isA);
+        document.getElementById("audioTabBBtn").setAttribute("aria-selected", String(!isA));
+        document.getElementById("audioPanelA").classList.toggle("hidden", !isA);
+        document.getElementById("audioPanelB").classList.toggle("hidden", isA);
+        renderTf();
+      }
+      document.getElementById("audioTabABtn").addEventListener("click", function () { switchAudioTab("A"); });
+      document.getElementById("audioTabBBtn").addEventListener("click", function () { switchAudioTab("B"); });
+      function playAudioRecording(key, text, btnEl) {
+        const wasPlaying = playingAudioKey === key;
+        stopSpeech();
+        resetAudioButtons();
+        if (wasPlaying) return;
+        playingAudioKey = key;
+        btnEl.textContent = "⏹ Stop";
+        if ("speechSynthesis" in window) {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US"; utter.rate = 0.95;
+          utter.onend = function () { resetAudioButtons(); };
+          utter.onerror = function () { resetAudioButtons(); };
+          window.speechSynthesis.speak(utter);
+        }
+      }
+      document.getElementById("playAudioABtn").addEventListener("click", function () { playAudioRecording("A", document.getElementById("transcriptABox").textContent.trim(), this); });
+      document.getElementById("playAudioBBtn").addEventListener("click", function () { playAudioRecording("B", document.getElementById("transcriptBBox").textContent.trim(), this); });
+      document.getElementById("toggleTranscriptABtn").addEventListener("click", function () {
+        const isHidden = document.getElementById("transcriptABox").classList.toggle("hidden");
+        this.textContent = isHidden ? "Show transcript" : "Hide transcript";
+      });
+      document.getElementById("toggleTranscriptBBtn").addEventListener("click", function () {
+        const isHidden = document.getElementById("transcriptBBox").classList.toggle("hidden");
+        this.textContent = isHidden ? "Show transcript" : "Hide transcript";
+      });
+      document.getElementById("tfReadingCheckBtn").addEventListener("click", function () { tfChecked = true; renderTf(); });
+      document.getElementById("tfReadingResetBtn").addEventListener("click", function () { tfState = {}; tfChecked = false; renderTf(); });
+
+      /* =========================================
+         Selection-based Ukrainian Translation
+         ========================================= */
+      document.getElementById("selectionPopoverClose").addEventListener("click", function () { selectionPopoverEl.classList.add("hidden"); });
+      document.addEventListener("mouseup", function (e) {
+        if (selectionPopoverEl.contains(e.target) || askAiPopover.contains(e.target)) return;
+        const selObj = window.getSelection ? window.getSelection() : null;
+        const sel = selObj ? String(selObj.toString() || "").trim() : "";
+        if (!sel || sel.length > 100 || !/[A-Za-z]/.test(sel) || !selObj || selObj.rangeCount === 0) {
+          selectionPopoverEl.classList.add("hidden");
+          return;
+        }
+        let rect;
+        try { rect = selObj.getRangeAt(0).getBoundingClientRect(); } catch (_) { return; }
+        document.getElementById("selectionSourceText").textContent = sel;
+        selectionPopoverEl.style.left = Math.min(window.innerWidth - 320, Math.max(12, rect.left)) + "px";
+        selectionPopoverEl.style.top = Math.min(window.innerHeight - 100, Math.max(12, rect.bottom + 8)) + "px";
+        selectionPopoverEl.classList.remove("hidden");
+        const localHit = localUaDict[normalizeAnswer(sel)];
+        if (localHit) { document.getElementById("selectionTranslatedText").textContent = localHit; return; }
+        document.getElementById("selectionTranslatedText").textContent = "Translating...";
+        fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(sel) + "&langpair=en|uk")
+          .then(function (r) { return r.json(); })
+          .then(function (d) { document.getElementById("selectionTranslatedText").textContent = (d && d.responseData && d.responseData.translatedText) || "Unavailable"; })
+          .catch(function () { document.getElementById("selectionTranslatedText").textContent = "Offline"; });
+      });
+
+      renderGrammar();
+      renderVocab();
+      renderTest1();
+      renderTest2();
+      renderTest3();
+      renderTf();
+    });
+  </script>
+</body>
+</html>
