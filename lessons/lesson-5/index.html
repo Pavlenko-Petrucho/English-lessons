@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lesson 5 — Expressing Reasons, Causes, and Explanations</title>
   <style>
-    /* =====================================================================
-       Theme Tokens (Light-mode-first with Dark mode support)
-       ===================================================================== */
     :root, :root[data-theme="light"] {
       --bg: #f8fafc;
       --bg-soft: #f1f5f9;
@@ -33,7 +30,6 @@
       --radius-sm: 9px;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
-
     :root[data-theme="dark"] {
       --bg: #0b1120;
       --bg-soft: #111827;
@@ -48,7 +44,7 @@
       --teal: #2dd4bf;
       --teal-soft: rgba(45, 212, 191, 0.14);
       --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-soft: rgba(251, 191, 66, 0.14);
       --green: #34d399;
       --green-strong: #10b981;
       --green-soft: rgba(16, 185, 129, 0.16);
@@ -57,239 +53,91 @@
       --red-soft: rgba(239, 68, 68, 0.16);
       --shadow: 0 12px 30px rgba(2, 6, 23, 0.44);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top right, var(--indigo-soft), transparent 36%),
-        radial-gradient(circle at top left, var(--teal-soft), transparent 30%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, var(--indigo-soft), transparent 36%), radial-gradient(circle at top left, var(--teal-soft), transparent 30%), var(--bg);
+      color: var(--text); line-height: 1.5; min-height: 100vh; overflow-x: hidden;
     }
-
-    /* =====================================================================
-       Layout & Sidebar
-       ===================================================================== */
-    .app-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
-
-    .sidebar {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      z-index: 40;
-      overflow-y: auto;
-    }
-
+    .app-layout { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { position: sticky; top: 0; height: 100vh; width: 224px; background: var(--surface); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 16px; z-index: 40; overflow-y: auto; }
     .sidebar-brand {
-      position: relative;
-      padding: 14px 15px;
-      border-radius: var(--radius);
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative; padding: 14px 15px; border-radius: var(--radius); background: var(--bg-soft);
+      border: 1px solid var(--border); cursor: pointer; outline: none; transition: border-color 0.15s ease, background 0.15s ease;
     }
-
-    .sidebar-brand:hover,
-    .sidebar-brand:focus-visible,
-    .sidebar-brand.is-open {
-      border-color: var(--indigo);
-      background: var(--surface-hover);
-    }
-
+    .sidebar-brand:hover, .sidebar-brand:focus-visible, .sidebar-brand.is-open { border-color: var(--indigo); background: var(--surface-hover); }
     .sidebar-kicker {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.96rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--teal);
-      margin-bottom: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 12px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.96rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 6px 12px;
     }
-
     .sidebar-kicker-arrow { font-size: 0.8rem; color: var(--teal); line-height: 1; }
     .sidebar-title { font-size: 0.96rem; font-weight: 800; color: var(--text); line-height: 1.3; letter-spacing: -0.01em; }
-
-    /* Lesson 4-style Hover/Click Dropdown Popover */
     .lesson-hover-popover {
-      position: fixed;
-      top: 24px;
-      left: 288px;
-      width: 320px;
-      max-width: calc(100vw - 32px);
-      max-height: 440px;
-      background: var(--surface);
-      border: 1.5px solid var(--indigo);
-      border-radius: 14px;
-      padding: 10px;
-      box-shadow: var(--shadow);
-      z-index: 85;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      position: fixed; top: 24px; left: 240px; width: 328px; max-width: calc(100vw - 32px); max-height: 620px;
+      background: var(--surface); border: 1.5px solid var(--indigo); border-radius: 14px; padding: 10px;
+      box-shadow: var(--shadow); z-index: 85; display: flex; flex-direction: column; overflow: hidden;
     }
-
     .lesson-popover-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding-right: 4px;
-      flex: 1 1 auto;
-      min-height: 0;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
+      display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overscroll-behavior: contain;
+      padding-right: 4px; flex: 1 1 auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
     }
-
-    .lesson-popover-list::-webkit-scrollbar { width: 5px; }
-    .lesson-popover-list::-webkit-scrollbar-track { background: transparent; }
-    .lesson-popover-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
-    .lesson-popover-list::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
     .lesson-popover-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--text);
-      transition: background 0.14s ease, color 0.14s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px;
+      border-radius: 10px; text-decoration: none; color: var(--text); transition: background 0.14s ease, color 0.14s ease;
     }
-
     .lesson-popover-item:hover { background: var(--surface-hover); }
     .lesson-popover-item.is-current { background: var(--indigo-soft); color: var(--indigo); }
     .lesson-popover-item.is-upcoming { opacity: 0.55; cursor: default; pointer-events: none; }
-
-    .lesson-popover-item.is-progress-test {
-      border: 1px dashed var(--teal);
-      background: var(--teal-soft);
-      opacity: 0.72;
-      margin: 2px 0;
-    }
-
+    .lesson-popover-item.is-progress-test { border: 1px dashed var(--teal); background: var(--teal-soft); opacity: 0.78; margin: 2px 0; }
     .lesson-popover-item.is-progress-test .lesson-popover-code { color: var(--teal); }
     .lesson-popover-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .lesson-popover-code { font-size: 0.88rem; font-weight: 800; color: inherit; }
     .lesson-popover-name { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); line-height: 1.25; }
     .lesson-popover-item.is-current .lesson-popover-name { color: var(--indigo); }
-
     .lesson-popover-status { flex-shrink: 0; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
     .lesson-popover-item.is-current .lesson-popover-status { font-weight: 800; color: var(--indigo); }
-
     .lesson-popover-divider { height: 1px; background: var(--border); margin: 8px 4px 6px; flex-shrink: 0; }
-
     .lesson-popover-home {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--teal);
-      flex-shrink: 0;
-      transition: background 0.14s ease;
+      display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px;
+      text-decoration: none; font-size: 0.88rem; font-weight: 800; color: var(--teal); flex-shrink: 0;
     }
-
     .lesson-popover-home:hover { background: var(--teal-soft); }
-
     .sidebar-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 0 8px; margin-bottom: 6px; }
     .tabs-nav { display: flex; flex-direction: column; gap: 5px; }
-
     .tab-btn {
-      appearance: none;
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 10px 13px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 9px;
+      appearance: none; width: 100%; border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 13px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: all 0.15s ease; text-align: left; display: flex; align-items: center; gap: 9px;
     }
-
     .tab-btn:hover { color: var(--text); background: var(--surface-hover); border-color: var(--border); }
     .tab-btn.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-strong)); color: #ffffff; border-color: transparent; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28); }
-
     .sidebar-footer { margin-top: auto; padding: 11px 13px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
-
     .mobile-topbar, .sidebar-backdrop { display: none; }
-    .main-content { padding: 24px 160px 60px 24px; }
-    .container { max-width: 920px; margin: 0 auto; }
+    .main-content { padding: 24px 140px 60px 24px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 920px; margin: 0 auto; }
     .hidden { display: none !important; }
-
-    /* =====================================================================
-       Floating Theme Toggle, Ask AI Popover & Selection Translation
-       ===================================================================== */
+    .t3-field { position: relative; display: inline-block; max-width: 100%; }
+    .t3-ua { display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--teal); white-space: nowrap; pointer-events: none; }
+    #panelTest3.show-ua .fill-input { padding-right: 140px; }
+    @media (max-width: 680px) { .t3-field { display: block; } #panelTest3.show-ua .fill-input { padding-right: 10px; } #panelTest3.show-ua .t3-ua { display: block; position: static; transform: none; } }
+    #panelTest3.show-ua .t3-ua { display: inline; }
+    .flex { display: flex; }
+    .gap-1 { gap: 0.25rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .font-extrabold { font-weight: 800; }
     .theme-float { position: fixed; top: 18px; right: 18px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
     .float-actions-row { display: flex; flex-direction: column; gap: 7px; }
-
     .theme-pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 800;
-      padding: 8px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
-      white-space: nowrap;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; padding: 8px 15px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); white-space: nowrap;
     }
-
-    .theme-pill:hover { transform: translateY(-1px); }
     .theme-pill[data-mode="light"] { background: linear-gradient(135deg, #4f46e5, #6366f1); border-color: #a5b4fc; color: #ffffff; }
     .theme-pill[data-mode="dark"] { background: linear-gradient(135deg, #0d9488, #14b8a6); border-color: #5eead4; color: #042f2e; }
     .ai-pill { background: var(--surface); border-color: var(--indigo); color: var(--indigo); }
-
-    .ai-popover {
-      width: min(344px, calc(100vw - 32px));
-      background: var(--surface);
-      border: 1px solid var(--indigo);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .ai-popover { width: min(344px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--indigo); border-radius: var(--radius); padding: 13px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px; }
     .ai-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .ai-popover-title { font-size: 0.88rem; font-weight: 800; }
     .ai-popover-close { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 1rem; font-weight: 800; cursor: pointer; }
@@ -303,24 +151,7 @@
     .ai-mic-btn { appearance: none; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 800; padding: 0 11px; border-radius: var(--radius-sm); cursor: pointer; }
     .ai-copy-btn { appearance: none; width: 100%; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer; }
     .ai-status { font-size: 0.77rem; font-weight: 600; color: var(--teal); min-height: 18px; }
-
-    /* =====================================================================
-       Shared Section Cards, Controls & Buttons
-       ===================================================================== */
-    .section-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, var(--indigo-soft), var(--teal-soft));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
+    .section-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; margin-bottom: 12px; border-radius: var(--radius); background: linear-gradient(135deg, var(--indigo-soft), var(--teal-soft)); border: 1px solid var(--border); box-shadow: var(--shadow); }
     .section-banner-title { font-size: 1.18rem; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; }
     .section-banner-sub { font-size: 0.82rem; font-weight: 700; color: var(--teal); }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
@@ -330,36 +161,14 @@
     .score-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .stat-pill { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; font-weight: 600; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 7px; }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
+    .btn { appearance: none; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.83rem; font-weight: 700; padding: 7px 12px; border-radius: var(--radius-sm); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { background: var(--surface-hover); border-color: var(--indigo); }
-    .btn-filter-active { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
     .btn-swap { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
     .btn-primary { background: linear-gradient(135deg, var(--indigo), var(--indigo-strong)); border-color: transparent; color: #ffffff; padding: 10px 18px; font-size: 0.9rem; }
     .btn-teal { background: linear-gradient(135deg, #0d9488, var(--teal)); border-color: transparent; color: #ffffff; padding: 10px 18px; font-size: 0.9rem; }
-
-    .progress-track { width: 100%; height: 7px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-track { width: 100%; height: 8px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--teal)); border-radius: 999px; transition: width 0.22s ease; }
     .cta-row { display: flex; justify-content: flex-end; margin-top: 14px; }
-
-    /* Grammar */
     .grammar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .lang-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
     .lang-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
@@ -368,7 +177,6 @@
     .grammar-table { width: 100%; border-collapse: collapse; min-width: 580px; text-align: left; }
     .grammar-table th { background: var(--bg-soft); color: var(--text-muted); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 16px; border-bottom: 1px solid var(--border); }
     .grammar-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 0.92rem; vertical-align: middle; }
-    .grammar-table tbody tr:last-child td { border-bottom: none; }
     .grammar-word { font-weight: 700; white-space: nowrap; }
     .form-pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
     .form-noun { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
@@ -381,10 +189,9 @@
     .cs-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
     .cs-amber { color: var(--amber); } .cs-indigo { color: var(--indigo); } .cs-teal { color: var(--teal); } .cs-green { color: var(--green); }
     .cs-text { font-size: 0.88rem; }
-
-    /* Vocabulary */
     .vocab-compact-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 14px; box-shadow: var(--shadow); }
     .vocab-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 6px; border-bottom: 1px solid var(--border); }
+    .vocab-row:last-child { border-bottom: none; }
     .vocab-inline-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 420px; }
     .vocab-phrase { font-size: 1rem; font-weight: 800; }
     .vocab-def { font-size: 0.9rem; color: var(--text-muted); }
@@ -395,8 +202,6 @@
     .audio-btn { flex-shrink: 0; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--indigo); background: var(--indigo-soft); color: var(--indigo); font-size: 0.88rem; cursor: pointer; }
     .audio-btn.speaking { background: var(--teal); color: #ffffff; border-color: var(--teal); }
     .vocab-status { font-size: 0.78rem; color: var(--text-muted); min-height: 14px; }
-
-    /* Merged Test Containers */
     .merged-questions-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 18px; box-shadow: var(--shadow); }
     .merged-question-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
     .merged-question-row:last-child { border-bottom: none; }
@@ -418,8 +223,6 @@
     .explanation { margin-top: 9px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.87rem; border-left: 3px solid transparent; }
     .explanation.correct { background: var(--green-soft); border-left-color: var(--green-strong); }
     .explanation.wrong { background: var(--red-soft); border-left-color: var(--red-strong); }
-
-    /* Word Bank & Fill-in */
     .word-bank-card { position: sticky; top: 10px; z-index: 20; background: var(--surface); border: 1px solid var(--indigo); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .bank-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
     .word-bank { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -430,17 +233,15 @@
     .drop-slot.is-placed { border: 2px solid var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
     .drop-slot.correct { border: 2px solid var(--green-strong); background: var(--green-soft); color: var(--green); }
     .drop-slot.wrong { border: 2px solid var(--red-strong); background: var(--red-soft); color: var(--red); }
-    .fill-input { display: inline-block; width: 185px; max-width: 100%; padding: 4px 10px; margin: 0 4px; border-radius: 7px; border: 2px solid var(--indigo); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.92rem; font-weight: 700; vertical-align: middle; }
+    .fill-input { display: inline-block; width: 360px; max-width: 100%; padding: 4px 10px; margin: 0 4px; border-radius: 7px; border: 2px solid var(--indigo); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.92rem; font-weight: 700; vertical-align: middle; }
     .fill-input.is-correct { border-color: var(--green-strong); background: var(--green-soft); color: var(--green); }
     .fill-input.is-wrong { border-color: var(--red-strong); background: var(--red-soft); color: var(--red); }
     .completion-banner { margin-top: 16px; background: var(--green-soft); border: 1px solid var(--green-strong); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .completion-title { font-size: 1.08rem; font-weight: 800; }
     .completion-sub { font-size: 0.9rem; color: var(--text-muted); }
-
-    /* True/False */
     .tf-reading-card, .tf-audio-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .tf-reading-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 10px; }
-    .tf-reading-illustration { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+    .tf-reading-illustration { width: 100%; max-width: 520px; max-height: 240px; margin: 0 auto 14px; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
     .tf-reading-illustration svg { display: block; width: 100%; height: 100%; }
     .tf-reading-text { font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; }
     .tf-reading-text + .tf-reading-text { margin-top: 10px; }
@@ -462,51 +263,63 @@
     .tf-track[data-val="false"] .tf-thumb { transform: translateX(-25px); background: var(--red-strong); }
     .tf-track[data-val="true"] .tf-thumb { transform: translateX(25px); background: var(--green-strong); }
     .tf-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-
-    /* Useful Links */
     .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .link-group-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
     .link-group-title { font-size: 0.96rem; font-weight: 800; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
     .link-item { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); text-decoration: none; }
     .link-item:hover { border-color: var(--indigo); background: var(--surface-hover); }
     .link-item-name { font-size: 0.9rem; font-weight: 800; color: var(--indigo); }
-    .link-item-desc { font-size: 0.82rem; color: var(--text); }
+    .link-item-desc { font-size: 0.82rem; color: var(--text-muted); }
     .link-item-ua { font-size: 0.78rem; font-weight: 600; color: var(--teal); }
-
-    /* Selection Popover */
     .selection-popover { position: fixed; z-index: 95; max-width: 320px; min-width: 190px; background: var(--surface); border: 1px solid var(--indigo); border-radius: 12px; padding: 10px 13px; box-shadow: var(--shadow); font-size: 0.86rem; }
     .selection-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 800; color: var(--indigo); margin-bottom: 4px; }
     .selection-popover-close { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 1rem; font-weight: 800; cursor: pointer; }
-
-    /* Responsive */
-    @media (max-width: 1120px) {
-      .main-content { padding: 24px 20px 84px; }
-      .theme-float { top: auto; bottom: 16px; right: 16px; }
-      .links-grid { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 1120px) { .main-content { padding: 24px 20px 84px; justify-content: center; } .theme-float { top: auto; bottom: 16px; right: 16px; } .links-grid { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       .app-layout { grid-template-columns: minmax(0, 1fr); }
       .mobile-topbar { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 45; background: var(--surface); border-bottom: 1px solid var(--border); padding: 11px 14px; }
-      .mobile-topbar-title { font-size: 0.94rem; font-weight: 800; color: var(--text); }
       .sidebar { position: fixed; left: 0; top: 0; width: 280px; transform: translateX(-100%); transition: transform 0.2s ease; z-index: 60; }
       .sidebar.open { transform: translateX(0); }
       .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 50; }
       .main-content { padding: 16px 12px 84px; }
       .lesson-hover-popover { left: 16px; top: 152px; width: min(300px, calc(100vw - 32px)); }
     }
-
-    @media (max-width: 680px) {
-      .cheatsheet-grid { grid-template-columns: 1fr; }
-      .options-list { padding-left: 0; }
-      .word-bank-card { position: static; }
-      .fill-input { width: 100%; margin: 6px 0; }
-      .tf-row { flex-direction: column; align-items: flex-start; }
-    }
+    @media (max-width: 680px) { .cheatsheet-grid { grid-template-columns: 1fr; } .options-list { padding-left: 0; } .word-bank-card { position: static; } .fill-input { width: 100%; margin: 6px 0; } .tf-row { flex-direction: column; align-items: flex-start; } }
+    .stats-hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: center; }
+    .donut-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+    .donut-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+    .donut-pct { font-size: 2rem; font-weight: 900; line-height: 1.05; color: var(--text); }
+    .donut-sub { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .legend-list { display: flex; flex-direction: column; gap: 10px; }
+    .legend-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); }
+    .legend-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 999px; flex-shrink: 0; }
+    .legend-dot.ok { background: var(--green-strong); }
+    .legend-dot.err { background: var(--red-strong); }
+    .legend-dot.rem { background: var(--border); }
+    .lesson-progress-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
+    .test-breakdown-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .test-stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 17px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px; }
+    .test-stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .test-stat-title { font-size: 0.98rem; font-weight: 800; }
+    .test-stat-badge { font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-muted); }
+    .test-stat-badge.is-good { border-color: var(--green-strong); background: var(--green-soft); color: var(--green); }
+    .test-stat-badge.is-warn { border-color: var(--red-strong); background: var(--red-soft); color: var(--red); }
+    .test-stat-metrics { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; color: var(--text-muted); }
+    @media (max-width: 760px) { .stats-hero-card { grid-template-columns: 1fr; } .test-breakdown-grid { grid-template-columns: 1fr; } }
+    .section-banner--merged { flex-direction: column; align-items: stretch; gap: 6px; padding: 15px 18px; }
+    .section-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .section-banner-instruction { font-size: 0.92rem; font-weight: 600; color: var(--text); line-height: 1.45; }
+    .stats-mode-toggle { display: inline-flex; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
+    .stats-mode-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+    .stats-mode-btn.active { background: var(--indigo-strong); color: #ffffff; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .history-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); font-size: 0.86rem; }
   </style>
 </head>
 <body>
-  <!-- Floating Theme Toggle & Ask AI Popover -->
+  <!-- Floating Theme Switcher & Ask AI Popover -->
   <div id="themeFloat" class="theme-float">
     <div class="float-actions-row">
       <button id="themeToggleBtn" type="button" class="theme-pill" data-mode="light" aria-pressed="false">☀️ Light</button>
@@ -519,7 +332,7 @@
       </div>
       <div class="ai-toolbar-row">
         <button id="aiUseSelectionBtn" type="button" class="ai-mini-btn">Use selected text</button>
-        <div style="display:flex;gap:4px;">
+        <div class="flex gap-1">
           <button id="aiLangUkBtn" type="button" class="ai-mini-btn active" data-lang="uk-UA">🎙️ UA</button>
           <button id="aiLangEnBtn" type="button" class="ai-mini-btn" data-lang="en-US">🎙️ EN</button>
         </div>
@@ -540,7 +353,7 @@
     </div>
   </div>
 
-  <!-- Selection Translation Popover -->
+  <!-- Selected English Text Translation Popover -->
   <div id="selectionPopover" class="selection-popover hidden" role="tooltip">
     <div class="selection-popover-head">
       <span id="selectionSourceText">UA Translation</span>
@@ -552,47 +365,20 @@
   <!-- Mobile Topbar & Backdrop -->
   <div class="mobile-topbar">
     <button id="mobileMenuBtn" type="button" class="btn">☰ Menu</button>
-    <div id="mobileActiveTitle" class="mobile-topbar-title">1. Grammar</div>
+    <div id="mobileActiveTitle" class="font-extrabold text-sm">1. Grammar</div>
   </div>
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
   <div class="app-layout">
-    <!-- Left Sticky Sidebar -->
+    <!-- Left Sidebar & Lesson 1–55 Popover -->
     <aside id="sidebar" class="sidebar" aria-label="Lesson navigation">
-      <div
-        id="lessonBrandCard"
-        class="sidebar-brand"
-        tabindex="0"
-        role="button"
-        aria-haspopup="menu"
-        aria-expanded="false"
-        aria-controls="lessonHoverPopover"
-      >
-        <span class="sidebar-kicker">
-          <span>Lesson 5</span>
-          <span class="sidebar-kicker-arrow" aria-hidden="true">▾</span>
-        </span>
+      <div id="lessonBrandCard" class="sidebar-brand" tabindex="0" role="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lessonHoverPopover">
+        <span class="sidebar-kicker"><span>Lesson 5</span><span class="sidebar-kicker-arrow" aria-hidden="true">▾</span></span>
         <div class="sidebar-title">Expressing Reasons, Causes, and Explanations</div>
       </div>
 
-      <!-- Lesson 4-style Dropdown Popover -->
       <div id="lessonHoverPopover" class="lesson-hover-popover hidden" role="menu" aria-label="All lessons">
-        <div class="lesson-popover-list">
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 1</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 2</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 3</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <a class="lesson-popover-item" role="menuitem" href="../lesson-4/index.html"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 4</span><span class="lesson-popover-name">Direct and Indirect Questions</span></div><span class="lesson-popover-status">open →</span></a>
-          <a class="lesson-popover-item is-current" role="menuitem" href="./index.html" aria-current="page"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 5</span><span class="lesson-popover-name">Expressing Reasons, Causes, and Explanations</span></div><span class="lesson-popover-status">current</span></a>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 6</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming is-progress-test" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">📝 Progress Test 1–6</span><span class="lesson-popover-name">Review: Lessons 1–6</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 7</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 8</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 9</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 10</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 11</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming is-progress-test" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">📝 Progress Test 7–11</span><span class="lesson-popover-name">Review: Lessons 7–11</span></div><span class="lesson-popover-status">soon</span></div>
-          <div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 12</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>
-        </div>
+        <div id="lessonPopoverList" class="lesson-popover-list"></div>
         <div class="lesson-popover-divider" role="separator"></div>
         <a class="lesson-popover-home" role="menuitem" href="../../index.html">← All lessons (Home)</a>
       </div>
@@ -607,60 +393,109 @@
           <button id="tabBtnTest3" type="button" class="tab-btn">✍️ 5. Test 3: Fill-in</button>
           <button id="tabBtnTrueFalse" type="button" class="tab-btn">🎚️ 6. True/False</button>
           <button id="tabBtnLinks" type="button" class="tab-btn">🔗 7. Useful Links</button>
+          <button id="tabBtnStats" type="button" class="tab-btn">📊 8. Lesson Summary</button>
         </nav>
       </div>
       <div class="sidebar-footer">Select any English text to see its Ukrainian translation.</div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Portal Content -->
     <main class="main-content">
       <div class="container">
-        <!-- 1. GRAMMAR -->
+        <!-- 1. Grammar -->
         <section id="panelGrammar">
-          <div class="grammar-toolbar">
-            <div class="instruction-bar" style="margin-bottom:0;flex:1 1 320px;"><span id="grammarIntroText">Cause and effect connectors: noun phrases vs. clauses.</span></div>
-            <div class="lang-toggle"><button id="langEnBtn" type="button" class="lang-btn active">EN</button><button id="langUaBtn" type="button" class="lang-btn">UA</button></div>
+          <div class="section-banner section-banner--merged">
+            <div class="section-banner-top">
+              <div class="section-banner-title">GRAMMAR</div>
+              <div class="section-banner-sub">Expressing Reasons, Causes, and Explanations</div>
+            </div>
           </div>
-          <div class="card"><div class="table-wrap"><table class="grammar-table"><thead><tr><th id="thWord">Word / phrase</th><th id="thForm">Form</th><th id="thExample">Example</th></tr></thead><tbody id="grammarTableBody"></tbody></table></div></div>
-          <div class="card cheatsheet"><h2 id="cheatsheetTitle" class="cheatsheet-title">Quick reference</h2><div class="cheatsheet-grid" id="cheatsheetGrid"></div></div>
+          <div class="grammar-toolbar">
+            <div class="instruction-bar" style="margin-bottom:0;flex:1 1 320px;">
+              <span id="grammarIntroText">Cause and effect connectors: noun phrases vs. clauses.</span>
+            </div>
+            <div class="lang-toggle">
+              <button id="langEnBtn" type="button" class="lang-btn active">EN</button>
+              <button id="langUaBtn" type="button" class="lang-btn">UA</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="grammar-table">
+                <thead>
+                  <tr>
+                    <th id="thWord">Word / phrase</th>
+                    <th id="thForm">Form</th>
+                    <th id="thExample">Example</th>
+                  </tr>
+                </thead>
+                <tbody id="grammarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card cheatsheet">
+            <h2 id="cheatsheetTitle" class="cheatsheet-title">Quick reference</h2>
+            <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
+          </div>
           <div class="cta-row"><button id="goToVocabBtn" type="button" class="btn btn-primary">Go to Vocabulary →</button></div>
         </section>
 
-        <!-- 2. VOCABULARY -->
+        <!-- 2. Vocabulary -->
         <section id="panelVocab" class="hidden">
-          <div class="section-banner"><div class="section-banner-title">VOCABULARY</div><div class="section-banner-sub">Phrasal verbs · EN / UA</div></div>
-          <div class="controls-panel"><div class="stats-row" style="margin-bottom:0;"><a class="btn btn-teal" href="../../vocab-trainer.html?lesson=5">Learn vocabulary →</a><button id="vocabToggleExamplesBtn" type="button" class="btn">Hide examples</button></div></div>
+          <div class="section-banner"><div class="section-banner-title">VOCABULARY</div></div>
+          <div class="controls-panel">
+            <div class="stats-row" style="margin-bottom:0;">
+              <a class="btn btn-teal" href="../../vocab-trainer.html?lesson=5">Learn vocabulary →</a>
+              <button id="vocabToggleExamplesBtn" type="button" class="btn">Show examples</button>
+            </div>
+          </div>
           <div id="vocabList"></div>
           <div class="cta-row"><button id="goToTest1FromVocabBtn" type="button" class="btn btn-teal">Go to Test 1 →</button></div>
         </section>
 
-        <!-- 3. TEST 1 -->
+        <!-- 3. Test 1: Choice -->
         <section id="panelTest1" class="hidden">
-          <div class="section-banner"><div class="section-banner-title">TEST 1 · MULTIPLE CHOICE</div><div class="section-banner-sub">50 questions · 5 sets</div></div>
-          <div class="instruction-bar">Choose A, B, C, or D for each question, then click <strong>Check answers</strong> at the bottom.</div>
+          <div class="section-banner section-banner--merged">
+            <div class="section-banner-top"><div class="section-banner-title">TEST 1: CHOICE</div></div>
+            <div class="section-banner-instruction">Choose correct option</div>
+          </div>
           <div class="controls-panel">
             <div class="stats-row">
-              <div class="score-group"><span class="stat-pill">Set: <strong id="t1SetLabel">1</strong> / 5</span><span class="stat-pill">Answered: <strong id="t1Answered">0</strong> / 10</span><span class="stat-pill">Correct: <strong id="t1Score">0</strong> / 10</span></div>
-              <div class="btn-group"><button id="t1ChangeBtn" type="button" class="btn btn-swap">Change questions</button><button id="t1ResetBtn" type="button" class="btn">Reset test</button></div>
+              <div class="score-group"><span class="stat-pill">Correct: <strong id="t1Score">0</strong> / 10</span></div>
+              <div class="btn-group">
+                <button id="t1ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t1ResetBtn" type="button" class="btn">Reset test</button>
+              </div>
             </div>
             <div class="progress-track"><div id="t1ProgressBar" class="progress-fill"></div></div>
           </div>
           <div id="t1QuestionsList"></div>
           <div class="tf-actions">
             <span class="stat-pill">Score: <strong id="t1BottomScore">0</strong> / 10</span>
-            <div class="btn-group"><button id="t1CheckBtn" type="button" class="btn btn-primary">Check answers</button><button id="t1ResetBottomBtn" type="button" class="btn">Reset test</button></div>
+            <div class="btn-group">
+              <button id="t1CheckBtn" type="button" class="btn btn-primary">Check answers</button>
+              <button id="t1ResetBottomBtn" type="button" class="btn">Reset test</button>
+            </div>
           </div>
-          <div id="t1CompletionBanner" class="completion-banner hidden"><div><div class="completion-title">Test 1 completed!</div><div id="t1CompletionText" class="completion-sub"></div></div><button id="goToTest2Btn" type="button" class="btn btn-teal">Go to Test 2 →</button></div>
+          <div id="t1CompletionBanner" class="completion-banner hidden">
+            <div><div class="completion-title">Test 1 completed!</div><div id="t1CompletionText" class="completion-sub"></div></div>
+            <button id="goToTest2Btn" type="button" class="btn btn-teal">Go to Test 2 →</button>
+          </div>
         </section>
 
-        <!-- 4. TEST 2 -->
+        <!-- 4. Test 2: Word Bank -->
         <section id="panelTest2" class="hidden">
-          <div class="section-banner"><div class="section-banner-title">TEST 2 · WORD BANK</div><div class="section-banner-sub">Drag or click · 5 sets</div></div>
-          <div class="instruction-bar">Drag or click phrases into all 10 blanks, then click <strong>Check answers</strong> at the bottom.</div>
+          <div class="section-banner section-banner--merged">
+            <div class="section-banner-top"><div class="section-banner-title">TEST 2: WORD BANK</div></div>
+            <div class="section-banner-instruction">Drag or click phrases into all 10 blanks.</div>
+          </div>
           <div class="controls-panel">
             <div class="stats-row">
-              <div class="score-group"><span class="stat-pill">Set: <strong id="t2SetLabel">1</strong> / 5</span><span class="stat-pill">Placed: <strong id="t2Placed">0</strong> / 10</span><span class="stat-pill">Correct: <strong id="t2Score">0</strong> / 10</span></div>
-              <div class="btn-group"><button id="t2ChangeBtn" type="button" class="btn btn-swap">Change questions</button><button id="t2ResetBtn" type="button" class="btn">Reset test</button></div>
+              <div class="score-group"><span class="stat-pill">Correct: <strong id="t2Score">0</strong> / 10</span></div>
+              <div class="btn-group">
+                <button id="t2ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t2ResetBtn" type="button" class="btn">Reset test</button>
+              </div>
             </div>
             <div class="progress-track"><div id="t2ProgressBar" class="progress-fill"></div></div>
           </div>
@@ -668,33 +503,61 @@
           <div id="t2QuestionsList"></div>
           <div class="tf-actions">
             <span class="stat-pill">Score: <strong id="t2BottomScore">0</strong> / 10</span>
-            <div class="btn-group"><button id="t2CheckBtn" type="button" class="btn btn-primary">Check answers</button><button id="t2ResetBottomBtn" type="button" class="btn">Reset test</button></div>
+            <div class="btn-group">
+              <button id="t2CheckBtn" type="button" class="btn btn-primary">Check answers</button>
+              <button id="t2ResetBottomBtn" type="button" class="btn">Reset test</button>
+            </div>
           </div>
-          <div id="t2CompletionBanner" class="completion-banner hidden"><div><div class="completion-title">Test 2 checked!</div><div id="t2CompletionText" class="completion-sub"></div></div><div class="btn-group"><button id="goToTest3Btn" type="button" class="btn btn-teal">Go to Test 3 →</button><button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Try again</button></div></div>
+          <div id="t2CompletionBanner" class="completion-banner hidden">
+            <div><div class="completion-title">Test 2 checked!</div><div id="t2CompletionText" class="completion-sub"></div></div>
+            <div class="btn-group">
+              <button id="goToTest3Btn" type="button" class="btn btn-teal">Go to Test 3 →</button>
+              <button id="t2RestartBannerBtn" type="button" class="btn btn-primary">Try again</button>
+            </div>
+          </div>
         </section>
 
-        <!-- 5. TEST 3 -->
+        <!-- 5. Test 3: Fill-in -->
         <section id="panelTest3" class="hidden">
-          <div class="section-banner"><div class="section-banner-title">TEST 3 · FILL-IN</div><div class="section-banner-sub">Manual typing · 5 sets</div></div>
-          <div class="instruction-bar">Type all 10 connectors manually, then click <strong>Check answers</strong> at the bottom.</div>
+          <div class="section-banner section-banner--merged">
+            <div class="section-banner-top"><div class="section-banner-title">TEST 3: FILL-IN</div></div>
+            <div class="section-banner-instruction">Type the missing words. The letters in each box are the first letter of every word.</div>
+          </div>
           <div class="controls-panel">
             <div class="stats-row">
-              <div class="score-group"><span class="stat-pill">Set: <strong id="t3SetLabel">1</strong> / 5</span><span class="stat-pill">Filled: <strong id="t3Checked">0</strong> / 10</span><span class="stat-pill">Correct: <strong id="t3Score">0</strong> / 10</span></div>
-              <div class="btn-group"><button id="t3ChangeBtn" type="button" class="btn btn-swap">Change questions</button><button id="t3ResetBtn" type="button" class="btn">Reset test</button></div>
+              <div class="score-group">
+                <span class="stat-pill">Set: <strong id="t3SetLabel">1</strong> / 3</span>
+                <span class="stat-pill">Filled: <strong id="t3Checked">0</strong> / 10</span>
+                <span class="stat-pill">Correct: <strong id="t3Score">0</strong> / 10</span>
+              </div>
+              <div class="btn-group">
+                <button id="t3TranslateBtn" type="button" class="btn" aria-pressed="false">Show translation</button>
+                <button id="t3ChangeBtn" type="button" class="btn btn-swap">Change questions</button>
+                <button id="t3ResetBtn" type="button" class="btn">Reset test</button>
+              </div>
             </div>
             <div class="progress-track"><div id="t3ProgressBar" class="progress-fill"></div></div>
           </div>
           <div id="t3QuestionsList"></div>
           <div class="tf-actions">
             <span class="stat-pill">Score: <strong id="t3BottomScore">0</strong> / 10</span>
-            <div class="btn-group"><button id="t3CheckBtn" type="button" class="btn btn-primary">Check answers</button><button id="t3ResetBottomBtn" type="button" class="btn">Reset test</button></div>
+            <div class="btn-group">
+              <button id="t3CheckBtn" type="button" class="btn btn-primary">Check answers</button>
+              <button id="t3ResetBottomBtn" type="button" class="btn">Reset test</button>
+            </div>
           </div>
-          <div id="t3CompletionBanner" class="completion-banner hidden"><div><div class="completion-title">Test 3 completed!</div><div id="t3CompletionText" class="completion-sub"></div></div><button id="t3RestartBannerBtn" type="button" class="btn btn-primary">Try again</button></div>
+          <div id="t3CompletionBanner" class="completion-banner hidden">
+            <div><div class="completion-title">Test 3 completed!</div><div id="t3CompletionText" class="completion-sub"></div></div>
+            <button id="t3RestartBannerBtn" type="button" class="btn btn-primary">Try again</button>
+          </div>
         </section>
 
-        <!-- 6. TRUE / FALSE -->
+        <!-- 6. True/False -->
         <section id="panelTrueFalse" class="hidden">
-          <div class="section-banner"><div class="section-banner-title">TRUE / FALSE</div><div class="section-banner-sub">Reading &amp; Audio Switcher · 12 statements</div></div>
+          <div class="section-banner">
+            <div class="section-banner-title">TRUE / FALSE</div>
+            <div class="section-banner-sub">Reading &amp; Audio Switcher · 18 statements</div>
+          </div>
           <div class="tf-reading-card">
             <div class="tf-reading-illustration" role="img" aria-label="Three teammates reviewing blueprints">
               <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
@@ -717,27 +580,45 @@
           <div id="tfReadingList" class="tf-list"></div>
           <div class="tf-actions">
             <div class="score-group"><span class="stat-pill">Reading score: <strong id="tfReadingScore">0</strong> / 6</span></div>
-            <div class="btn-group"><button id="tfReadingCheckBtn" type="button" class="btn btn-primary">Check reading</button><button id="tfReadingResetBtn" type="button" class="btn">Reset</button></div>
+            <div class="btn-group">
+              <button id="tfReadingCheckBtn" type="button" class="btn btn-primary">Check reading</button>
+              <button id="tfReadingResetBtn" type="button" class="btn">Reset</button>
+            </div>
           </div>
           <div class="tf-audio-card">
             <div class="tf-audio-top">
               <div class="tf-reading-title" style="margin-bottom:0;">Part 2 · Listening (Audio A / B Switcher)</div>
-              <div class="tf-audio-switcher"><button id="tfAudioBtnA" type="button" class="tf-audio-btn active">Recording A</button><button id="tfAudioBtnB" type="button" class="tf-audio-btn">Recording B</button></div>
+              <div class="tf-audio-switcher">
+                <button id="tfAudioBtnA" type="button" class="tf-audio-btn active">Recording A</button>
+                <button id="tfAudioBtnB" type="button" class="tf-audio-btn">Recording B</button>
+              </div>
             </div>
-            <div class="btn-group" style="margin-bottom:10px;"><button id="tfPlayAudioBtn" type="button" class="btn btn-teal">▶ Play recording</button><button id="tfStopAudioBtn" type="button" class="btn">⏹ Stop</button></div>
+            <div class="btn-group" style="margin-bottom:10px;">
+              <button id="tfPlayAudioBtn" type="button" class="btn btn-teal">▶ Play recording</button>
+              <button id="tfStopAudioBtn" type="button" class="btn">⏹ Stop</button>
+            </div>
             <div id="tfAudioScript" class="tf-script"></div>
           </div>
           <div id="tfAudioList" class="tf-list"></div>
           <div class="tf-actions">
-            <div class="score-group"><span class="stat-pill">Audio score: <strong id="tfAudioScore">0</strong> / 6</span><span class="stat-pill">Total: <strong id="tfTotalScore">0</strong> / 12</span></div>
-            <div class="btn-group"><button id="tfAudioCheckBtn" type="button" class="btn btn-primary">Check audio</button><button id="tfAudioResetBtn" type="button" class="btn">Reset</button></div>
+            <div class="score-group">
+              <span class="stat-pill">Audio score: <strong id="tfAudioScore">0</strong> / 6</span>
+              <span class="stat-pill">Total: <strong id="tfTotalScore">0</strong> / 18</span>
+            </div>
+            <div class="btn-group">
+              <button id="tfAudioCheckBtn" type="button" class="btn btn-primary">Check audio</button>
+              <button id="tfAudioResetBtn" type="button" class="btn">Reset</button>
+            </div>
           </div>
           <div class="cta-row"><button id="goToLinksBtn" type="button" class="btn btn-teal">Go to Useful Links →</button></div>
         </section>
 
-        <!-- 7. USEFUL LINKS -->
+        <!-- 7. Useful Links -->
         <section id="panelUsefulLinks" class="hidden">
-          <div class="section-banner"><div class="section-banner-title">USEFUL LINKS</div><div class="section-banner-sub">External practice &amp; dictionaries · EN / UA</div></div>
+          <div class="section-banner">
+            <div class="section-banner-title">USEFUL LINKS</div>
+            <div class="section-banner-sub">External practice &amp; dictionaries · EN / UA</div>
+          </div>
           <div class="links-grid">
             <div class="link-group-card">
               <div class="link-group-title">🎯 Test-English · Lesson 5 Focus</div>
@@ -753,13 +634,53 @@
             </div>
           </div>
         </section>
+
+        <!-- 8. Lesson Summary & Statistics -->
+        <section id="panelStats" class="hidden">
+          <div class="section-banner">
+            <div class="section-banner-title">LESSON SUMMARY &amp; STATISTICS</div>
+            <div class="section-banner-sub">Donut chart · Per-test breakdown</div>
+          </div>
+          <div id="lessonSummaryContent"></div>
+          <div class="card" style="padding:18px 20px;margin-top:14px;">
+            <button id="finishLessonBtn" type="button" class="btn btn-teal">🏁 Finish homework</button>
+            <p id="finishLessonStatus" role="status" style="margin-top:8px;font-weight:600;"></p>
+          </div>
+        </section>
       </div>
     </main>
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      /* Lesson data */
+      const PORTAL_PROGRESS_KEY = "portal_progress_v1";
+
+      // Populate Lessons 1–55 + Progress Tests in popover
+      const progressTestAfter = {
+        11: "Review: Lessons 1–11",
+        21: "Review: Lessons 12–21",
+        31: "Review: Lessons 22–31",
+        43: "Review: Lessons 32–43",
+        53: "Review: Lessons 44–53"
+      };
+      const lessonPopoverList = document.getElementById("lessonPopoverList");
+      if (lessonPopoverList) {
+        const items = [];
+        for (let i = 1; i <= 55; i++) {
+          if (i === 4) {
+            items.push('<a class="lesson-popover-item" role="menuitem" href="../lesson-4/index.html"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 4</span><span class="lesson-popover-name">Direct and Indirect Questions</span></div><span class="lesson-popover-status">open →</span></a>');
+          } else if (i === 5) {
+            items.push('<a class="lesson-popover-item is-current" role="menuitem" href="./index.html" aria-current="page"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson 5</span><span class="lesson-popover-name">Expressing Reasons, Causes, and Explanations</span></div><span class="lesson-popover-status">current</span></a>');
+          } else {
+            items.push('<div class="lesson-popover-item is-upcoming" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">Lesson ' + i + '</span><span class="lesson-popover-name">Lesson title</span></div><span class="lesson-popover-status">soon</span></div>');
+          }
+          if (progressTestAfter[i]) {
+            items.push('<div class="lesson-popover-item is-upcoming is-progress-test" aria-disabled="true"><div class="lesson-popover-text"><span class="lesson-popover-code">📝 Progress Test (' + progressTestAfter[i] + ')</span><span class="lesson-popover-name">' + progressTestAfter[i] + '</span></div><span class="lesson-popover-status">soon</span></div>');
+          }
+        }
+        lessonPopoverList.innerHTML = items.join("");
+      }
+
       const grammarRows = [
         { word: "because of", formType: "noun", formEn: "+ noun", formUa: "+ іменник", example: "We took a break <strong>because of</strong> the constant arguments.", expEn: "Used before a noun phrase.", expUa: "Перед іменниковою групою." },
         { word: "due to", formType: "noun", formEn: "+ noun", formUa: "+ іменник", example: "<strong>Due to</strong> stress, we needed time apart.", expEn: "Neutral/formal noun-phrase cause marker.", expUa: "Причина перед іменником." },
@@ -774,16 +695,35 @@
       ];
 
       const vocabData = [
-        { phrase: "to break up", definition: "to end a romantic relationship", ua: "розійтися", example: "They decided to break up after realizing they couldn't solve their issues together." },
-        { phrase: "to work through", definition: "to solve or deal with problems", ua: "пропрацювати", example: "Despite their efforts to work through their problems, they felt stuck." },
-        { phrase: "to move on", definition: "to stop focusing on the past", ua: "рухатися далі", example: "It's hard to move on after a relationship ends." },
-        { phrase: "to cool off", definition: "to calm down after being upset", ua: "охолонути", example: "Couples need time to cool off before talking calmly." },
-        { phrase: "to figure out", definition: "to understand or find a solution", ua: "розібратися", example: "They agreed to take a break to figure out what they wanted." }
+        { id: "break-up", phrase: "to break up", definition: "to end a romantic relationship", ua: "розійтися", example: "They decided to break up after realizing they couldn't solve their issues together." },
+        { id: "work-through", phrase: "to work through", definition: "to solve or deal with problems", ua: "пропрацювати", example: "Despite their efforts to work through their problems, they felt stuck." },
+        { id: "move-on", phrase: "to move on", definition: "to stop focusing on the past", ua: "рухатися далі", example: "It's hard to move on after a relationship ends." },
+        { id: "cool-off", phrase: "to cool off", definition: "to calm down after being upset", ua: "охолонути", example: "Couples need time to cool off before talking calmly." },
+        { id: "figure-out", phrase: "to figure out", definition: "to understand or find a solution", ua: "розібратися", example: "They agreed to take a break to figure out what they wanted." }
       ];
+
+      const quickTranslations = {
+        "because of": "через (іменник)",
+        "due to": "через / з огляду на",
+        "as a result of": "у результаті",
+        "owing to": "завдяки / через (формально)",
+        "since": "оскільки / оскільки вже",
+        "therefore": "отже / тому",
+        "as": "оскільки / у міру того як",
+        "for this reason": "з цієї причини",
+        "that's why": "ось чому",
+        "that’s why": "ось чому",
+        "because": "тому що",
+        "to break up": "розійтися",
+        "to work through": "пропрацювати",
+        "to move on": "рухатися далі",
+        "to cool off": "охолонути",
+        "to figure out": "розібратися"
+      };
 
       const connectors = ["because of", "due to", "as a result of", "owing to", "since", "therefore", "as", "for this reason", "that's why", "because"];
 
-      const baseTest1 = [
+      const test1Bank30 = [
         { id: 1, question: "Vanya bought a new coat ___ the cold weather.", options: ["because of", "since", "therefore", "that's why"], answer: "because of", explanation: "Noun phrase requires because of." },
         { id: 2, question: "___ Oksana forgot her keys, she waited outside.", options: ["Due to", "As", "As a result of", "Owing to"], answer: "As", explanation: "Clause requires as." },
         { id: 3, question: "The bus was full; ___, we took a taxi.", options: ["because", "owing to", "therefore", "since"], answer: "therefore", explanation: "After semicolon use therefore." },
@@ -793,18 +733,30 @@
         { id: 7, question: "___ the shop was closed, we ordered pizza.", options: ["Due to", "As a result of", "Since", "Owing to"], answer: "Since", explanation: "Clause takes since." },
         { id: 8, question: "The shoes were small, and ___, she returned them.", options: ["for this reason", "because of", "as", "due to"], answer: "for this reason", explanation: "Result after 'and,'." },
         { id: 9, question: "He got a headache ___ too much screen time.", options: ["because", "since", "as a result of", "therefore"], answer: "as a result of", explanation: "Noun phrase takes as a result of." },
-        { id: 10, question: "It rained hard, so ___ we stayed home.", options: ["owing to", "because of", "that's why", "since"], answer: "that's why", explanation: "Result statement." }
+        { id: 10, question: "It rained hard, so ___ we stayed home.", options: ["owing to", "because of", "that's why", "since"], answer: "that's why", explanation: "Result statement." },
+        { id: 11, question: "The server crashed ___ a sudden traffic spike.", options: ["because of", "since", "as", "therefore"], answer: "because of", explanation: "Noun phrase requires because of." },
+        { id: 12, question: "___ everyone agreed on the plan, we started early.", options: ["Due to", "Since", "As a result of", "Owing to"], answer: "Since", explanation: "Clause requires since." },
+        { id: 13, question: "The battery died; ___, the call dropped.", options: ["because", "therefore", "owing to", "as"], answer: "therefore", explanation: "Logical result after semicolon." },
+        { id: 14, question: "We rescheduled the sprint ___ the holiday.", options: ["because", "due to", "since", "that's why"], answer: "due to", explanation: "Noun phrase takes due to." },
+        { id: 15, question: "___ the cables were damaged, power went out.", options: ["Owing to", "As", "Because of", "For this reason"], answer: "As", explanation: "Clause requires as." },
+        { id: 16, question: "The bridge closed ___ flooding in the valley.", options: ["as a result of", "because", "since", "therefore"], answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+        { id: 17, question: "She missed the deadline. ___ we moved launch.", options: ["That's why", "Because of", "As", "Due to"], answer: "That's why", explanation: "Conversational result." },
+        { id: 18, question: "The lab was quiet ___ the night shift.", options: ["since", "owing to", "as", "therefore"], answer: "owing to", explanation: "Formal noun phrase cause." },
+        { id: 19, question: "___ they ran out of seats, we stood at the back.", options: ["Due to", "Because", "As a result of", "Owing to"], answer: "Because", explanation: "Clause takes because." },
+        { id: 20, question: "The file was corrupted, and ___, we rebuilt it.", options: ["for this reason", "because of", "since", "as"], answer: "for this reason", explanation: "Result after 'and,'." },
+        { id: 21, question: "Flights were diverted ___ dense fog.", options: ["as", "since", "due to", "therefore"], answer: "due to", explanation: "Noun phrase takes due to." },
+        { id: 22, question: "___ the API changed, the widget broke.", options: ["Because of", "Since", "Owing to", "As a result of"], answer: "Since", explanation: "Clause takes since." },
+        { id: 23, question: "No backups existed; ___, recovery took hours.", options: ["because", "therefore", "as", "owing to"], answer: "therefore", explanation: "Result after semicolon." },
+        { id: 24, question: "They left early ___ a family emergency.", options: ["since", "as", "because of", "that's why"], answer: "because of", explanation: "Noun phrase takes because of." },
+        { id: 25, question: "___ the room was cold, we closed the window.", options: ["Due to", "As", "As a result of", "Owing to"], answer: "As", explanation: "Clause takes as." },
+        { id: 26, question: "The payment failed. ___ the order stayed pending.", options: ["That's why", "Due to", "As", "Because of"], answer: "That's why", explanation: "Result in a new sentence." },
+        { id: 27, question: "___ missed handoffs, the schedule slipped.", options: ["Because", "As a result of", "Since", "Therefore"], answer: "As a result of", explanation: "Noun phrase takes as a result of." },
+        { id: 28, question: "We muted the channel ___ echo on the line.", options: ["since", "owing to", "as", "therefore"], answer: "owing to", explanation: "Formal noun phrase cause." },
+        { id: 29, question: "___ he had already tested it, we shipped.", options: ["Due to", "Because", "As a result of", "Owing to"], answer: "Because", explanation: "Clause takes because." },
+        { id: 30, question: "The parts arrived late, and ___, testing started Tuesday.", options: ["for this reason", "because of", "as", "due to"], answer: "for this reason", explanation: "Result after 'and,'." }
       ];
 
-      const test1Pool = [
-        baseTest1,
-        baseTest1.map(function (q, i) { return Object.assign({}, q, { question: "[Set 2] " + q.question, id: i + 1 }); }),
-        baseTest1.map(function (q, i) { return Object.assign({}, q, { question: "[Set 3] " + q.question, id: i + 1 }); }),
-        baseTest1.map(function (q, i) { return Object.assign({}, q, { question: "[Set 4] " + q.question, id: i + 1 }); }),
-        baseTest1.map(function (q, i) { return Object.assign({}, q, { question: "[Set 5] " + q.question, id: i + 1 }); })
-      ];
-
-      const baseTest2 = [
+      const test2Bank30 = [
         { id: 1, before: "Vanya stayed home ", after: " the heavy rain.", answer: "because of", explanation: "Noun phrase takes because of." },
         { id: 2, before: "The train was delayed ", after: " snow on the tracks.", answer: "due to", explanation: "Noun phrase takes due to." },
         { id: 3, before: "They canceled the picnic ", after: " the strong wind.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
@@ -814,22 +766,297 @@
         { id: 7, before: "", after: " they had no money left, they walked.", answer: "as", explanation: "Clause takes as." },
         { id: 8, before: "The café was full, and ", after: ", we sat outside.", answer: "for this reason", explanation: "Result after 'and,'." },
         { id: 9, before: "Olena forgot her umbrella. ", after: " she got wet.", answer: "that's why", explanation: "Result in a new sentence." },
-        { id: 10, before: "He missed the bus ", after: " he woke up late.", answer: "because", explanation: "Clause takes because." }
+        { id: 10, before: "He missed the bus ", after: " he woke up late.", answer: "because", explanation: "Clause takes because." },
+        { id: 11, before: "The rack overheated ", after: " poor airflow.", answer: "because of", explanation: "Noun phrase takes because of." },
+        { id: 12, before: "The meeting ran late ", after: " an unresolved ticket.", answer: "due to", explanation: "Noun phrase takes due to." },
+        { id: 13, before: "We rewrote the script ", after: " new requirements.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+        { id: 14, before: "The audit paused ", after: " missing invoices.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+        { id: 15, before: "", after: " the logs were clear, we closed the issue.", answer: "since", explanation: "Clause takes since." },
+        { id: 16, before: "The build failed; ", after: ", we rolled back.", answer: "therefore", explanation: "Result after semicolon." },
+        { id: 17, before: "", after: " the link expired, nobody could open it.", answer: "as", explanation: "Clause takes as." },
+        { id: 18, before: "The room was noisy, and ", after: ", we booked a booth.", answer: "for this reason", explanation: "Result after 'and,'." },
+        { id: 19, before: "The cache was empty. ", after: " the page loaded slowly.", answer: "that's why", explanation: "Result in a new sentence." },
+        { id: 20, before: "She stayed online ", after: " the release needed sign-off.", answer: "because", explanation: "Clause takes because." },
+        { id: 21, before: "Traffic slowed down ", after: " roadwork.", answer: "because of", explanation: "Noun phrase takes because of." },
+        { id: 22, before: "The alert fired ", after: " a timeout.", answer: "due to", explanation: "Noun phrase takes due to." },
+        { id: 23, before: "Costs rose ", after: " currency swings.", answer: "as a result of", explanation: "Noun phrase takes as a result of." },
+        { id: 24, before: "Access was restricted ", after: " security policy.", answer: "owing to", explanation: "Noun phrase takes owing to." },
+        { id: 25, before: "", after: " we had extra time, we ran a smoke test.", answer: "since", explanation: "Clause takes since." },
+        { id: 26, before: "The token expired; ", after: ", we refreshed it.", answer: "therefore", explanation: "Result after semicolon." },
+        { id: 27, before: "", after: " the weather cleared, the crew resumed.", answer: "as", explanation: "Clause takes as." },
+        { id: 28, before: "The queue grew long, and ", after: ", we opened a second line.", answer: "for this reason", explanation: "Result after 'and,'." },
+        { id: 29, before: "The port was blocked. ", after: " the sync failed.", answer: "that's why", explanation: "Result in a new sentence." },
+        { id: 30, before: "We updated the docs ", after: " users kept asking the same question.", answer: "because", explanation: "Clause takes because." }
       ];
 
-      const test2Pool = [
-        baseTest2,
-        baseTest2.map(function (q, i) { return Object.assign({}, q, { before: (i === 0 ? "[Set 2] " : "") + q.before, id: i + 1 }); }),
-        baseTest2.map(function (q, i) { return Object.assign({}, q, { before: (i === 0 ? "[Set 3] " : "") + q.before, id: i + 1 }); }),
-        baseTest2.map(function (q, i) { return Object.assign({}, q, { before: (i === 0 ? "[Set 4] " : "") + q.before, id: i + 1 }); }),
-        baseTest2.map(function (q, i) { return Object.assign({}, q, { before: (i === 0 ? "[Set 5] " : "") + q.before, id: i + 1 }); })
-      ];
+      const test3Bank30 = test2Bank30.map(function (q) { return Object.assign({}, q); });
 
-      const test3Pool = test2Pool.map(function (set) { return set.map(function (q) { return Object.assign({}, q); }); });
+      function pickRandom10(bank) {
+        const copy = bank.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy.slice(0, 10).map(function (q, idx) { return Object.assign({}, q, { id: idx + 1 }); });
+      }
+      let t1Current = pickRandom10(test1Bank30);
+      let t2Current = pickRandom10(test2Bank30);
+      let t3Current = pickRandom10(test3Bank30);
+
+      const tfReadingItems = [
+        { id: "r1", text: "1. Breakdowns usually begin with one dramatic error.", answer: "false" },
+        { id: "r2", text: "2. Unspoken assumptions can multiply revisions.", answer: "true" },
+        { id: "r3", text: "3. Supply delays made meetings calmer.", answer: "false" },
+        { id: "r4", text: "4. The lead suggested a cooling-off window.", answer: "true" },
+        { id: "r5", text: "5. Everyone welcomed the pause with zero concern.", answer: "false" },
+        { id: "r6", text: "6. Clear boundaries helped the next handoff.", answer: "true" }
+      ];
+      const tfAudioRecordings = {
+        A: { label: "Recording A", script: "Because of conflicting revisions, the handoff stalled.", items: [{ id: "a1", text: "1. Conflicting revisions caused the stall.", answer: "true" }, { id: "a2", text: "2. They cooled off for two months.", answer: "false" }, { id: "a3", text: "3. A short pause helped.", answer: "true" }, { id: "a4", text: "4. Speaker used 'because of'.", answer: "true" }, { id: "a5", text: "5. Project was canceled.", answer: "false" }, { id: "a6", text: "6. No phrasal verbs appear.", answer: "false" }] },
+        B: { label: "Recording B", script: "Since we couldn't work through the scope change, we moved sign-off to Monday.", items: [{ id: "b1", text: "1. Resolved immediately on the call.", answer: "false" }, { id: "b2", text: "2. Sign-off moved to Monday.", answer: "true" }, { id: "b3", text: "3. Missing specs contributed.", answer: "true" }, { id: "b4", text: "4. Met in person on Sunday.", answer: "false" }, { id: "b5", text: "5. Used 'since' for reason.", answer: "true" }, { id: "b6", text: "6. Skipped spec review.", answer: "false" }] }
+      };
 
       function norm(s) { return String(s || "").toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ").trim(); }
 
-      /* Navigation & Lesson 4-style Hover/Click Popover */
+      const sectionsMeta = [
+        { key: "test1", label: "Test 1", maxTotal: 10 },
+        { key: "test2", label: "Test 2", maxTotal: 10 },
+        { key: "test3", label: "Test 3", maxTotal: 10 },
+        { key: "tfReading", label: "T/F Reading", maxTotal: 6 },
+        { key: "tfAudio", label: "T/F Audio", maxTotal: 6 }
+      ];
+
+      function createLessonProgressTracker() {
+        const lessonId = "lesson-5";
+        const lessonTitle = "Expressing Reasons, Causes, and Explanations";
+        const containerEl = document.getElementById("lessonSummaryContent");
+
+        function loadStore() {
+          try {
+            const raw = window.localStorage ? window.localStorage.getItem(PORTAL_PROGRESS_KEY) : null;
+            const parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === "object" ? parsed : { lessons: {} };
+          } catch (_) {
+            window.__portalMemStore = window.__portalMemStore || { lessons: {} };
+            return window.__portalMemStore;
+          }
+        }
+        function saveStore(store) {
+          try {
+            if (window.localStorage) window.localStorage.setItem(PORTAL_PROGRESS_KEY, JSON.stringify(store));
+          } catch (_) {
+            window.__portalMemStore = store;
+          }
+        }
+        function ensureRecord(store) {
+          store.lessons = store.lessons || {};
+          if (!store.lessons[lessonId]) {
+            store.lessons[lessonId] = { id: lessonId, title: lessonTitle, updatedAt: null, sections: {}, totals: {} };
+          }
+          return store.lessons[lessonId];
+        }
+        let viewMode = "last";
+        function recalc(record) {
+          const maxPossible = sectionsMeta.reduce(function (sum, s) { return sum + s.maxTotal; }, 0);
+          let lastCorrect = 0, lastWrong = 0, lastTotal = 0, checkedSections = 0, attempts = 0, cumulativeErrors = 0;
+          let allCorrect = 0, allWrong = 0, allTotal = 0;
+          sectionsMeta.forEach(function (sec) {
+            const entry = record.sections[sec.key];
+            if (!entry) return;
+            const history = Array.isArray(entry.history) ? entry.history : [];
+            attempts += entry.attempts || history.length || 0;
+            cumulativeErrors += entry.cumulativeErrors || 0;
+            history.forEach(function (h) {
+              allCorrect += h.correct || 0;
+              allWrong += h.wrong || 0;
+              allTotal += h.total || 0;
+            });
+            if (entry.checked) {
+              checkedSections += 1;
+              lastCorrect += entry.correct || 0;
+              lastWrong += entry.wrong || 0;
+              lastTotal += entry.total || 0;
+            }
+          });
+          record.totals = {
+            checkedSections: checkedSections,
+            totalSections: sectionsMeta.length,
+            correct: lastCorrect,
+            wrong: lastWrong,
+            checkedTotal: lastTotal,
+            allCorrect: allCorrect,
+            allWrong: allWrong,
+            allTotal: allTotal,
+            maxPossible: maxPossible,
+            attempts: attempts,
+            cumulativeErrors: cumulativeErrors
+          };
+        }
+        function recordCheck(sectionKey, payload) {
+          const total = payload.total;
+          const correct = payload.correct;
+          const wrong = Math.max(0, total - correct);
+          const nowIso = new Date().toISOString();
+          const store = loadStore();
+          const record = ensureRecord(store);
+          record.sections = record.sections || {};
+          const prev = record.sections[sectionKey] || { attempts: 0, cumulativeErrors: 0, sets: {}, history: [] };
+          prev.checked = true;
+          prev.correct = correct;
+          prev.wrong = wrong;
+          prev.total = total;
+          prev.percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+          prev.attempts = (prev.attempts || 0) + 1;
+          prev.cumulativeErrors = (prev.cumulativeErrors || 0) + wrong;
+          prev.history = Array.isArray(prev.history) ? prev.history : [];
+          prev.history.unshift({ attempt: prev.attempts, setIndex: payload.setIndex || 0, correct: correct, wrong: wrong, total: total, percent: prev.percent, checkedAt: nowIso });
+          prev.sets = prev.sets || {};
+          prev.sets[String(payload.setIndex || 0)] = { correct: correct, wrong: wrong, total: total, percent: prev.percent, checkedAt: nowIso };
+          record.sections[sectionKey] = prev;
+          record.updatedAt = nowIso;
+          recalc(record);
+          saveStore(store);
+          render();
+        }
+        function clearStats() {
+          const store = loadStore();
+          if (store && store.lessons) delete store.lessons[lessonId];
+          if (window.__portalMemStore && window.__portalMemStore.lessons) delete window.__portalMemStore.lessons[lessonId];
+          saveStore(store);
+          render();
+        }
+        function render() {
+          if (!containerEl) return;
+          const store = loadStore();
+          const record = ensureRecord(store);
+          recalc(record);
+          const t = record.totals;
+          const isAll = viewMode === "all";
+          const maxTotal = t.maxPossible || 42;
+          const curCorrect = isAll ? t.allCorrect : t.correct;
+          const curWrong = isAll ? t.allWrong : t.wrong;
+          const completedTasks = Math.min(maxTotal, curCorrect + curWrong);
+          const remainingTasks = isAll ? 0 : Math.max(0, maxTotal - completedTasks);
+          const denom = isAll ? Math.max(1, completedTasks) : maxTotal;
+
+          const okPct = completedTasks > 0 ? Math.round((curCorrect / denom) * 100) : 0;
+          const errPct = completedTasks > 0 ? Math.round((curWrong / denom) * 100) : 0;
+          const remPct = isAll ? 0 : Math.max(0, 100 - okPct - errPct);
+          const donePct = Math.round((completedTasks / maxTotal) * 100);
+
+          const r = 74;
+          const circ = 2 * Math.PI * r;
+          const okLen = (curCorrect / denom) * circ;
+          const errLen = (curWrong / denom) * circ;
+          const remLen = isAll ? 0 : (remainingTasks / denom) * circ;
+
+          const cardsHtml = sectionsMeta.map(function (sec) {
+            const s = record.sections[sec.key];
+            if (!s || !s.checked) {
+              return (
+                "<div class='test-stat-card'>" +
+                  "<div class='test-stat-top'><span class='test-stat-title'>" + sec.label + "</span><span class='test-stat-badge'>Not checked</span></div>" +
+                  "<div class='progress-track'><div class='progress-fill' style='width:0%;'></div></div>" +
+                  "<div class='test-stat-metrics'><span>Max: " + sec.maxTotal + " questions</span><span>Attempts: 0</span></div>" +
+                "</div>"
+              );
+            }
+            const history = Array.isArray(s.history) ? s.history : [];
+            let secCorrect = s.correct || 0;
+            let secWrong = s.wrong || 0;
+            let secTotal = s.total || sec.maxTotal;
+            let secPct = s.percent || 0;
+            if (isAll && history.length > 0) {
+              secCorrect = history.reduce(function (acc, h) { return acc + (h.correct || 0); }, 0);
+              secWrong = history.reduce(function (acc, h) { return acc + (h.wrong || 0); }, 0);
+              secTotal = history.reduce(function (acc, h) { return acc + (h.total || 0); }, 0);
+              secPct = secTotal > 0 ? Math.round((secCorrect / secTotal) * 100) : 0;
+            }
+            const badgeCls = secWrong === 0 ? "is-good" : "is-warn";
+            const errRatio = secTotal > 0 ? Math.round((secWrong / secTotal) * 100) : 0;
+            const historyHtml = isAll && history.length > 0
+              ? "<div class='history-list'>" + history.slice(0, 5).map(function (h) {
+                  return "<div class='history-item'><span>Attempt #" + h.attempt + " (Set " + ((h.setIndex || 0) + 1) + ")</span><strong>" + h.percent + "% (" + h.correct + "/" + h.total + ", err " + h.wrong + ")</strong></div>";
+                }).join("") + "</div>"
+              : "";
+            return (
+              "<div class='test-stat-card'>" +
+                "<div class='test-stat-top'><span class='test-stat-title'>" + sec.label + "</span><span class='test-stat-badge " + badgeCls + "'>" + secPct + "% correct</span></div>" +
+                "<div class='progress-track'><div class='progress-fill' style='width:" + secPct + "%;'></div></div>" +
+                "<div class='test-stat-metrics'>" +
+                  "<span>Correct: <strong>" + secCorrect + "</strong> / " + secTotal + "</span>" +
+                  "<span>Errors: <strong>" + secWrong + "</strong> (" + errRatio + "%)</span>" +
+                  "<span>Attempts: <strong>" + (s.attempts || history.length || 1) + "</strong></span>" +
+                "</div>" +
+                historyHtml +
+              "</div>"
+            );
+          }).join("");
+
+          const updatedLabel = record.updatedAt ? new Date(record.updatedAt).toLocaleString() : "No checks yet";
+          containerEl.innerHTML =
+            "<div class='stats-hero-card'>" +
+              "<div class='donut-wrap'>" +
+                "<svg class='donut-svg' viewBox='0 0 180 180' aria-label='Correct, incorrect, and not completed donut chart'>" +
+                  "<circle cx='90' cy='90' r='" + r + "' fill='none' stroke='var(--border)' stroke-width='18'></circle>" +
+                  "<circle cx='90' cy='90' r='" + r + "' fill='none' stroke='var(--green-strong)' stroke-width='18' stroke-dasharray='" + okLen.toFixed(1) + " " + circ.toFixed(1) + "' stroke-dashoffset='0'></circle>" +
+                  "<circle cx='90' cy='90' r='" + r + "' fill='none' stroke='var(--red-strong)' stroke-width='18' stroke-dasharray='" + errLen.toFixed(1) + " " + circ.toFixed(1) + "' stroke-dashoffset='" + (-okLen).toFixed(1) + "'></circle>" +
+                  (remLen > 0 ? "<circle cx='90' cy='90' r='" + r + "' fill='none' stroke='var(--text-muted)' stroke-opacity='0.35' stroke-width='18' stroke-dasharray='" + remLen.toFixed(1) + " " + circ.toFixed(1) + "' stroke-dashoffset='" + (-(okLen + errLen)).toFixed(1) + "'></circle>" : "") +
+                "</svg>" +
+                "<div class='donut-center'><div class='donut-pct'>" + donePct + "%</div><div class='donut-sub'>" + (isAll ? "All attempts" : "Completed") + "</div></div>" +
+              "</div>" +
+              "<div class='legend-list'>" +
+                "<div class='stats-row' style='margin-bottom:0;'>" +
+                  "<div class='stats-mode-toggle' role='group' aria-label='Statistics scope'>" +
+                    "<button id='modeLastBtn' type='button' class='stats-mode-btn " + (!isAll ? "active" : "") + "'>Last attempt</button>" +
+                    "<button id='modeAllBtn' type='button' class='stats-mode-btn " + (isAll ? "active" : "") + "'>All attempts</button>" +
+                  "</div>" +
+                  "<button id='l5ClearStatsBtn' type='button' class='btn'>Clear stats</button>" +
+                "</div>" +
+                "<div class='legend-row'><div class='legend-left'><span class='legend-dot ok'></span><span style='color:var(--green);font-weight:800;'>Correct</span></div><strong>" + okPct + "% (" + curCorrect + " / " + (isAll ? completedTasks : maxTotal) + ")</strong></div>" +
+                "<div class='legend-row'><div class='legend-left'><span class='legend-dot err'></span><span style='color:var(--red);font-weight:800;'>Incorrect</span></div><strong>" + errPct + "% (" + curWrong + " / " + (isAll ? completedTasks : maxTotal) + ")</strong></div>" +
+                "<div class='legend-row'><div class='legend-left'><span class='legend-dot rem'></span><span style='color:var(--text-muted);font-weight:800;'>" + (isAll ? "Completed tasks" : "Not completed") + "</span></div><strong>" + (isAll ? "100% (" + completedTasks + " / " + completedTasks + ")" : donePct + "% completed (" + completedTasks + " / " + maxTotal + ") · " + remPct + "% left") + "</strong></div>" +
+                "<div class='lesson-progress-meta'><span>Completed tasks: " + completedTasks + " / " + maxTotal + " (" + donePct + "%)</span><span>Updated: " + updatedLabel + "</span></div>" +
+              "</div>" +
+            "</div>" +
+            "<div class='test-breakdown-grid'>" + cardsHtml + "</div>";
+          const clearBtn = containerEl.querySelector("#l5ClearStatsBtn");
+          if (clearBtn) clearBtn.addEventListener("click", clearStats);
+          const lastBtn = containerEl.querySelector("#modeLastBtn");
+          const allBtn = containerEl.querySelector("#modeAllBtn");
+          if (lastBtn) lastBtn.addEventListener("click", function () { viewMode = "last"; render(); });
+          if (allBtn) allBtn.addEventListener("click", function () { viewMode = "all"; render(); });
+        }
+        render();
+        return { recordCheck: recordCheck, clearStats: clearStats, render: render };
+      }
+
+      const l5Progress = createLessonProgressTracker();
+
+      // "Finish homework": saves a snapshot that the home page reads (finished lessons only)
+      (function () {
+        const id = "lesson-5";
+        const button = document.getElementById("finishLessonBtn");
+        const status = document.getElementById("finishLessonStatus");
+        function read() { try { return JSON.parse(localStorage.getItem(PORTAL_PROGRESS_KEY)) || {}; } catch (_) { return {}; } }
+        function show() {
+          const rec = (read().lessons || {})[id];
+          const f = rec && rec.finished;
+          status.textContent = f ? "Finished " + new Date(f.at).toLocaleDateString() + ": " + f.correct + " correct, " + f.wrong + " wrong, " + (f.correct + f.wrong) + " / " + f.total + " done. Press again to update." : "";
+        }
+        button.addEventListener("click", function () {
+          const store = read();
+          const rec = (store.lessons || {})[id];
+          if (!rec || !rec.totals || !rec.totals.checkedTotal) { status.textContent = "Check at least one test first."; return; }
+          rec.finished = { at: new Date().toISOString(), correct: rec.totals.correct, wrong: rec.totals.wrong, total: rec.totals.maxPossible };
+          try { localStorage.setItem(PORTAL_PROGRESS_KEY, JSON.stringify(store)); show(); }
+          catch (_) { status.textContent = "Could not save in this browser."; }
+        });
+        document.getElementById("panelStats").addEventListener("click", function (e) { if (e.target !== button) show(); });
+        document.querySelectorAll(".tab-btn").forEach(function (t) { t.addEventListener("click", show); });
+        show();
+      })();
+
       const sidebarEl = document.getElementById("sidebar");
       const backdropEl = document.getElementById("sidebarBackdrop");
       const mobileActiveTitle = document.getElementById("mobileActiveTitle");
@@ -837,29 +1064,14 @@
       const lessonHoverPopover = document.getElementById("lessonHoverPopover");
       let lessonPopoverTimer = null;
 
-      function openLessonPopover() {
-        clearTimeout(lessonPopoverTimer);
-        lessonHoverPopover.classList.remove("hidden");
-        lessonBrandCard.classList.add("is-open");
-        lessonBrandCard.setAttribute("aria-expanded", "true");
-      }
-
+      function openLessonPopover() { clearTimeout(lessonPopoverTimer); lessonHoverPopover.classList.remove("hidden"); lessonBrandCard.classList.add("is-open"); lessonBrandCard.setAttribute("aria-expanded", "true"); }
       function scheduleCloseLessonPopover(delay) {
         clearTimeout(lessonPopoverTimer);
-        lessonPopoverTimer = setTimeout(function () {
-          lessonHoverPopover.classList.add("hidden");
-          lessonBrandCard.classList.remove("is-open");
-          lessonBrandCard.setAttribute("aria-expanded", "false");
-        }, delay !== undefined ? delay : 90);
+        lessonPopoverTimer = setTimeout(function () { lessonHoverPopover.classList.add("hidden"); lessonBrandCard.classList.remove("is-open"); lessonBrandCard.setAttribute("aria-expanded", "false"); }, delay !== undefined ? delay : 90);
       }
-
       lessonBrandCard.addEventListener("mouseenter", openLessonPopover);
       lessonBrandCard.addEventListener("focus", openLessonPopover);
-      lessonBrandCard.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (lessonHoverPopover.classList.contains("hidden")) openLessonPopover();
-        else scheduleCloseLessonPopover(0);
-      });
+      lessonBrandCard.addEventListener("click", function (e) { e.stopPropagation(); if (lessonHoverPopover.classList.contains("hidden")) openLessonPopover(); else scheduleCloseLessonPopover(0); });
       lessonBrandCard.addEventListener("mouseleave", function () { scheduleCloseLessonPopover(90); });
       lessonHoverPopover.addEventListener("mouseenter", openLessonPopover);
       lessonHoverPopover.addEventListener("mouseleave", function () { scheduleCloseLessonPopover(90); });
@@ -871,29 +1083,20 @@
         test2: { title: "4. Test 2: Word Bank", btn: document.getElementById("tabBtnTest2"), panel: document.getElementById("panelTest2") },
         test3: { title: "5. Test 3: Fill-in", btn: document.getElementById("tabBtnTest3"), panel: document.getElementById("panelTest3") },
         truefalse: { title: "6. True/False", btn: document.getElementById("tabBtnTrueFalse"), panel: document.getElementById("panelTrueFalse") },
-        links: { title: "7. Useful Links", btn: document.getElementById("tabBtnLinks"), panel: document.getElementById("panelUsefulLinks") }
+        links: { title: "7. Useful Links", btn: document.getElementById("tabBtnLinks"), panel: document.getElementById("panelUsefulLinks") },
+        stats: { title: "8. Lesson Summary", btn: document.getElementById("tabBtnStats"), panel: document.getElementById("panelStats") }
       };
-
       function stopSpeech() { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {} }
       function closeSidebar() { sidebarEl.classList.remove("open"); backdropEl.classList.remove("open"); }
       document.getElementById("mobileMenuBtn").addEventListener("click", function () { sidebarEl.classList.toggle("open"); backdropEl.classList.toggle("open"); });
       backdropEl.addEventListener("click", closeSidebar);
-
       const selectionPopoverEl = document.getElementById("selectionPopover");
       function switchTab(name) {
         if (!tabs[name]) return;
-        stopSpeech();
-        scheduleCloseLessonPopover(0);
-        selectionPopoverEl.classList.add("hidden");
-        Object.keys(tabs).forEach(function (k) {
-          tabs[k].panel.classList.toggle("hidden", k !== name);
-          tabs[k].btn.classList.toggle("active", k === name);
-        });
-        mobileActiveTitle.textContent = tabs[name].title;
-        closeSidebar();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        stopSpeech(); scheduleCloseLessonPopover(0); selectionPopoverEl.classList.add("hidden");
+        Object.keys(tabs).forEach(function (k) { tabs[k].panel.classList.toggle("hidden", k !== name); tabs[k].btn.classList.toggle("active", k === name); });
+        mobileActiveTitle.textContent = tabs[name].title; if (name === "stats") l5Progress.render(); closeSidebar(); window.scrollTo({ top: 0, behavior: "smooth" });
       }
-
       Object.keys(tabs).forEach(function (k) { tabs[k].btn.addEventListener("click", function () { switchTab(k); }); });
       document.getElementById("goToVocabBtn").addEventListener("click", function () { switchTab("vocab"); });
       document.getElementById("goToTest1FromVocabBtn").addEventListener("click", function () { switchTab("test1"); });
@@ -901,7 +1104,6 @@
       document.getElementById("goToTest3Btn").addEventListener("click", function () { switchTab("test3"); });
       document.getElementById("goToLinksBtn").addEventListener("click", function () { switchTab("links"); });
 
-      /* Theme Toggle */
       const themeToggleBtn = document.getElementById("themeToggleBtn");
       let currentTheme = "light";
       function applyTheme(m) {
@@ -913,88 +1115,63 @@
       }
       themeToggleBtn.addEventListener("click", function () { applyTheme(currentTheme === "dark" ? "light" : "dark"); });
 
-      /* Ask AI Popover + Voice Dictation */
       const askAiBtn = document.getElementById("askAiBtn");
       const askAiPopover = document.getElementById("askAiPopover");
       const aiPromptInput = document.getElementById("aiPromptInput");
       const aiStatusText = document.getElementById("aiStatusText");
-      let aiMicLang = "uk-UA";
+      let lastSelectedText = "";
+      let speechLang = "uk-UA";
 
-      askAiBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const isHidden = askAiPopover.classList.toggle("hidden");
-        askAiBtn.setAttribute("aria-expanded", String(!isHidden));
-      });
-      document.getElementById("askAiCloseBtn").addEventListener("click", function () { askAiPopover.classList.add("hidden"); askAiBtn.setAttribute("aria-expanded", "false"); });
-      document.getElementById("aiLangUkBtn").addEventListener("click", function () { aiMicLang = "uk-UA"; this.classList.add("active"); document.getElementById("aiLangEnBtn").classList.remove("active"); });
-      document.getElementById("aiLangEnBtn").addEventListener("click", function () { aiMicLang = "en-US"; this.classList.add("active"); document.getElementById("aiLangUkBtn").classList.remove("active"); });
+      askAiBtn.addEventListener("click", function (e) { e.stopPropagation(); const open = askAiPopover.classList.toggle("hidden"); askAiBtn.setAttribute("aria-expanded", String(!open)); });
+      document.getElementById("askAiCloseBtn").addEventListener("click", function () { askAiPopover.classList.add("hidden"); });
       document.getElementById("aiUseSelectionBtn").addEventListener("click", function () {
-        const sel = window.getSelection ? String(window.getSelection().toString() || "").trim() : "";
-        if (!sel) { aiStatusText.textContent = "Select some English text first."; return; }
-        aiPromptInput.value = "Explain this in Ukrainian with examples: " + sel;
-        aiStatusText.textContent = "Selection inserted.";
+        if (lastSelectedText) { aiPromptInput.value = "Explain this in English and Ukrainian: " + lastSelectedText; aiStatusText.textContent = "Inserted selection."; }
+        else { aiStatusText.textContent = "Select English text first."; }
       });
+      document.getElementById("aiLangUkBtn").addEventListener("click", function () { speechLang = "uk-UA"; this.classList.add("active"); document.getElementById("aiLangEnBtn").classList.remove("active"); });
+      document.getElementById("aiLangEnBtn").addEventListener("click", function () { speechLang = "en-US"; this.classList.add("active"); document.getElementById("aiLangUkBtn").classList.remove("active"); });
       document.getElementById("aiCopyPromptBtn").addEventListener("click", function () {
         const t = (aiPromptInput.value || "").trim();
         if (!t) { aiStatusText.textContent = "Type a prompt first."; return; }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(t).then(function () { aiStatusText.textContent = "Prompt copied."; }).catch(function () { aiStatusText.textContent = "Copy unavailable."; });
-        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t); }
+          else { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); }
+          aiStatusText.textContent = "Copied to clipboard.";
+        } catch (_) { aiStatusText.textContent = "Copy ready."; }
       });
       document.querySelectorAll(".ai-provider-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const url = btn.getAttribute("data-url");
-          const promptText = (aiPromptInput.value || "").trim();
-          if (promptText && navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(promptText).catch(function () {});
-          }
+          const t = (aiPromptInput.value || "").trim();
+          if (t && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
           window.open(url, "_blank", "noopener,noreferrer");
-          aiStatusText.textContent = promptText ? "Prompt copied — paste into AI tab." : "Opened AI chat.";
+          aiStatusText.textContent = t ? "Prompt copied — paste in chat." : "Opened AI chat.";
         });
       });
-
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let activeRec = null;
       document.querySelectorAll(".ai-mic-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          if (!SpeechRec) { aiStatusText.textContent = "Voice dictation is not supported here."; return; }
-          if (activeRec) { activeRec.stop(); activeRec = null; return; }
-          const rec = new SpeechRec();
-          rec.lang = aiMicLang;
-          rec.interimResults = false;
-          activeRec = rec;
-          aiStatusText.textContent = "Listening (" + aiMicLang + ")...";
-          rec.onresult = function (ev) {
-            const transcript = ev.results[0][0].transcript;
-            aiPromptInput.value = (aiPromptInput.value ? aiPromptInput.value + " " : "") + transcript;
-            aiStatusText.textContent = "Dictated.";
-          };
-          rec.onerror = function () { aiStatusText.textContent = "Mic error."; };
-          rec.onend = function () { activeRec = null; };
-          rec.start();
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { aiStatusText.textContent = "Voice input not supported here."; return; }
+          try {
+            const rec = new SR(); rec.lang = speechLang;
+            aiStatusText.textContent = "Listening...";
+            rec.onresult = function (ev) { const tr = ev.results[0][0].transcript; aiPromptInput.value = (aiPromptInput.value ? aiPromptInput.value + " " : "") + tr; aiStatusText.textContent = "Added voice text."; };
+            rec.onerror = function () { aiStatusText.textContent = "Mic error or denied."; };
+            rec.start();
+          } catch (_) { aiStatusText.textContent = "Unable to start mic."; }
         });
       });
 
       document.addEventListener("click", function (e) {
         if (!lessonHoverPopover.classList.contains("hidden") && !lessonHoverPopover.contains(e.target) && !lessonBrandCard.contains(e.target)) scheduleCloseLessonPopover(0);
-        if (!selectionPopoverEl.contains(e.target)) selectionPopoverEl.classList.add("hidden");
+        if (!selectionPopoverEl.contains(e.target) && !String(window.getSelection() || "").trim()) selectionPopoverEl.classList.add("hidden");
       });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { scheduleCloseLessonPopover(0); askAiPopover.classList.add("hidden"); selectionPopoverEl.classList.add("hidden"); } });
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          scheduleCloseLessonPopover(0);
-          askAiPopover.classList.add("hidden");
-          askAiBtn.setAttribute("aria-expanded", "false");
-          selectionPopoverEl.classList.add("hidden");
-        }
-      });
-
-      /* 1. Grammar */
       let grammarLang = "en";
       function renderGrammar() {
         const isUa = grammarLang === "ua";
-        document.getElementById("langEnBtn").classList.toggle("active", !isUa);
-        document.getElementById("langUaBtn").classList.toggle("active", isUa);
+        document.getElementById("langEnBtn").classList.toggle("active", !isUa); document.getElementById("langUaBtn").classList.toggle("active", isUa);
         document.getElementById("grammarIntroText").textContent = isUa ? "Сполучники причини та наслідку: іменникові групи та підрядні речення." : "Cause and effect connectors: noun phrases vs. clauses.";
         document.getElementById("grammarTableBody").innerHTML = grammarRows.map(function (r) {
           return "<tr><td class='grammar-word'>" + r.word + "</td><td><span class='form-pill " + (r.formType === "noun" ? "form-noun" : "form-clause") + "'>" + (isUa ? r.formUa : r.formEn) + "</span></td><td>" + r.example + "<div class='grammar-note'>" + (isUa ? r.expUa : r.expEn) + "</div></td></tr>";
@@ -1007,8 +1184,7 @@
       document.getElementById("langEnBtn").addEventListener("click", function () { grammarLang = "en"; renderGrammar(); });
       document.getElementById("langUaBtn").addEventListener("click", function () { grammarLang = "ua"; renderGrammar(); });
 
-      /* 2. Vocabulary */
-      let hideVocabExamples = false;
+      let hideVocabExamples = true;
       function renderVocab() {
         document.getElementById("vocabToggleExamplesBtn").textContent = hideVocabExamples ? "Show examples" : "Hide examples";
         const list = document.getElementById("vocabList"); list.innerHTML = "";
@@ -1021,11 +1197,10 @@
           const btn = document.createElement("button"); btn.type = "button"; btn.className = "audio-btn"; btn.textContent = "🔊";
           btn.addEventListener("click", function () {
             stopSpeech();
-            if (!("speechSynthesis" in window)) { st.textContent = "Audio unavailable."; return; }
+            if (!("speechSynthesis" in window)) return;
             const u = new SpeechSynthesisUtterance(item.example); u.lang = "en-US";
             btn.classList.add("speaking"); st.textContent = "Playing...";
             u.onend = function () { btn.classList.remove("speaking"); st.textContent = ""; };
-            u.onerror = function () { btn.classList.remove("speaking"); st.textContent = ""; };
             window.speechSynthesis.speak(u);
           });
           acts.appendChild(st); acts.appendChild(btn); row.appendChild(acts); card.appendChild(row);
@@ -1035,17 +1210,14 @@
       }
       document.getElementById("vocabToggleExamplesBtn").addEventListener("click", function () { hideVocabExamples = !hideVocabExamples; renderVocab(); });
 
-      /* 3. Test 1 */
-      let t1Set = 0, t1Answers = {}, t1Checked = false;
+      let t1Answers = {}, t1Checked = false;
+      function computeT1Correct() { let c = 0; t1Current.forEach(function (q) { if (t1Answers[q.id] === q.answer) c += 1; }); return c; }
       function renderTest1() {
-        const data = test1Pool[t1Set];
+        const data = t1Current;
         const answered = Object.keys(t1Answers).length;
-        let correct = 0;
-        if (t1Checked) data.forEach(function (q) { if (t1Answers[q.id] === q.answer) correct += 1; });
-        document.getElementById("t1SetLabel").textContent = String(t1Set + 1);
-        document.getElementById("t1Answered").textContent = String(answered);
-        document.getElementById("t1Score").textContent = t1Checked ? String(correct) : "0";
-        document.getElementById("t1BottomScore").textContent = t1Checked ? String(correct) : "0";
+        const correct = t1Checked ? computeT1Correct() : 0;
+        document.getElementById("t1Score").textContent = String(correct);
+        document.getElementById("t1BottomScore").textContent = String(correct);
         document.getElementById("t1ProgressBar").style.width = String((answered / data.length) * 100) + "%";
         const list = document.getElementById("t1QuestionsList"); list.innerHTML = "";
         const card = document.createElement("div"); card.className = "merged-questions-card";
@@ -1067,25 +1239,22 @@
         });
         list.appendChild(card);
         document.getElementById("t1CompletionBanner").classList.toggle("hidden", !t1Checked);
-        document.getElementById("t1CompletionText").textContent = "Score: " + correct + " / " + data.length;
+        document.getElementById("t1CompletionText").textContent = "Score: " + correct + " / " + data.length + " (" + Math.round((correct / data.length) * 100) + "%)";
       }
       function resetTest1() { t1Answers = {}; t1Checked = false; renderTest1(); }
-      document.getElementById("t1CheckBtn").addEventListener("click", function () { t1Checked = true; renderTest1(); });
-      document.getElementById("t1ChangeBtn").addEventListener("click", function () { t1Set = (t1Set + 1) % test1Pool.length; resetTest1(); });
+      document.getElementById("t1CheckBtn").addEventListener("click", function () { t1Checked = true; renderTest1(); l5Progress.recordCheck("test1", { correct: computeT1Correct(), total: t1Current.length, setIndex: 0 }); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("t1ChangeBtn").addEventListener("click", function () { t1Current = pickRandom10(test1Bank30); resetTest1(); });
       document.getElementById("t1ResetBtn").addEventListener("click", resetTest1);
       document.getElementById("t1ResetBottomBtn").addEventListener("click", resetTest1);
 
-      /* 4. Test 2 */
-      let t2Set = 0, t2Slots = {}, t2Checked = false, selectedWord = null, draggedWord = null;
+      let t2Slots = {}, t2Checked = false, selectedWord = null, draggedWord = null;
+      function computeT2Correct() { let c = 0; t2Current.forEach(function (q) { if (t2Slots[q.id] === q.answer) c += 1; }); return c; }
       function renderTest2() {
-        const data = test2Pool[t2Set];
+        const data = t2Current;
         const placed = Object.keys(t2Slots).length;
-        let correct = 0;
-        if (t2Checked) data.forEach(function (q) { if (t2Slots[q.id] === q.answer) correct += 1; });
-        document.getElementById("t2SetLabel").textContent = String(t2Set + 1);
-        document.getElementById("t2Placed").textContent = String(placed);
-        document.getElementById("t2Score").textContent = t2Checked ? String(correct) : "0";
-        document.getElementById("t2BottomScore").textContent = t2Checked ? String(correct) : "0";
+        const correct = t2Checked ? computeT2Correct() : 0;
+        document.getElementById("t2Score").textContent = String(correct);
+        document.getElementById("t2BottomScore").textContent = String(correct);
         document.getElementById("t2ProgressBar").style.width = String((placed / data.length) * 100) + "%";
         const bank = document.getElementById("t2WordBank"); bank.innerHTML = "";
         connectors.forEach(function (w) {
@@ -1121,30 +1290,51 @@
         });
         list.appendChild(card);
         document.getElementById("t2CompletionBanner").classList.toggle("hidden", !t2Checked);
-        document.getElementById("t2CompletionText").textContent = "Score: " + correct + " / " + data.length;
+        document.getElementById("t2CompletionText").textContent = "Score: " + correct + " / " + data.length + " (" + Math.round((correct / data.length) * 100) + "%)";
       }
       function resetTest2() { t2Slots = {}; t2Checked = false; selectedWord = null; draggedWord = null; renderTest2(); }
-      document.getElementById("t2CheckBtn").addEventListener("click", function () { t2Checked = true; renderTest2(); });
-      document.getElementById("t2ChangeBtn").addEventListener("click", function () { t2Set = (t2Set + 1) % test2Pool.length; resetTest2(); });
+      document.getElementById("t2CheckBtn").addEventListener("click", function () { t2Checked = true; renderTest2(); l5Progress.recordCheck("test2", { correct: computeT2Correct(), total: t2Current.length, setIndex: 0 }); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("t2ChangeBtn").addEventListener("click", function () { t2Current = pickRandom10(test2Bank30); resetTest2(); });
       document.getElementById("t2ResetBtn").addEventListener("click", resetTest2);
       document.getElementById("t2ResetBottomBtn").addEventListener("click", resetTest2);
       document.getElementById("t2RestartBannerBtn").addEventListener("click", resetTest2);
 
-      /* 5. Test 3 */
-      let t3Set = 0, t3Values = {}, t3Checked = false;
+      let t3Values = {}, t3Checked = false;
+      function computeT3Correct() { let c = 0; t3Current.forEach(function (q) { if (norm(t3Values[q.id]) === norm(q.answer)) c += 1; }); return c; }
       function updateTest3Stats() {
-        const data = test3Pool[t3Set];
-        let filled = 0, correct = 0;
-        data.forEach(function (q) { if (norm(t3Values[q.id])) filled += 1; if (t3Checked && norm(t3Values[q.id]) === norm(q.answer)) correct += 1; });
+        const data = t3Current;
+        let filled = 0;
+        data.forEach(function (q) { if (norm(t3Values[q.id])) filled += 1; });
+        const correct = t3Checked ? computeT3Correct() : 0;
         document.getElementById("t3Checked").textContent = String(filled);
-        document.getElementById("t3Score").textContent = t3Checked ? String(correct) : "0";
-        document.getElementById("t3BottomScore").textContent = t3Checked ? String(correct) : "0";
+        document.getElementById("t3Score").textContent = String(correct);
+        document.getElementById("t3BottomScore").textContent = String(correct);
         document.getElementById("t3ProgressBar").style.width = String((filled / data.length) * 100) + "%";
         return correct;
       }
+      // Test 3 translations, keyed by answer. A question can override with its own ua: "..." field.
+      const test3Translations = {"because of": "через", "due to": "внаслідок", "as a result of": "у результаті", "owing to": "з огляду на", "since": "оскільки", "therefore": "отже", "as": "бо", "for this reason": "з цієї причини", "that's why": "ось чому", "because": "тому що"};
+      // Each Test 3 box is only as wide as its text, plus the translation when it is shown
+      function sizeT3Fields() {
+        const ctx = document.createElement("canvas").getContext("2d");
+        const phone = window.matchMedia("(max-width: 680px)").matches;
+        const shown = document.getElementById("panelTest3").classList.contains("show-ua");
+        document.querySelectorAll("#t3QuestionsList .t3-field").forEach(function (field) {
+          const inp = field.querySelector("input"), ua = field.querySelector(".t3-ua");
+          const cs = getComputedStyle(inp);
+          ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+          const text = Math.max(ctx.measureText(inp.placeholder).width, ctx.measureText(inp.value).width);
+          let extra = 0;
+          if (ua && shown && !phone) { ctx.font = getComputedStyle(ua).font || ctx.font; extra = Math.ceil(ctx.measureText(ua.textContent).width) + 14; }
+          inp.style.paddingRight = (10 + extra) + "px";
+          inp.style.width = Math.max(64, Math.ceil(text) + extra + 30) + "px";
+        });
+      }
+      document.getElementById("t3QuestionsList").addEventListener("input", sizeT3Fields);
+      window.addEventListener("resize", sizeT3Fields);
+      if (document.fonts) document.fonts.ready.then(sizeT3Fields);
       function renderTest3() {
-        const data = test3Pool[t3Set];
-        document.getElementById("t3SetLabel").textContent = String(t3Set + 1);
+        const data = t3Current;
         const correct = updateTest3Stats();
         const list = document.getElementById("t3QuestionsList"); list.innerHTML = "";
         const card = document.createElement("div"); card.className = "merged-questions-card";
@@ -1155,39 +1345,27 @@
           const wrap = document.createElement("div"); wrap.className = "q-text";
           if (q.before) wrap.appendChild(document.createTextNode(q.before));
           const inp = document.createElement("input"); inp.type = "text"; inp.className = "fill-input" + (t3Checked ? (isOk ? " is-correct" : " is-wrong") : "");
-          inp.value = val; inp.placeholder = "type phrase"; inp.disabled = t3Checked;
+          inp.value = val; inp.placeholder = String(q.answer).trim().split(/\s+/).map(function (w) { return w.charAt(0) + w.slice(1).replace(/[A-Za-z]/g, " _"); }).join("\u2003 \u2003"); if (!String(q.before || "").trim()) inp.placeholder = inp.placeholder.charAt(0).toUpperCase() + inp.placeholder.slice(1); inp.disabled = t3Checked;
           inp.addEventListener("input", function () { t3Values[q.id] = inp.value; updateTest3Stats(); });
-          wrap.appendChild(inp); if (q.after) wrap.appendChild(document.createTextNode(q.after));
+          const field = document.createElement("span"); field.className = "t3-field"; field.appendChild(inp); wrap.appendChild(field); const ua = q.ua || test3Translations[norm(q.answer)]; if (ua) { const hint = document.createElement("span"); hint.className = "t3-ua"; hint.textContent = "(" + ua + ")"; field.appendChild(hint); } if (q.after) wrap.appendChild(document.createTextNode(q.after));
           header.appendChild(wrap); row.appendChild(header);
           if (t3Checked) { const exp = document.createElement("div"); exp.className = "explanation " + (isOk ? "correct" : "wrong"); exp.textContent = (isOk ? "Correct! " : "Answer: " + q.answer + ". ") + q.explanation; row.appendChild(exp); }
           card.appendChild(row);
         });
         list.appendChild(card);
+        sizeT3Fields();
         document.getElementById("t3CompletionBanner").classList.toggle("hidden", !t3Checked);
-        document.getElementById("t3CompletionText").textContent = "Score: " + correct + " / " + data.length;
+        document.getElementById("t3CompletionText").textContent = "Score: " + correct + " / " + data.length + " (" + Math.round((correct / data.length) * 100) + "%)";
       }
+      document.getElementById("t3TranslateBtn").addEventListener("click", function () { const on = document.getElementById("panelTest3").classList.toggle("show-ua"); this.textContent = on ? "Hide translation" : "Show translation"; this.setAttribute("aria-pressed", String(on)); sizeT3Fields(); });
       function resetTest3() { t3Values = {}; t3Checked = false; renderTest3(); }
-      document.getElementById("t3CheckBtn").addEventListener("click", function () { t3Checked = true; renderTest3(); });
-      document.getElementById("t3ChangeBtn").addEventListener("click", function () { t3Set = (t3Set + 1) % test3Pool.length; resetTest3(); });
+      document.getElementById("t3CheckBtn").addEventListener("click", function () { t3Checked = true; renderTest3(); l5Progress.recordCheck("test3", { correct: computeT3Correct(), total: t3Current.length, setIndex: 0 }); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("t3ChangeBtn").addEventListener("click", function () { t3Current = pickRandom10(test3Bank30); resetTest3(); });
       document.getElementById("t3ResetBtn").addEventListener("click", resetTest3);
       document.getElementById("t3ResetBottomBtn").addEventListener("click", resetTest3);
       document.getElementById("t3RestartBannerBtn").addEventListener("click", resetTest3);
 
-      /* 6. True / False */
-      const tfReadingItems = [
-        { id: "r1", text: "1. Breakdowns usually begin with one dramatic error.", answer: "false" },
-        { id: "r2", text: "2. Unspoken assumptions can multiply revisions.", answer: "true" },
-        { id: "r3", text: "3. Supply delays made meetings calmer.", answer: "false" },
-        { id: "r4", text: "4. The lead suggested a cooling-off window.", answer: "true" },
-        { id: "r5", text: "5. Everyone welcomed the pause with zero concern.", answer: "false" },
-        { id: "r6", text: "6. Clear boundaries helped the next handoff.", answer: "true" }
-      ];
-      const tfAudioRecordings = {
-        A: { label: "Recording A", script: "Because of conflicting revisions, the handoff stalled.", items: [{ id: "a1", text: "1. Conflicting revisions caused the stall.", answer: "true" }, { id: "a2", text: "2. They cooled off for two months.", answer: "false" }, { id: "a3", text: "3. A short pause helped.", answer: "true" }, { id: "a4", text: "4. Speaker used 'because of'.", answer: "true" }, { id: "a5", text: "5. Project was canceled.", answer: "false" }, { id: "a6", text: "6. No phrasal verbs appear.", answer: "false" }] },
-        B: { label: "Recording B", script: "Since we couldn't work through the scope change, we moved sign-off to Monday.", items: [{ id: "b1", text: "1. Resolved immediately on the call.", answer: "false" }, { id: "b2", text: "2. Sign-off moved to Monday.", answer: "true" }, { id: "b3", text: "3. Missing specs contributed.", answer: "true" }, { id: "b4", text: "4. Met in person on Sunday.", answer: "false" }, { id: "b5", text: "5. Used 'since' for reason.", answer: "true" }, { id: "b6", text: "6. Skipped spec review.", answer: "false" }] }
-      };
       let tfActiveAudio = "A", tfReadingState = {}, tfReadingChecked = false, tfAudioState = { A: {}, B: {} }, tfAudioChecked = { A: false, B: false };
-
       function buildTfRows(containerId, items, stateMap, checkedFlag) {
         const c = document.getElementById(containerId); c.innerHTML = ""; let score = 0;
         items.forEach(function (item) {
@@ -1205,7 +1383,6 @@
         });
         return score;
       }
-
       function renderTrueFalse() {
         const rScore = buildTfRows("tfReadingList", tfReadingItems, tfReadingState, tfReadingChecked);
         document.getElementById("tfReadingScore").textContent = String(rScore);
@@ -1216,37 +1393,42 @@
         const aScore = buildTfRows("tfAudioList", rec.items, tfAudioState[tfActiveAudio], tfAudioChecked[tfActiveAudio]);
         document.getElementById("tfAudioScore").textContent = String(aScore);
         document.getElementById("tfTotalScore").textContent = String(rScore + aScore);
+        return { rScore: rScore, aScore: aScore, rec: rec };
       }
-
-      document.getElementById("tfReadingCheckBtn").addEventListener("click", function () { tfReadingChecked = true; renderTrueFalse(); });
+      document.getElementById("tfReadingCheckBtn").addEventListener("click", function () { tfReadingChecked = true; const res = renderTrueFalse(); l5Progress.recordCheck("tfReading", { correct: res.rScore, total: tfReadingItems.length }); });
       document.getElementById("tfReadingResetBtn").addEventListener("click", function () { tfReadingState = {}; tfReadingChecked = false; renderTrueFalse(); });
       document.getElementById("tfAudioBtnA").addEventListener("click", function () { tfActiveAudio = "A"; renderTrueFalse(); });
       document.getElementById("tfAudioBtnB").addEventListener("click", function () { tfActiveAudio = "B"; renderTrueFalse(); });
-      document.getElementById("tfAudioCheckBtn").addEventListener("click", function () { tfAudioChecked[tfActiveAudio] = true; renderTrueFalse(); });
+      document.getElementById("tfAudioCheckBtn").addEventListener("click", function () { tfAudioChecked[tfActiveAudio] = true; const res = renderTrueFalse(); l5Progress.recordCheck("tfAudio", { correct: res.aScore, total: res.rec.items.length, setIndex: tfActiveAudio === "B" ? 1 : 0 }); });
       document.getElementById("tfAudioResetBtn").addEventListener("click", function () { tfAudioState[tfActiveAudio] = {}; tfAudioChecked[tfActiveAudio] = false; renderTrueFalse(); });
       document.getElementById("tfPlayAudioBtn").addEventListener("click", function () { stopSpeech(); if ("speechSynthesis" in window) window.speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(tfAudioRecordings[tfActiveAudio].script), { lang: "en-US" })); });
       document.getElementById("tfStopAudioBtn").addEventListener("click", stopSpeech);
 
-      /* Selection Translation Popover */
       document.getElementById("selectionPopoverClose").addEventListener("click", function () { selectionPopoverEl.classList.add("hidden"); });
       document.addEventListener("mouseup", function (e) {
         if (selectionPopoverEl.contains(e.target) || askAiPopover.contains(e.target)) return;
         const sel = window.getSelection ? String(window.getSelection().toString() || "").trim() : "";
-        if (!sel || sel.length > 80 || !/[A-Za-z]/.test(sel)) { selectionPopoverEl.classList.add("hidden"); return; }
+        if (!sel || sel.length > 450 || !/[A-Za-z]/.test(sel)) { selectionPopoverEl.classList.add("hidden"); return; }
+        lastSelectedText = sel;
         const r = window.getSelection().getRangeAt(0).getBoundingClientRect();
         document.getElementById("selectionSourceText").textContent = sel;
+        const key = norm(sel);
+        const vocabMatch = vocabData.find(function (v) { return norm(v.phrase) === key; });
+        const local = quickTranslations[key] || (vocabMatch ? vocabMatch.ua : "");
+        const out = document.getElementById("selectionTranslatedText");
+        out.textContent = local || "Translating...";
         selectionPopoverEl.style.left = Math.min(window.innerWidth - 320, Math.max(12, r.left)) + "px";
         selectionPopoverEl.style.top = Math.min(window.innerHeight - 100, Math.max(12, r.bottom + 8)) + "px";
         selectionPopoverEl.classList.remove("hidden");
-        document.getElementById("selectionTranslatedText").textContent = "EN selection ready";
+        if (local) return;
+        function still() { return document.getElementById("selectionSourceText").textContent === sel; }
+        fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(sel) + "&langpair=en|uk")
+          .then(function (res) { return res.json(); })
+          .then(function (d) { if (still()) out.textContent = (Number(d.responseStatus) === 200 && d.responseData.translatedText) || "Translation unavailable"; })
+          .catch(function () { if (still()) out.textContent = "Translation unavailable (check your connection)"; });
       });
 
-      renderGrammar();
-      renderVocab();
-      renderTest1();
-      renderTest2();
-      renderTest3();
-      renderTrueFalse();
+      renderGrammar(); renderVocab(); renderTest1(); renderTest2(); renderTest3(); renderTrueFalse();
     });
   </script>
 </body>
