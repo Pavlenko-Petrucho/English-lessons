@@ -52,11 +52,28 @@
       pointer-events: none;
       z-index: 0;
       opacity: 0.72;
+      overflow: hidden;
     }
 
+    .side-art img,
     .side-art svg {
       width: 100%;
       height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .side-art .side-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .side-art.is-fallback img {
+      display: none;
+    }
+
+    .side-art.is-fallback .side-fallback {
       display: block;
     }
 
@@ -299,12 +316,12 @@
 
     .fab-ai { box-shadow: var(--shadow); }
     .fab-ai.hidden { display: none; }
-      .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
     .donut { width: 130px; height: 130px; flex-shrink: 0; }
     .stats-info { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
     .stats-note { color: var(--muted); font-size: 0.85rem; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
-      .wrap { max-width: 1320px; }
+    .wrap { max-width: 1320px; }
     .brand { font-size: 2.4rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
     .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; gap: 16px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
@@ -331,8 +348,10 @@
   </style>
 </head>
 <body>
+  <!-- Side background framing: loads local assets with SVG fallback if missing -->
   <div class="side-art side-art--left" aria-hidden="true">
-    <svg viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <img src="./assets/england-bg.jpg" alt="" onerror="this.parentElement.classList.add('is-fallback')" />
+    <svg class="side-fallback" viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="ukGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.22" />
@@ -348,7 +367,8 @@
   </div>
 
   <div class="side-art side-art--right" aria-hidden="true">
-    <svg viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <img src="./assets/usa-bg.jpg" alt="" onerror="this.parentElement.classList.add('is-fallback')" />
+    <svg class="side-fallback" viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="usGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#b91c1c" stop-opacity="0.18" />
@@ -378,61 +398,61 @@
       </div>
     </header>
 
-    
-
     <div class="layout">
-    <nav class="panel side" aria-label="Courses">
-      <div class="side-label">Courses</div>
-      <span class="course is-soon">Course A1 <small>soon</small></span>
-      <span class="course is-soon">Course A2 <small>soon</small></span>
-      <span class="course is-soon">Course B1 <small>soon</small></span>
-      <div class="b2" id="b2Menu">
-        <button type="button" class="course" id="b2Btn" aria-expanded="false" aria-controls="b2Pop">Course B2 <span>▸</span></button>
-        <div class="pop" id="b2Pop"><div class="pop-list panel" id="b2List"></div></div>
-      </div>
-      <a class="btn btn-primary" href="./vocab-trainer.html">Learn vocabulary →</a>
-      <div class="side-label">Useful links</div>
-      <div class="links">
-        <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary ↗</a>
-        <a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank" rel="noopener noreferrer">Cambridge Grammar ↗</a>
-        <a href="https://test-english.com/" target="_blank" rel="noopener noreferrer">Test-English ↗</a>
-        <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">BBC Learning English ↗</a>
-      </div>
-    </nav>
-    <div class="center">
-    <section class="resume-bar" id="resumeBar">
-      <div>
-        <strong>Last opened lesson:</strong>
-        <span id="resumeText" class="meta">Lesson 4 — Direct and Indirect Questions</span>
-      </div>
-      <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-4/index.html">Open Lesson 4 →</a>
-    </section>
+      <nav class="panel side" aria-label="Courses">
+        <div class="side-label">Courses</div>
+        <span class="course is-soon">Course A1 <small>soon</small></span>
+        <span class="course is-soon">Course A2 <small>soon</small></span>
+        <span class="course is-soon">Course B1 <small>soon</small></span>
+        <div class="b2" id="b2Menu">
+          <button type="button" class="course" id="b2Btn" aria-expanded="false" aria-controls="b2Pop">Course B2 <span>▸</span></button>
+          <div class="pop" id="b2Pop"><div class="pop-list panel" id="b2List"></div></div>
+        </div>
+        <a class="btn btn-primary" href="./vocab-trainer.html">Learn vocabulary →</a>
+        <div class="side-label">Useful links</div>
+        <div class="links">
+          <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary ↗</a>
+          <a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank" rel="noopener noreferrer">Cambridge Grammar ↗</a>
+          <a href="https://test-english.com/" target="_blank" rel="noopener noreferrer">Test-English ↗</a>
+          <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">BBC Learning English ↗</a>
+        </div>
+      </nav>
 
-    <div class="filters" role="tablist" aria-label="Lesson filter">
-      <button class="chip active" data-filter="all" type="button">All (60)</button>
-      <button class="chip" data-filter="ready" type="button">Ready</button>
-      <button class="chip" data-filter="draft" type="button">Draft</button>
-    </div>
+      <div class="center">
+        <section class="resume-bar" id="resumeBar">
+          <div>
+            <strong>Last opened lesson:</strong>
+            <span id="resumeText" class="meta">Lesson 4 — Direct and Indirect Questions</span>
+          </div>
+          <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-4/index.html">Open Lesson 4 →</a>
+        </section>
 
-    <main class="grid" id="lessonsGrid"></main>
-    </div>
-    <aside>
-    <section class="stats" aria-label="Homework statistics">
-      <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donutLabel">
-        <title id="donutLabel">Homework results</title>
-        <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface-2)" stroke-width="14"/>
-        <circle id="arcOk" cx="60" cy="60" r="48" fill="none" stroke="#16a34a" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
-        <circle id="arcBad" cx="60" cy="60" r="48" fill="none" stroke="#dc2626" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
-        <text id="donePct" x="60" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">0%</text>
-        <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--muted)">done</text>
-      </svg>
-      <div class="stats-info">
-        <strong>Homework statistics</strong>
-        <div id="statsLegend"></div>
-        <div id="statsLessons" class="stats-note"></div>
+        <div class="filters" role="tablist" aria-label="Lesson filter">
+          <button class="chip active" data-filter="all" type="button">All (60)</button>
+          <button class="chip" data-filter="ready" type="button">Ready</button>
+          <button class="chip" data-filter="draft" type="button">Draft</button>
+        </div>
+
+        <main class="grid" id="lessonsGrid"></main>
       </div>
-    </section>
-    </aside>
+
+      <aside>
+        <section class="stats" aria-label="Homework statistics">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donutLabel">
+            <title id="donutLabel">Homework results</title>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface-2)" stroke-width="14"/>
+            <circle id="arcOk" cx="60" cy="60" r="48" fill="none" stroke="#16a34a" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
+            <circle id="arcBad" cx="60" cy="60" r="48" fill="none" stroke="#dc2626" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
+            <text id="donePct" x="60" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">0%</text>
+            <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--muted)">done</text>
+          </svg>
+          <div class="stats-info">
+            <strong>Homework statistics</strong>
+            <div id="statsLegend"></div>
+            <div id="statsLessons" class="stats-note"></div>
+          </div>
+        </section>
+      </aside>
     </div>
   </div>
 
