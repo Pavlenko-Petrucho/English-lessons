@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,26 +48,28 @@
       position: fixed;
       top: 0;
       bottom: 0;
-      width: clamp(240px, 31vw, 480px);
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
+      width: clamp(220px, 28vw, 420px);
       pointer-events: none;
       z-index: 0;
+      opacity: 0.72;
+    }
+
+    .side-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .side-art--left {
       left: 0;
-      background-image: url("./assets/Background-England.jpg");
-      -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
     }
 
     .side-art--right {
       right: 0;
-      background-image: url("./assets/Background-USA.jpg");
-      -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
-      mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
     }
 
     .side-art::after {
@@ -297,38 +299,141 @@
 
     .fab-ai { box-shadow: var(--shadow); }
     .fab-ai.hidden { display: none; }
+      .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+    .donut { width: 130px; height: 130px; flex-shrink: 0; }
+    .stats-info { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
+    .stats-note { color: var(--muted); font-size: 0.85rem; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+      .wrap { max-width: 1320px; }
+    .brand { font-size: 2.4rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; gap: 16px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+    .side { padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 20; }
+    .side-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; }
+    .course { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; }
+    .course.is-soon { opacity: 0.55; }
+    button.course { cursor: pointer; }
+    .b2 { position: relative; }
+    .b2.open .course { border-color: var(--accent); background: var(--accent-soft); }
+    .pop { display: none; position: absolute; left: 100%; top: -120px; padding-left: 10px; width: 340px; }
+    .b2.open .pop { display: block; }
+    .pop-list { max-height: min(520px, 70vh); overflow-y: auto; padding: 8px; }
+    .pop-item { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.85rem; }
+    a.pop-item:hover { background: var(--accent-soft); }
+    .pop-item.is-soon { opacity: 0.55; }
+    .pop-item small { display: block; color: var(--muted); }
+    .links { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+    .links a { color: var(--accent); text-decoration: none; }
+    .stats { flex-direction: column; align-items: center; margin: 0; }
+    .stats-info { flex: none; width: 100%; }
+    @media (max-width: 1100px) { .layout { grid-template-columns: 220px minmax(0, 1fr); } .layout > aside { grid-column: 1 / -1; } }
+    @media (max-width: 720px) { .layout { grid-template-columns: minmax(0, 1fr); } .pop { position: static; width: auto; padding: 6px 0 0; } }
   </style>
 </head>
 <body>
-  <div class="side-art side-art--left" aria-hidden="true"></div>
-  <div class="side-art side-art--right" aria-hidden="true"></div>
+  <div class="side-art side-art--left" aria-hidden="true">
+    <svg viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ukGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.22" />
+          <stop offset="50%" stop-color="#0f766e" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#1e293b" stop-opacity="0.06" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="900" fill="url(#ukGrad)" />
+      <path d="M0 140 L320 140 M160 0 L160 900" stroke="#1e3a8a" stroke-opacity="0.16" stroke-width="28" />
+      <path d="M0 0 L320 900 M320 0 L0 900" stroke="#dc2626" stroke-opacity="0.09" stroke-width="10" />
+      <circle cx="160" cy="140" r="56" fill="none" stroke="#0f766e" stroke-opacity="0.2" stroke-width="4" />
+    </svg>
+  </div>
+
+  <div class="side-art side-art--right" aria-hidden="true">
+    <svg viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="usGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b91c1c" stop-opacity="0.18" />
+          <stop offset="50%" stop-color="#1d4ed8" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.06" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="900" fill="url(#usGrad)" />
+      <g fill="#dc2626" fill-opacity="0.11">
+        <rect x="0" y="60" width="320" height="22" />
+        <rect x="0" y="130" width="320" height="22" />
+        <rect x="0" y="200" width="320" height="22" />
+        <rect x="0" y="270" width="320" height="22" />
+        <rect x="0" y="340" width="320" height="22" />
+      </g>
+      <rect x="0" y="0" width="165" height="210" fill="#1e3a8a" fill-opacity="0.14" />
+    </svg>
+  </div>
 
   <div class="wrap">
     <header class="topbar">
       <div>
-        <div class="kicker">English Hub</div>
-        <h1>Lesson Selection</h1>
+        <h1 class="brand">English Hub</h1>
       </div>
       <div class="controls">
         <button id="themeToggle" type="button" aria-label="Toggle theme">☀️ Light</button>
       </div>
     </header>
 
+    
+
+    <div class="layout">
+    <nav class="panel side" aria-label="Courses">
+      <div class="side-label">Courses</div>
+      <span class="course is-soon">Course A1 <small>soon</small></span>
+      <span class="course is-soon">Course A2 <small>soon</small></span>
+      <span class="course is-soon">Course B1 <small>soon</small></span>
+      <div class="b2" id="b2Menu">
+        <button type="button" class="course" id="b2Btn" aria-expanded="false" aria-controls="b2Pop">Course B2 <span>▸</span></button>
+        <div class="pop" id="b2Pop"><div class="pop-list panel" id="b2List"></div></div>
+      </div>
+      <a class="btn btn-primary" href="./vocab-trainer.html">Learn vocabulary →</a>
+      <div class="side-label">Useful links</div>
+      <div class="links">
+        <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary ↗</a>
+        <a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank" rel="noopener noreferrer">Cambridge Grammar ↗</a>
+        <a href="https://test-english.com/" target="_blank" rel="noopener noreferrer">Test-English ↗</a>
+        <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">BBC Learning English ↗</a>
+      </div>
+    </nav>
+    <div class="center">
     <section class="resume-bar" id="resumeBar">
       <div>
         <strong>Last opened lesson:</strong>
-        <span id="resumeText" class="meta">Lesson 5 — Expressing Reasons, Causes, and Explanations</span>
+        <span id="resumeText" class="meta">Lesson 4 — Direct and Indirect Questions</span>
       </div>
-      <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-5/index.html">Open Lesson 5 →</a>
+      <a class="btn btn-primary" id="resumeLink" href="./lessons/lesson-4/index.html">Open Lesson 4 →</a>
     </section>
 
     <div class="filters" role="tablist" aria-label="Lesson filter">
-      <button class="chip active" data-filter="all" type="button">All (7)</button>
+      <button class="chip active" data-filter="all" type="button">All (60)</button>
       <button class="chip" data-filter="ready" type="button">Ready</button>
       <button class="chip" data-filter="draft" type="button">Draft</button>
     </div>
 
     <main class="grid" id="lessonsGrid"></main>
+    </div>
+    <aside>
+    <section class="stats" aria-label="Homework statistics">
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donutLabel">
+        <title id="donutLabel">Homework results</title>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface-2)" stroke-width="14"/>
+        <circle id="arcOk" cx="60" cy="60" r="48" fill="none" stroke="#16a34a" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
+        <circle id="arcBad" cx="60" cy="60" r="48" fill="none" stroke="#dc2626" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
+        <text id="donePct" x="60" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">0%</text>
+        <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--muted)">done</text>
+      </svg>
+      <div class="stats-info">
+        <strong>Homework statistics</strong>
+        <div id="statsLegend"></div>
+        <div id="statsLessons" class="stats-note"></div>
+      </div>
+    </section>
+    </aside>
+    </div>
   </div>
 
   <div class="ai-widget">
@@ -354,161 +459,232 @@
   </div>
 
   <script>
-    const LESSONS = [
-      { id: "lesson-1", code: "Lesson 1", title: "Lesson Title", status: "draft", href: "#" },
-      { id: "lesson-2", code: "Lesson 2", title: "Lesson Title", status: "draft", href: "#" },
-      { id: "lesson-3", code: "Lesson 3", title: "Lesson Title", status: "draft", href: "#" },
-      { id: "lesson-4", code: "Lesson 4", title: "Direct and Indirect Questions", status: "ready", href: "./lessons/lesson-4/index.html" },
-      { id: "lesson-5", code: "Lesson 5", title: "Expressing Reasons, Causes, and Explanations", status: "ready", href: "./lessons/lesson-5/index.html" },
-      { id: "lesson-6", code: "Lesson 6", title: "Lesson Title", status: "draft", href: "#" },
-      { id: "lesson-7", code: "Lesson 7", title: "Lesson Title", status: "draft", href: "#" }
-    ];
+    (function () {
+      // To open a new lesson, add one line here: number: "Title"
+      const READY = {
+        4: "Direct and Indirect Questions",
+        5: "Expressing Reasons, Causes, and Explanations"
+      };
+      // Progress tests: after lesson N. Change status to "ready" once the file exists.
+      const TESTS = { 11: "Lessons 1–11", 21: "Lessons 12–21", 31: "Lessons 22–31", 43: "Lessons 32–43", 53: "Lessons 44–53" };
+      const LESSONS = [];
+      let testNo = 0;
+      for (let i = 1; i <= 55; i++) {
+        LESSONS.push({ id: "lesson-" + i, code: "Lesson " + i, title: READY[i] || "Lesson Title", status: READY[i] ? "ready" : "draft", href: "./lessons/lesson-" + i + "/index.html" });
+        if (TESTS[i]) {
+          testNo++;
+          LESSONS.push({ id: "test-" + testNo, code: "📝 Progress Test", title: "Review: " + TESTS[i], status: "draft", href: "./tests/test-" + testNo + "/index.html" });
+        }
+      }
 
-    const THEME_KEY = "hub_theme";
-    const LAST_LESSON_KEY = "hub_last_lesson";
+      const THEME_KEY = "hub_theme";
+      const LAST_LESSON_KEY = "hub_last_lesson";
 
-    const themeBtn = document.getElementById("themeToggle");
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
-      themeBtn.textContent = theme === "dark" ? "🌙 Dark" : "☀️ Light";
-    }
-    let initialTheme = "light";
-    try { initialTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
-    applyTheme(initialTheme);
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-    });
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        const nextTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        try { localStorage.setItem(THEME_KEY, nextTheme); } catch (_) {}
+        themeBtn.textContent = nextTheme === "dark" ? "🌙 Dark" : "☀️ Light";
+      }
 
-    const grid = document.getElementById("lessonsGrid");
-    let currentFilter = "all";
+      let initialTheme = "light";
+      try { initialTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+      applyTheme(initialTheme);
 
-    function renderLessons() {
-      const filtered = LESSONS.filter((l) => currentFilter === "all" || l.status === currentFilter);
-      grid.innerHTML = filtered.map((l) => {
-        const isReady = l.status === "ready";
-        return `
-          <article class="card">
-            <div>
-              <span class="badge ${isReady ? "" : "draft"}">${isReady ? "Ready" : "Draft"}</span>
-              <h2>${l.code} — ${l.title}</h2>
-            </div>
-            <div class="card-footer">
-              ${isReady
-                ? `<a class="btn btn-primary" data-open-lesson="${l.id}" href="${l.href}">Open →</a>`
-                : `<button type="button" disabled style="opacity:.6;cursor:not-allowed;">Soon</button>`
-              }
-            </div>
-          </article>
-        `;
-      }).join("");
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
 
-      grid.querySelectorAll("[data-open-lesson]").forEach((el) => {
-        el.addEventListener("click", () => {
-          try { localStorage.setItem(LAST_LESSON_KEY, el.getAttribute("data-open-lesson")); } catch (_) {}
+      const grid = document.getElementById("lessonsGrid");
+      let currentFilter = "all";
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderLessons() {
+        const filtered = LESSONS.filter((l) => currentFilter === "all" || l.status === currentFilter);
+        grid.innerHTML = filtered.map((l) => {
+          const isReady = l.status === "ready";
+          return `
+            <article class="card">
+              <div>
+                <span class="badge ${isReady ? "" : "draft"}">${isReady ? "Ready" : "Draft"}</span>
+                <h2>${escapeHtml(l.code)} — ${escapeHtml(l.title)}</h2>
+              </div>
+              <div class="card-footer">
+                ${isReady
+                  ? `<a class="btn btn-primary" data-open-lesson="${escapeHtml(l.id)}" href="${escapeHtml(l.href)}">Open →</a>`
+                  : `<button type="button" disabled style="opacity:.6;cursor:not-allowed;">Soon</button>`
+                }
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-open-lesson]").forEach((el) => {
+          el.addEventListener("click", () => {
+            try { localStorage.setItem(LAST_LESSON_KEY, el.getAttribute("data-open-lesson")); } catch (_) {}
+          });
+        });
+      }
+
+      function updateResumeBar() {
+        let lastId = null;
+        try { lastId = localStorage.getItem(LAST_LESSON_KEY); } catch (_) {}
+        const preferredDefault = LESSONS.find((l) => l.id === "lesson-4") || LESSONS.find((l) => l.status === "ready") || LESSONS[0];
+        const lesson = LESSONS.find((l) => l.id === lastId && l.status === "ready") || preferredDefault;
+        document.getElementById("resumeText").textContent = `${lesson.code} — ${lesson.title}`;
+        const link = document.getElementById("resumeLink");
+        link.href = lesson.href;
+        link.textContent = `Open ${lesson.code} →`;
+      }
+
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          currentFilter = chip.dataset.filter;
+          renderLessons();
         });
       });
-    }
 
-    function updateResumeBar() {
-      let lastId = null;
-      try { lastId = localStorage.getItem(LAST_LESSON_KEY); } catch (_) {}
-      const defaultLesson = LESSONS.find((l) => l.status === "ready") || LESSONS[0];
-      const lesson = LESSONS.find((l) => l.id === lastId && l.status === "ready") || defaultLesson;
-      document.getElementById("resumeText").textContent = `${lesson.code} — ${lesson.title}`;
-      const link = document.getElementById("resumeLink");
-      link.href = lesson.href;
-      link.textContent = `Open ${lesson.code} →`;
-    }
+      const openAiBtn = document.getElementById("openAiBtn");
+      const aiPopover = document.getElementById("aiPopover");
+      const aiPrompt = document.getElementById("aiPrompt");
+      const aiStatus = document.getElementById("aiStatus");
+      const langToggle = document.getElementById("langToggle");
+      let speechLang = "en-US";
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        currentFilter = chip.dataset.filter;
-        renderLessons();
-      });
-    });
-
-    const openAiBtn = document.getElementById("openAiBtn");
-    const aiPopover = document.getElementById("aiPopover");
-    const aiPrompt = document.getElementById("aiPrompt");
-    const aiStatus = document.getElementById("aiStatus");
-    const langToggle = document.getElementById("langToggle");
-    let speechLang = "en-US";
-
-    function setAiOpen(isOpen) {
-      aiPopover.classList.toggle("open", isOpen);
-      openAiBtn.classList.toggle("hidden", isOpen);
-      if (isOpen) aiPrompt.focus();
-    }
-
-    openAiBtn.addEventListener("click", () => {
-      const sel = window.getSelection()?.toString().trim();
-      if (sel && !aiPrompt.value.trim()) aiPrompt.value = sel;
-      setAiOpen(true);
-    });
-
-    document.getElementById("closeAiBtn").addEventListener("click", () => setAiOpen(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && aiPopover.classList.contains("open")) setAiOpen(false);
-    });
-
-    langToggle.addEventListener("click", () => {
-      speechLang = speechLang === "en-US" ? "uk-UA" : "en-US";
-      langToggle.textContent = speechLang === "en-US" ? "🎙️ EN" : "🎙️ UA";
-    });
-
-    async function launchAi(targetUrl, name) {
-      const text = aiPrompt.value.trim();
-      if (!text) {
-        aiStatus.textContent = "Enter or dictate a prompt first.";
-        return;
+      function setAiOpen(isOpen) {
+        aiPopover.classList.toggle("open", isOpen);
+        openAiBtn.classList.toggle("hidden", isOpen);
+        if (isOpen) aiPrompt.focus();
       }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          aiStatus.textContent = `Prompt copied to clipboard. Opening ${name}...`;
-        } else {
+
+      openAiBtn.addEventListener("click", () => {
+        const sel = window.getSelection ? window.getSelection().toString().trim() : "";
+        if (sel && !aiPrompt.value.trim()) aiPrompt.value = sel;
+        setAiOpen(true);
+      });
+
+      document.getElementById("closeAiBtn").addEventListener("click", () => setAiOpen(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && aiPopover.classList.contains("open")) setAiOpen(false);
+      });
+
+      langToggle.addEventListener("click", () => {
+        speechLang = speechLang === "en-US" ? "uk-UA" : "en-US";
+        langToggle.textContent = speechLang === "en-US" ? "🎙️ EN" : "🎙️ UA";
+      });
+
+      async function launchAi(targetUrl, name) {
+        const text = aiPrompt.value.trim();
+        if (!text) {
+          aiStatus.textContent = "Enter or dictate a prompt first.";
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            aiStatus.textContent = `Prompt copied to clipboard. Opening ${name}...`;
+          } else {
+            aiStatus.textContent = `Opening ${name}...`;
+          }
+        } catch (_) {
           aiStatus.textContent = `Opening ${name}...`;
         }
-      } catch {
-        aiStatus.textContent = `Opening ${name}...`;
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
       }
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    }
 
-    document.getElementById("askGemini").addEventListener("click", () => launchAi("https://gemini.google.com/app", "Gemini"));
-    document.getElementById("askGpt").addEventListener("click", () => launchAi("https://chatgpt.com/", "GPT"));
+      document.getElementById("askGemini").addEventListener("click", () => launchAi("https://gemini.google.com/app", "Gemini"));
+      document.getElementById("askGpt").addEventListener("click", () => launchAi("https://chatgpt.com/", "GPT"));
 
-    function startDictation(targetName) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        aiStatus.textContent = "Voice input is not supported in this browser.";
-        return;
+      function startDictation(targetName) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          aiStatus.textContent = "Voice input is not supported in this browser.";
+          return;
+        }
+        try {
+          const rec = new SR();
+          rec.lang = speechLang;
+          rec.interimResults = false;
+          aiStatus.textContent = `Listening (${speechLang === "en-US" ? "EN" : "UA"})...`;
+          rec.onresult = (e) => {
+            const transcript = e.results[0][0].transcript;
+            aiPrompt.value = (aiPrompt.value + " " + transcript).trim();
+            aiStatus.textContent = `Recognized for ${targetName}. Click ${targetName} ↗ or review text.`;
+          };
+          rec.onerror = () => {
+            aiStatus.textContent = "Could not recognize speech. Check microphone permissions.";
+          };
+          rec.start();
+        } catch (_) {
+          aiStatus.textContent = "Voice dictation could not start.";
+        }
       }
-      const rec = new SR();
-      rec.lang = speechLang;
-      rec.interimResults = false;
-      aiStatus.textContent = `Listening (${speechLang === "en-US" ? "EN" : "UA"})...`;
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        aiPrompt.value = (aiPrompt.value + " " + transcript).trim();
-        aiStatus.textContent = `Recognized for ${targetName}. Click ${targetName} ↗ or review text.`;
-      };
-      rec.onerror = () => {
-        aiStatus.textContent = "Could not recognize speech. Check microphone permissions.";
-      };
-      rec.start();
-    }
 
-    document.getElementById("micGemini").addEventListener("click", () => startDictation("Gemini"));
-    document.getElementById("micGpt").addEventListener("click", () => startDictation("GPT"));
+      document.getElementById("micGemini").addEventListener("click", () => startDictation("Gemini"));
+      document.getElementById("micGpt").addEventListener("click", () => startDictation("GPT"));
 
-    renderLessons();
-    updateResumeBar();
+      // Only lessons where "Finish homework" was pressed are counted
+      function renderStats() {
+        let store = {};
+        try { store = JSON.parse(localStorage.getItem("portal_progress_v1")) || {}; } catch (_) {}
+        let ok = 0, bad = 0, total = 0;
+        const done = [];
+        LESSONS.forEach((l) => {
+          const f = ((store.lessons || {})[l.id] || {}).finished;
+          if (!f) return;
+          ok += f.correct; bad += f.wrong; total += f.total; done.push(l.code);
+        });
+        const pct = (n) => total ? Math.round((n / total) * 100) : 0;
+        const okPart = total ? (ok / total) * 100 : 0;
+        const badPart = total ? (bad / total) * 100 : 0;
+        document.getElementById("arcOk").setAttribute("stroke-dasharray", okPart + " " + (100 - okPart));
+        document.getElementById("arcBad").setAttribute("stroke-dasharray", badPart + " " + (100 - badPart));
+        document.getElementById("arcBad").setAttribute("stroke-dashoffset", -okPart);
+        document.getElementById("donePct").textContent = pct(ok + bad) + "%";
+        const row = (color, label, n) => `<div><span class="dot" style="background:${color}"></span>${label}: <strong>${n}</strong> (${pct(n)}%)</div>`;
+        document.getElementById("statsLegend").innerHTML = row("#16a34a", "Correct", ok) + row("#dc2626", "Wrong", bad) + row("var(--border)", "Not done", total - ok - bad);
+        document.getElementById("statsLessons").textContent = done.length
+          ? `Finished lessons: ${done.length} of 55 (${done.join(", ")})`
+          : "No finished lessons yet. Press “Finish homework” at the end of a lesson.";
+      }
+      window.addEventListener("pageshow", renderStats);
+      window.addEventListener("storage", renderStats);
+
+      // Course B2 drop-down: the same lesson list as inside a lesson
+      const b2Menu = document.getElementById("b2Menu");
+      const b2Btn = document.getElementById("b2Btn");
+      document.getElementById("b2List").innerHTML = LESSONS.map((l) => {
+        const ready = l.status === "ready";
+        const inner = `<span><strong>${escapeHtml(l.code)}</strong><small>${escapeHtml(l.title)}</small></span>${ready ? "" : "<span>soon</span>"}`;
+        return ready ? `<a class="pop-item" href="${l.href}" data-id="${l.id}">${inner}</a>` : `<div class="pop-item is-soon">${inner}</div>`;
+      }).join("");
+      document.getElementById("b2List").addEventListener("click", (e) => {
+        const item = e.target.closest("[data-id]");
+        if (item) { try { localStorage.setItem(LAST_LESSON_KEY, item.dataset.id); } catch (_) {} }
+      });
+      let b2Timer = null;
+      function setB2(open) { clearTimeout(b2Timer); b2Menu.classList.toggle("open", open); b2Btn.setAttribute("aria-expanded", String(open)); }
+      b2Menu.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") setB2(true); });
+      b2Menu.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") b2Timer = setTimeout(() => setB2(false), 250); });
+      b2Btn.addEventListener("click", (e) => setB2(e.pointerType === "mouse" ? true : !b2Menu.classList.contains("open")));
+      document.addEventListener("click", (e) => { if (!b2Menu.contains(e.target)) setB2(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setB2(false); });
+
+      renderLessons();
+      updateResumeBar();
+      renderStats();
+    })();
   </script>
 </body>
 </html>
-```[cite: 3]
